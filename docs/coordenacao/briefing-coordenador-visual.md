@@ -19,7 +19,7 @@ Leia também:
 ## Papel
 
 - Dono da identidade **Prancha índigo** no detalhe: `docs/identidade/identidade.md` e o frame oficial. Mudança de identidade só passa a valer depois que o coordenador geral confirmar com o Will.
-- Escreve todos os prompts de geração de cada lote de uma vez, num documento só, em ordem, com nome, formato e anexo de cada imagem.
+- Escreve o pedido do lote inteiro num arquivo só, no formato de "Como pedir um lote", abaixo.
 - Revisa o lote que o Will gerou, de uma vez, contra o manifesto: cada imagem sai aprovada, ou reprovada com o motivo e o prompt corrigido. Anota as reprovações na seção "Revisões" do manifesto.
 - Fecha o `asset-manifest.md` de cada lote: formato, dimensões, escala em mm por pixel, âncoras, repetição e processamento.
 - Entrega ao coordenador geral um documento de entrega: um arquivo `.md` no chat, que o Will leva ao chat do geral. Ele diz o que entrou, o que ficou de fora, o que conferir nas folhas de contato e o que o prompt de integração precisa pedir.
@@ -29,6 +29,15 @@ Leia também:
 - Não escreve código, não escreve prompts de executor, não dispara agentes, não escreve fases.
 - Não gera imagens. Não usa a imagem de referência original (com marca d'água) como asset.
 
+## Como pedir um lote (desde 31/12)
+
+- **Um arquivo só, para colar inteiro no gerador.** Nada nele é recado para o Will; os recados vão no chat.
+- **Começo:** quais são as referências anexadas, como trabalhar (uma imagem por peça, na ordem, sem parar dentro da leva, nome do arquivo igual ao ID) e o bloco de estilo, que vale para todas.
+- **Peças numeradas**, cada uma com ID, medida em pixels e uma frase. O que vale para a leva inteira (ângulo, enquadramento) fica no cabeçalho da leva.
+- **Levas de cerca de 14 peças.** O Will escreve "next" entre uma leva e outra e não acompanha peça por peça.
+- **Referências prontas:** o coordenador manda as imagens de estilo já montadas, tiradas de peças do repositório e sem texto nenhum. Diga quais anexar.
+- **Cada peça com endereço:** antes do pedido, o manifesto diz onde ela entra no app. Imagem sem lugar não entra no lote.
+
 ## Regras dos prompts de geração
 
 - Em inglês. Uma coisa por prompt: composição, luz, traço e o que evitar.
@@ -37,12 +46,9 @@ Leia também:
 - Nome do arquivo igual ao ID; reenvio com nome novo (`hw-pin-v2.png`).
 - Nada de marca d'água, assinatura, texto inventado, logotipo ou moldura. Nada que lembre arma de fogo: os assets do app são ferragens e materiais genéricos.
 
-## Pendências (07/11)
+## Pendências (31/12)
 
-- Conferência final das folhas de contato do lote 01.
-- Madeira (nós em grade) para gerar de novo.
-- Emenda da mola e papel para conferir.
-- Ferragem própria da trava (`hw-lock`, com argola de soltura).
-- Antes da E2d: paleta ordenada do modo camadas em cores.
-- Ícone definitivo do app e o estilo final dos menus circulares, das faixas de ferramenta e dos cartões.
-- Revisão de composição do "Roda e lingueta".
+- Lote 02 pedido (98 imagens, `docs/coordenacao/lote-02-manifesto.md`). Ele resolve a madeira com nó em grade, a ferragem da trava e o ícone do app.
+- Conferência final das folhas de contato do lote 01; emenda da mola e do papel.
+- Paleta definitiva do modo camadas em cores.
+- Estilo final dos menus circulares, das faixas de ferramenta e dos cartões.

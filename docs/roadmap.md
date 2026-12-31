@@ -38,6 +38,8 @@ Saída: alguém que nunca abriu o app monta um trinco e um escape seguindo a ofi
 
 ## Fase 4 — Acabamento visual
 
+**Lote de arte adiantado em 31/12, a pedido do Will.** O lote visual 02 (98 imagens em 7 levas, `docs/coordenacao/lote-02-manifesto.md`) sai agora e já cobre as peças da M2b, da M3 e da M4, para não precisar de outro. Quando as imagens chegarem, a integração vem antes da M2b e leva junto as 14 saídas do lote 01 que nunca entraram no app. O que resta desta fase é a revisão de diretor de arte em todas as telas.
+
 Vem depois da mecânica para o coordenador visual fazer um lote só, cobrindo as peças novas (cápsula, extrator, escape, válvulas, trava). Fecha o acabamento: falhas de tinta e madeira (lote 01 revisto), efeitos (pontilhado do gás, leque do escape, faíscas de impacto), tela de entrada com a ilustração das pranchas, movimento de interface com as curvas da identidade, ícones finais e revisão de diretor de arte em todas as telas. Criação visual no Opus (`docs/coordenacao/papeis.md`).
 
 Saída: as cenas de exemplo e o objeto padrão com acabamento de apresentação em 390 e 1440 px.
