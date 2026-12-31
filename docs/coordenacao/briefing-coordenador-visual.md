@@ -52,3 +52,4 @@ Leia também:
 - Conferência final das folhas de contato do lote 01; emenda da mola e do papel.
 - Paleta definitiva do modo camadas em cores.
 - Estilo final dos menus circulares, das faixas de ferramenta e dos cartões.
+- Revisão de composição do "Roda e lingueta".
