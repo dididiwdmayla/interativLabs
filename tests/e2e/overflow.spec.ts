@@ -17,6 +17,8 @@ const ROUTES = [
   // Fase 2 · M2a: o ciclo da cápsula no laboratório
   "/#lab/ciclo/disparo-extracao",
   "/#perf",
+  // Fase 2 · Por dentro
+  "/#por-dentro/ciclo",
 ];
 
 const SIZES = [...OVERFLOW_WIDTHS.map((width) => ({ width, height: 800 })), ...OVERFLOW_LANDSCAPE];
@@ -31,6 +33,7 @@ for (const { width, height } of SIZES) {
       if (route.startsWith("/#lab")) await page.locator(".lab__svg").waitFor();
       if (route === "/" || route === "/#perf") await page.locator(".stage__sheet--static").first().waitFor();
       if (route === "/") await page.waitForTimeout(300);
+      if (route.startsWith("/#por-dentro")) await page.locator("[data-sheet=slide]").waitFor();
       const m = await page.evaluate(() => ({
         doc: document.documentElement.scrollWidth,
         body: document.body.scrollWidth,
@@ -46,7 +49,7 @@ for (const { width, height } of SIZES) {
         for (const el of Array.from(document.querySelectorAll("body *"))) {
           const r = el.getBoundingClientRect();
           if (r.width === 0 || r.height === 0) continue;
-          if (el.closest(".bench__tablewrap, .lab__stage, .stage__sheets, .holdring")) continue;
+          if (el.closest(".bench__tablewrap, .lab__stage, .stage__sheets, .figp__clip, .holdring")) continue;
           const cs = getComputedStyle(el);
           if (cs.visibility === "hidden") continue;
           if (r.right > window.innerWidth + 0.5 || r.left < -0.5) out.push(`${el.tagName}.${el.className}`);
@@ -94,6 +97,8 @@ const SHEETS = [
   "explain-capsule",
   // Fase 2 · lote visual 02: os Exemplos com as capas
   "examples",
+  // Fase 2 · Por dentro: o cartão com a miniatura
+  "figures",
 ] as const;
 for (const { width, height } of [{ width: 360, height: 800 }, ...OVERFLOW_LANDSCAPE]) {
   for (const sheet of SHEETS) {
@@ -143,12 +148,16 @@ for (const { width, height } of [{ width: 360, height: 800 }, ...OVERFLOW_LANDSC
         else if (sh === "examples") {
           ui.setMainTab("examples");
           ui.setSheet("main");
+        } else if (sh === "figures") {
+          ui.setMainTab("figures");
+          ui.setSheet("main");
         } else if (sh === "sound") ui.setSoundBar(true);
         else if (sh === "sound-sim") {
           ui.setMode("simulate");
           ui.setSoundBar(true);
         } else ui.setSheet(sh);
       }, sheet);
+      if (sheet === "figures") await page.locator(".figcard [data-sheet=slide]").waitFor();
       if (sheet === "hidden") await page.locator(".hiddenpill__btn").click();
       if (sheet === "drawer-ciclo") await page.getByRole("list", { name: "Ciclo" }).scrollIntoViewIfNeeded();
       await page.waitForTimeout(400);
@@ -167,7 +176,7 @@ for (const { width, height } of [{ width: 360, height: 800 }, ...OVERFLOW_LANDSC
         )
           .map((el) => ({ el, r: el.getBoundingClientRect() }))
           .filter(({ r }) => r.width > 0 && (r.right > window.innerWidth + 0.5 || r.left < -0.5))
-          .filter(({ el }) => !el.closest(".tiles"))
+          .filter(({ el }) => !el.closest(".tiles, .figthumb"))
           .map(({ el }) => `${el.tagName}.${el.className}`),
       }));
       expect(m.doc).toBeLessThanOrEqual(m.inner);

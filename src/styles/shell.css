@@ -647,6 +647,14 @@
   border-bottom-color: var(--color-gold);
 }
 
+/* as quatro abas do menu cabem numa linha em 360 px */
+.tabs--menu .tabs__tab {
+  flex: 1 1 auto;
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+}
+
 .steps {
   list-style: none;
   margin: 0;

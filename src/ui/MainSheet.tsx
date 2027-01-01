@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useId, useRef, useState } from "react";
 import { relativeDate } from "@/editor/time";
 import { useUiStore, type MainTab } from "@/editor/useUiStore";
 import { fullscreenAction } from "./actions";
@@ -20,9 +20,13 @@ import {
 import { EXAMPLES } from "./scenes/examples";
 import { Sheet } from "./Sheet";
 
+// as figuras (e as miniaturas delas) só chegam quando a aba abre
+const FiguresTab = lazy(() => import("./figures/FiguresTab"));
+
 const TABS: { id: MainTab; label: string }[] = [
   { id: "projects", label: "Projetos" },
   { id: "examples", label: "Exemplos" },
+  { id: "figures", label: "Por dentro" },
   { id: "transfer", label: "Arquivo" },
 ];
 
@@ -337,7 +341,7 @@ export function MainSheet() {
       className="sheet--main"
       ornament={<AssetImg id="ornament-divider" className="sheet__ornament" />}
     >
-      <div className="tabs" role="tablist" aria-label="Menu">
+      <div className="tabs tabs--menu" role="tablist" aria-label="Menu">
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -353,6 +357,11 @@ export function MainSheet() {
       </div>
       {tab === "projects" && <Projects />}
       {tab === "examples" && <Examples />}
+      {tab === "figures" && (
+        <Suspense fallback={<p className="sheet__lede">Carregando as figuras…</p>}>
+          <FiguresTab />
+        </Suspense>
+      )}
       {tab === "transfer" && <Transfer />}
     </Sheet>
   );

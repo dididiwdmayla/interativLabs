@@ -36,7 +36,7 @@ export interface Notice {
 
 /** Folhas laterais: uma por vez. */
 export type SheetId = "card" | "drawer" | "layers" | "main" | "install";
-export type MainTab = "projects" | "examples" | "transfer";
+export type MainTab = "projects" | "examples" | "figures" | "transfer";
 
 export interface EdgeMenuState {
   /** lado físico na tela */

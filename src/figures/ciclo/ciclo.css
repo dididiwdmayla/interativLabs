@@ -1,0 +1,68 @@
+/* O ciclo de uma pistola: o que só esta figura tem. */
+
+.ciclo-charge path {
+  fill: none;
+  stroke: var(--color-ember);
+  stroke-linecap: round;
+  vector-effect: none;
+}
+
+.ciclo-brass .fk-outline {
+  stroke-width: 1px;
+}
+
+.ciclo-primer {
+  fill: var(--color-ink-2);
+  stroke: var(--color-ink);
+  stroke-width: 0.75px;
+}
+
+.ciclo-flash {
+  fill: none;
+  stroke: var(--color-shadow);
+  stroke-width: 1.5px;
+}
+
+.ciclo-dent {
+  fill: var(--color-shadow);
+  stroke: var(--color-shadow);
+  stroke-width: 0.75px;
+}
+
+.ciclo-rifling {
+  fill: none;
+  stroke: var(--color-ink-2);
+  stroke-width: 0.8px;
+  opacity: 0.55;
+}
+
+.ciclo-seat {
+  fill: var(--color-shadow);
+  fill-opacity: 0.8;
+}
+
+.ciclo-strut {
+  fill: var(--color-raised);
+  stroke: var(--color-ink);
+  stroke-width: 0.9px;
+}
+
+.ciclo-strut--rod {
+  stroke: var(--color-ink-2);
+}
+
+.ciclo-serration {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.1px;
+  opacity: 0.85;
+}
+
+.ciclo-knurl {
+  opacity: 0.32;
+}
+
+/* o pé do cabo que o corte não alcançou */
+.ciclo-foot .fk-steel {
+  fill: var(--color-wall);
+}

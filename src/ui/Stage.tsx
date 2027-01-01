@@ -1,7 +1,6 @@
 import { partAt } from "@/render/hit";
 import { addProbe } from "./instruments/actions";
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { assets } from "@/assets/registry";
 import { hammerPoint, hammerFix, type HammerPoint, type HammerTool } from "@/editor/hammer";
 import {
   CURSOR_HOLD_MS,
@@ -62,6 +61,7 @@ import { useSimStore } from "./sim/simStore";
 import { hitEdgeMenu } from "./edgeMenuState";
 import { runMenuItem } from "./menuActions";
 import { stageApi } from "./stageApi";
+import { paperStyle } from "./paper";
 import { useElementSize } from "./useElementSize";
 
 /**
@@ -283,14 +283,6 @@ interface Pointer {
   x0: number;
   y0: number;
   t0: number;
-}
-
-function paperStyle(): React.CSSProperties {
-  const a = assets["paper-stage"];
-  return {
-    backgroundImage: `image-set(url("${a.src.x1}") 1x, url("${a.src.x2}") 2x)`,
-    backgroundSize: `${a.width}px ${a.height}px`,
-  };
 }
 
 export function Stage({

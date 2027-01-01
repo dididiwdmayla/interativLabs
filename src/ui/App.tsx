@@ -40,11 +40,12 @@ import { useElementSize } from "./useElementSize";
 import { useSafeArea } from "./useSafeArea";
 import { useShortcuts } from "./useShortcuts";
 
-// A bancada de motores, o laboratório e a página de desempenho são
-// carregados sob demanda: não entram no pacote principal.
+// A bancada de motores, o laboratório, a página de desempenho e as figuras
+// de Por dentro são carregados sob demanda: não entram no pacote principal.
 const BenchPage = lazy(() => import("./bench/BenchPage"));
 const LabPage = lazy(() => import("./lab/LabPage"));
 const PerfPage = lazy(() => import("./perf/PerfPage"));
+const FigurePage = lazy(() => import("./figures/FigurePage"));
 
 function useHashRoute(): string {
   const [hash, setHash] = useState(() => window.location.hash);
@@ -268,6 +269,13 @@ export function App() {
     return (
       <Suspense fallback={<p className="route-missing">Carregando a medição…</p>}>
         <PerfPage />
+      </Suspense>
+    );
+  }
+  if (route.startsWith("#por-dentro/")) {
+    return (
+      <Suspense fallback={<p className="route-missing">Carregando a figura…</p>}>
+        <FigurePage id={route.slice("#por-dentro/".length)} />
       </Suspense>
     );
   }
