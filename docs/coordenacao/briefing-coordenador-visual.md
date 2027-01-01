@@ -36,6 +36,8 @@ Leia também:
 - **Peças numeradas**, cada uma com ID, medida em pixels e uma frase. O que vale para a leva inteira (ângulo, enquadramento) fica no cabeçalho da leva.
 - **Levas de cerca de 14 peças.** O Will escreve "next" entre uma leva e outra e não acompanha peça por peça.
 - **Referências prontas:** o coordenador manda as imagens de estilo já montadas, tiradas de peças do repositório e sem texto nenhum. Diga quais anexar.
+- **Peça só de traço vai sem referência de mecanismo.** No lote 02, a referência com uma máquina fez o gerador pôr telégrafo, prensa, campainha e balão em texturas e efeitos. Nessas levas, anexe só a referência de traços e escreva que imagem quase vazia é o certo.
+- **Vista de cima se pede por extenso:** sem lateral, sem altura, contorno em círculo perfeito. Só "seen from above" devolveu perspectiva em 9 das 14 ferragens.
 - **Cada peça com endereço:** antes do pedido, o manifesto diz onde ela entra no app. Imagem sem lugar não entra no lote.
 
 ## Regras dos prompts de geração
@@ -48,7 +50,7 @@ Leia também:
 
 ## Pendências (31/12)
 
-- Lote 02 pedido (98 imagens, `docs/coordenacao/lote-02-manifesto.md`). Ele resolve a madeira com nó em grade, a ferragem da trava e o ícone do app.
+- Lote 02: 83 de 98 aprovadas; 15 para refazer (`lote-02/refazer.md` no Project). O manifesto revisado vai para `art/source/lote-02/asset-manifest.md` na integração.
 - Conferência final das folhas de contato do lote 01; emenda da mola e do papel.
 - Paleta definitiva do modo camadas em cores.
 - Estilo final dos menus circulares, das faixas de ferramenta e dos cartões.
