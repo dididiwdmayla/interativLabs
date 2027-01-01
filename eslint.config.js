@@ -52,6 +52,7 @@ export default defineConfig([
       "src/sim/**",
       "src/render/**",
       "src/parts/**",
+      "src/figures/**",
       "scripts/**",
     ],
     rules: { "@typescript-eslint/no-non-null-assertion": "off" },

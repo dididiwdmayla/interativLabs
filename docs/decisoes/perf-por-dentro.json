@@ -1,0 +1,22 @@
+{
+  "1x-cpu1": {
+    "mediana": 59.9,
+    "media": 60,
+    "p95ms": 16.7
+  },
+  "1x-cpu4": {
+    "mediana": 59.9,
+    "media": 56.4,
+    "p95ms": 33.3
+  },
+  "3x-cpu1": {
+    "mediana": 59.9,
+    "media": 60,
+    "p95ms": 16.7
+  },
+  "3x-cpu4": {
+    "mediana": 59.9,
+    "media": 54.4,
+    "p95ms": 33.3
+  }
+}

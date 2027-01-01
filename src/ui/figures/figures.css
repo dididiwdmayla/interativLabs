@@ -1,0 +1,722 @@
+/* Por dentro: a página de uma figura e o cartão no menu. Prefixos figp-, figr-, figmenu-, figcard-. */
+
+.figp {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--color-stage);
+  color: var(--color-ink);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ---------- palco ---------- */
+
+.figp__stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: var(--color-stage);
+  touch-action: none;
+}
+
+.figp__clip {
+  position: absolute;
+  inset: calc(var(--frame-inset) + 3px);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* a origem do mundo é o canto do palco, não o da moldura */
+.figp__origin {
+  position: absolute;
+  left: calc(-1 * (var(--frame-inset) + 3px));
+  top: calc(-1 * (var(--frame-inset) + 3px));
+}
+
+.figp__world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+
+.figp__frame {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+
+/* ---------- barra de cima ---------- */
+
+.figp__top {
+  position: absolute;
+  z-index: 3;
+  top: calc(env(safe-area-inset-top, 0px) + 14px);
+  left: calc(env(safe-area-inset-left, 0px) + 18px);
+  right: calc(env(safe-area-inset-right, 0px) + 18px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+
+.figp__top > * {
+  pointer-events: auto;
+}
+
+.figp__back {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--touch-min);
+  padding: 0 var(--space-3) 0 var(--space-1);
+  border: 0;
+  background: transparent;
+  color: var(--color-ink-2);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.figp__back span {
+  font-size: 22px;
+  line-height: 1;
+  color: var(--color-ink);
+  transform: translateY(-1px);
+}
+
+.figp__title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: var(--text-panel-title);
+  line-height: 18px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+  pointer-events: none;
+}
+
+.figp__right {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.figp .tool,
+.figp .simctl__speed {
+  background: var(--color-chrome-float);
+}
+
+/* ---------- etapa ---------- */
+
+.figp__text {
+  position: absolute;
+  z-index: 2;
+  left: calc(env(safe-area-inset-left, 0px) + 24px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 72px);
+  width: min(330px, 42vw);
+  pointer-events: none;
+}
+
+.figp__stagename {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-title);
+  font-size: 19px;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.figp__n {
+  font-family: var(--font-callout);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-ink-2);
+}
+
+.figp__words {
+  margin: 0;
+  /* duas linhas no celular deitado */
+  min-height: 36px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-ink);
+}
+
+/* ---------- controles ---------- */
+
+.figp__controls {
+  position: absolute;
+  z-index: 3;
+  left: calc(env(safe-area-inset-left, 0px) + 18px);
+  right: calc(env(safe-area-inset-right, 0px) + 18px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.figp__prev .icon {
+  transform: scaleX(-1);
+}
+
+.figp__speeds {
+  display: flex;
+  gap: 2px;
+}
+
+.figp .simctl__speed {
+  min-width: 76px;
+  height: var(--touch-min);
+  color: var(--color-ink-2);
+}
+
+.figp .simctl__speed[aria-pressed="true"],
+.figp .figp__speed {
+  color: var(--color-gold);
+  border-color: var(--color-gold);
+}
+
+/* ---------- régua ---------- */
+
+.figr {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: var(--touch-min);
+  touch-action: none;
+  cursor: ew-resize;
+}
+
+.figr svg {
+  display: block;
+}
+
+.figr__n {
+  font-family: var(--font-callout);
+  font-style: italic;
+  font-size: 11px;
+  fill: var(--color-ink-2);
+}
+
+.figr__run {
+  stroke: var(--color-gold);
+  stroke-width: 1.5px;
+}
+
+/* ---------- ⋯ e Sobre ---------- */
+
+.figp__veil {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+}
+
+.figp__veil--dark {
+  background: var(--color-chrome-float);
+}
+
+.figmenu {
+  position: absolute;
+  z-index: 6;
+  top: calc(env(safe-area-inset-top, 0px) + 62px);
+  right: calc(env(safe-area-inset-right, 0px) + 18px);
+  display: grid;
+  min-width: 200px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-ink-3);
+}
+
+.figmenu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--touch-min);
+  padding: 0 var(--space-4);
+  border: 0;
+  border-bottom: 1px solid var(--color-ink-faint);
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.figmenu__item:last-child {
+  border-bottom: 0;
+}
+
+.figmenu__item:active {
+  background: var(--color-raised);
+}
+
+.figabout {
+  position: absolute;
+  z-index: 7;
+  left: 50%;
+  top: 50%;
+  width: min(440px, calc(100% - 48px));
+  transform: translate(-50%, -50%);
+  padding: var(--space-3) var(--space-5) var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-ink-3);
+}
+
+.figabout__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-right: calc(-1 * var(--space-3));
+}
+
+.figabout__title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: var(--text-panel-title);
+  font-weight: 700;
+  letter-spacing: var(--tracking-title);
+  text-transform: uppercase;
+}
+
+.figabout p {
+  margin: var(--space-2) 0 0;
+  font-size: 15px;
+  line-height: 23px;
+}
+
+/* ---------- vistas ---------- */
+
+.figp__looks {
+  display: flex;
+}
+
+.figp__look {
+  min-height: var(--touch-min);
+  padding: 0 10px;
+  border: 1px solid var(--color-ink-3);
+  border-left-width: 0;
+  background: var(--color-chrome-float);
+  color: var(--color-ink-2);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.figp__look:first-child {
+  border-left-width: 1px;
+}
+
+.figp__look[aria-pressed="true"] {
+  color: var(--color-gold);
+  box-shadow: inset 0 -2px 0 var(--color-gold);
+}
+
+/* sem lugar para o título entre o voltar e as vistas */
+@media (max-width: 760px) {
+  .figp[data-layout="flat"] .figp__title {
+    visibility: hidden;
+    width: 0;
+  }
+}
+
+.figp__end {
+  flex: none;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-ink-2);
+}
+
+.figp__stagename--part {
+  color: var(--color-gold);
+}
+
+/* por fora entra como uma revelação na direção da luz, de cima à esquerda */
+.figp__outside {
+  position: absolute;
+}
+
+.figp__outside[data-wipe="in"],
+.figp__outside[data-wipe="leave"] {
+  mask-image: linear-gradient(135deg, black 46%, transparent 54%);
+  mask-size: 220% 220%;
+  mask-repeat: no-repeat;
+  animation: fig-wipe var(--dur-develop) var(--ease-develop) both;
+}
+
+.figp__outside[data-wipe="leave"] {
+  mask-image: linear-gradient(135deg, transparent 46%, black 54%);
+}
+
+@keyframes fig-wipe {
+  from {
+    mask-position: 100% 100%;
+  }
+
+  to {
+    mask-position: 0% 0%;
+  }
+}
+
+/* ---------- números ---------- */
+
+.fign {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.fign__call {
+  transition: opacity var(--dur-quick) linear;
+}
+
+.fign__halo,
+.fign__line {
+  fill: none;
+}
+
+.fign__halo {
+  stroke: var(--color-stage);
+  stroke-width: 3px;
+  opacity: 0.7;
+}
+
+.fign__line {
+  stroke: var(--color-ink);
+  stroke-width: var(--stroke-callout);
+}
+
+.fign__dot {
+  fill: var(--color-ink);
+}
+
+.fign text {
+  font-family: var(--font-callout);
+  font-style: italic;
+  font-size: 16px;
+  fill: var(--color-ink);
+}
+
+.fign .is-picked .fign__line {
+  stroke: var(--color-gold);
+}
+
+.fign .is-picked .fign__dot,
+.fign .is-picked text {
+  fill: var(--color-gold);
+}
+
+.figmenu__item:disabled {
+  color: var(--color-ink-3);
+  cursor: default;
+}
+
+/* ---------- retrato: desenho, texto e controles em pilha ---------- */
+
+.figp[data-layout="tall"] {
+  display: flex;
+  flex-direction: column;
+  padding: calc(env(safe-area-inset-top, 0px) + 4px) 0 calc(env(safe-area-inset-bottom, 0px) + 12px);
+}
+
+.figp[data-layout="tall"] .figp__stage {
+  order: 1;
+  position: relative;
+  inset: auto;
+  flex: 1 1 auto;
+  min-height: 240px;
+  max-height: 64vw;
+}
+
+.figp[data-layout="tall"] .figp__top {
+  position: static;
+  order: 0;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  padding: 0 var(--space-2);
+}
+
+.figp[data-layout="tall"] .figp__title {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.figp[data-layout="tall"][data-look="apart"] .figp__stage {
+  max-height: none;
+}
+
+.figp[data-layout="tall"] .figp__looks {
+  order: 2;
+  margin: var(--space-2) var(--space-5) 0;
+}
+
+.figp[data-layout="tall"] .figp__look {
+  flex: 1 1 0;
+}
+
+.figp[data-layout="tall"] .figp__text {
+  order: 2;
+  position: static;
+  width: auto;
+  padding: var(--space-5) var(--space-5) 0;
+}
+
+.figp[data-layout="tall"] .figp__words {
+  min-height: 42px;
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.figp[data-layout="tall"] .figp__controls {
+  order: 9;
+  position: static;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding: 0 var(--space-4);
+}
+
+.figp[data-layout="tall"][data-look="apart"] .figp__controls {
+  justify-content: space-between;
+  min-height: 92px;
+  align-content: flex-start;
+}
+
+.figp[data-layout="tall"] .figr {
+  order: -1;
+  flex: 1 0 100%;
+}
+
+/* ---------- computador ---------- */
+
+.figp[data-layout="wide"] .figp__text {
+  left: 40px;
+  bottom: 92px;
+  width: 380px;
+}
+
+.figp[data-layout="wide"] .figp__words {
+  min-height: 40px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.figp[data-layout="wide"] .figp__title {
+  font-size: 15px;
+}
+
+/* ---------- cartão do menu ---------- */
+
+.figcard {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: 0 0 var(--space-3);
+  border: 0;
+  border-bottom: 1px solid var(--color-ink-faint);
+  background: transparent;
+  color: var(--color-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.figthumb {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  margin-bottom: var(--space-2);
+  background: var(--color-stage);
+  outline: 1px solid var(--color-ink-3);
+  outline-offset: -5px;
+}
+
+.figthumb .fsheet {
+  will-change: auto;
+}
+
+.figcard:active .figthumb {
+  background: var(--color-raised);
+}
+
+.figcard__title {
+  font-family: var(--font-title);
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 700;
+}
+
+.figcard__phrase {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-ink-2);
+}
+
+.figmenu__box {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--color-ink-3);
+  color: var(--color-gold);
+}
+
+.figmenu__item[aria-checked="true"] .figmenu__box {
+  border-color: var(--color-gold);
+}
+
+/* ---------- curvas ---------- */
+
+.figc {
+  position: absolute;
+  z-index: 2;
+  right: calc(env(safe-area-inset-right, 0px) + 22px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 66px);
+  width: min(196px, 25vw);
+}
+
+.figc__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink-2);
+  font-family: var(--font-ui);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.figc__chevron {
+  display: grid;
+  transform: rotate(0deg);
+  transition: transform var(--dur-quick) var(--ease-develop);
+}
+
+.figc[data-open="true"] .figc__chevron {
+  transform: rotate(180deg);
+}
+
+.figc__list {
+  display: grid;
+  gap: 6px;
+  margin-top: -14px;
+}
+
+.figc__curve {
+  display: grid;
+  margin: 0;
+}
+
+.figc__curve figcaption {
+  font-size: var(--text-label);
+  line-height: 13px;
+  color: var(--color-ink-2);
+  pointer-events: none;
+}
+
+.figc__plot {
+  height: 34px;
+  touch-action: none;
+  cursor: ew-resize;
+}
+
+.figc__plot svg {
+  display: block;
+  overflow: visible;
+}
+
+.figc__base,
+.figc__line,
+.figc__mark path {
+  fill: none;
+}
+
+.figc__base {
+  stroke: var(--color-ink-faint);
+  stroke-width: 1px;
+}
+
+.figc__line {
+  stroke: var(--color-ink);
+  stroke-width: 1.5px;
+  stroke-linejoin: round;
+}
+
+.figc__curve--ember .figc__line {
+  stroke: var(--color-ember);
+}
+
+.figc__mark path {
+  stroke: var(--color-ink-2);
+  stroke-width: 1px;
+  stroke-dasharray: 2 2;
+}
+
+.figc__mark text {
+  font-family: var(--font-callout);
+  font-style: italic;
+  font-size: 11px;
+  fill: var(--color-ink-2);
+}
+
+.figc__cursor path {
+  stroke: var(--color-gold);
+  stroke-width: 1px;
+}
+
+.figc__cursor circle {
+  fill: var(--color-gold);
+}
+
+.figp[data-layout="tall"] .figc {
+  order: 3;
+  position: static;
+  width: auto;
+  padding: var(--space-2) var(--space-5) 0;
+}
+
+.figp[data-layout="tall"] .figc__list {
+  gap: var(--space-3);
+}
+
+.figp[data-layout="tall"] .figc__plot {
+  height: clamp(44px, 9vh, 84px);
+}
+
+.figp[data-layout="wide"] .figc {
+  left: 456px;
+  right: auto;
+  bottom: 78px;
+  width: 320px;
+}
+
+.figp[data-layout="wide"] .figc__toggle {
+  justify-content: flex-start;
+}
+
+.figp[data-layout="wide"] .figc__list {
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin-top: -8px;
+}
+
+.figp[data-layout="wide"] .figc__plot {
+  height: 48px;
+}

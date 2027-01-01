@@ -26,6 +26,9 @@ export default defineConfig({
     timeout: 120_000,
   },
   projects: [
+    { name: "por-dentro", testMatch: /\/por-dentro\.spec\.ts/, timeout: 60_000 },
+    { name: "perf-por-dentro", testMatch: /perf-por-dentro\.spec\.ts/, timeout: 150_000 },
+    { name: "capture-por-dentro", testMatch: /capture-por-dentro\.spec\.ts/, timeout: 180_000 },
     { name: "capture-m2a", testMatch: /capture-m2a\.spec\.ts/, timeout: 120_000 },
     { name: "perf-m1v", testMatch: /perf-m1v\.spec\.ts/, timeout: 1_200_000 },
     { name: "capture-m1v", testMatch: /capture-m1v\.spec\.ts/, timeout: 120_000 },

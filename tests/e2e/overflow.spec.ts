@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import type { Scene } from "../../src/model/types";
 import { OVERFLOW_LANDSCAPE, OVERFLOW_WIDTHS } from "./viewports";
 
@@ -17,9 +17,50 @@ const ROUTES = [
   // Fase 2 · M2a: o ciclo da cápsula no laboratório
   "/#lab/ciclo/disparo-extracao",
   "/#perf",
+  // Fase 2 · Por dentro
+  "/#por-dentro/ciclo",
 ];
 
 const SIZES = [...OVERFLOW_WIDTHS.map((width) => ({ width, height: 800 })), ...OVERFLOW_LANDSCAPE];
+
+/** Rolagem lateral, elementos fora da janela e alvos de toque da página como está. */
+async function noOverflow(page: Page, width: number) {
+  const m = await page.evaluate(() => ({
+    doc: document.documentElement.scrollWidth,
+    body: document.body.scrollWidth,
+    inner: window.innerWidth,
+  }));
+  expect(m.doc, `scrollWidth do documento em ${width}px`).toBeLessThanOrEqual(m.inner);
+  expect(m.body, `scrollWidth do body em ${width}px`).toBeLessThanOrEqual(m.inner);
+
+  // Nenhum elemento visível ultrapassa a borda direita da janela, exceto
+  // os que estão dentro de um contêiner de rolagem própria (a faixa de ferramentas).
+  const escaped = await page.evaluate(() => {
+    const out: string[] = [];
+    for (const el of Array.from(document.querySelectorAll("body *"))) {
+      const r = el.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) continue;
+      if (el.closest(".bench__tablewrap, .lab__stage, .stage__sheets, .figp__clip, .holdring")) continue;
+      const cs = getComputedStyle(el);
+      if (cs.visibility === "hidden") continue;
+      if (r.right > window.innerWidth + 0.5 || r.left < -0.5) out.push(`${el.tagName}.${el.className}`);
+    }
+    return out;
+  });
+  expect(escaped, "elementos fora da janela").toEqual([]);
+
+  const small = await page.evaluate(() => {
+    const out: string[] = [];
+    for (const el of Array.from(document.querySelectorAll("button, a[href], [role=button]"))) {
+      const r = el.getBoundingClientRect();
+      if (r.width === 0 && r.height === 0) continue;
+      if (r.width < 44 || r.height < 44)
+        out.push(`${el.getAttribute("aria-label") ?? el.textContent} ${r.width}x${r.height}`);
+    }
+    return out;
+  });
+  expect(small, "alvos de toque menores que 44 px").toEqual([]);
+}
 
 for (const { width, height } of SIZES) {
   for (const route of ROUTES) {
@@ -31,41 +72,14 @@ for (const { width, height } of SIZES) {
       if (route.startsWith("/#lab")) await page.locator(".lab__svg").waitFor();
       if (route === "/" || route === "/#perf") await page.locator(".stage__sheet--static").first().waitFor();
       if (route === "/") await page.waitForTimeout(300);
-      const m = await page.evaluate(() => ({
-        doc: document.documentElement.scrollWidth,
-        body: document.body.scrollWidth,
-        inner: window.innerWidth,
-      }));
-      expect(m.doc, `scrollWidth do documento em ${width}px`).toBeLessThanOrEqual(m.inner);
-      expect(m.body, `scrollWidth do body em ${width}px`).toBeLessThanOrEqual(m.inner);
-
-      // Nenhum elemento visível ultrapassa a borda direita da janela, exceto
-      // os que estão dentro de um contêiner de rolagem própria (a faixa de ferramentas).
-      const escaped = await page.evaluate(() => {
-        const out: string[] = [];
-        for (const el of Array.from(document.querySelectorAll("body *"))) {
-          const r = el.getBoundingClientRect();
-          if (r.width === 0 || r.height === 0) continue;
-          if (el.closest(".bench__tablewrap, .lab__stage, .stage__sheets, .holdring")) continue;
-          const cs = getComputedStyle(el);
-          if (cs.visibility === "hidden") continue;
-          if (r.right > window.innerWidth + 0.5 || r.left < -0.5) out.push(`${el.tagName}.${el.className}`);
+      if (route.startsWith("/#por-dentro")) await page.locator("[data-sheet=slide]").waitFor();
+      await noOverflow(page, width);
+      if (route.startsWith("/#por-dentro"))
+        for (const look of ["Por fora", "Explodida"]) {
+          await page.getByRole("button", { name: look, exact: true }).click();
+          await page.waitForTimeout(look === "Explodida" ? 2000 : 800);
+          await noOverflow(page, width);
         }
-        return out;
-      });
-      expect(escaped, "elementos fora da janela").toEqual([]);
-
-      const small = await page.evaluate(() => {
-        const out: string[] = [];
-        for (const el of Array.from(document.querySelectorAll("button, a[href], [role=button]"))) {
-          const r = el.getBoundingClientRect();
-          if (r.width === 0 && r.height === 0) continue;
-          if (r.width < 44 || r.height < 44)
-            out.push(`${el.getAttribute("aria-label") ?? el.textContent} ${r.width}x${r.height}`);
-        }
-        return out;
-      });
-      expect(small, "alvos de toque menores que 44 px").toEqual([]);
     });
   }
 }
@@ -94,6 +108,8 @@ const SHEETS = [
   "explain-capsule",
   // Fase 2 · lote visual 02: os Exemplos com as capas
   "examples",
+  // Fase 2 · Por dentro: o cartão com a miniatura
+  "figures",
 ] as const;
 for (const { width, height } of [{ width: 360, height: 800 }, ...OVERFLOW_LANDSCAPE]) {
   for (const sheet of SHEETS) {
@@ -143,12 +159,16 @@ for (const { width, height } of [{ width: 360, height: 800 }, ...OVERFLOW_LANDSC
         else if (sh === "examples") {
           ui.setMainTab("examples");
           ui.setSheet("main");
+        } else if (sh === "figures") {
+          ui.setMainTab("figures");
+          ui.setSheet("main");
         } else if (sh === "sound") ui.setSoundBar(true);
         else if (sh === "sound-sim") {
           ui.setMode("simulate");
           ui.setSoundBar(true);
         } else ui.setSheet(sh);
       }, sheet);
+      if (sheet === "figures") await page.locator(".figcard [data-sheet=slide]").waitFor();
       if (sheet === "hidden") await page.locator(".hiddenpill__btn").click();
       if (sheet === "drawer-ciclo") await page.getByRole("list", { name: "Ciclo" }).scrollIntoViewIfNeeded();
       await page.waitForTimeout(400);
@@ -167,7 +187,7 @@ for (const { width, height } of [{ width: 360, height: 800 }, ...OVERFLOW_LANDSC
         )
           .map((el) => ({ el, r: el.getBoundingClientRect() }))
           .filter(({ r }) => r.width > 0 && (r.right > window.innerWidth + 0.5 || r.left < -0.5))
-          .filter(({ el }) => !el.closest(".tiles"))
+          .filter(({ el }) => !el.closest(".tiles, .figthumb"))
           .map(({ el }) => `${el.tagName}.${el.className}`),
       }));
       expect(m.doc).toBeLessThanOrEqual(m.inner);

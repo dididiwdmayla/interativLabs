@@ -1,0 +1,300 @@
+/*
+ * Traço das figuras em corte ("Por dentro"). Prefixo fk-. Espessuras em px
+ * de tela (vector-effect), cores só pelos tokens. Face cortada: cor do palco,
+ * hachura e chanfro. Superfície atrás do corte: mais escura, sem hachura.
+ */
+
+.fsheet {
+  position: absolute;
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.fdefs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.fsheet path,
+.fsheet line,
+.fsheet circle,
+.fsheet rect {
+  vector-effect: non-scaling-stroke;
+}
+
+/* ---------- padrões ---------- */
+
+.fdefs path {
+  fill: none;
+}
+
+.fk-hatch {
+  stroke: var(--color-ink);
+  opacity: 0.78;
+}
+
+.fk-fall {
+  stop-color: var(--color-shadow);
+  stop-opacity: 0;
+}
+
+.fk-fall--lit {
+  stop-color: var(--color-ink);
+  stop-opacity: 0.08;
+}
+
+.fk-fall--dark {
+  stop-opacity: 0.5;
+}
+
+.fk-fall--deep {
+  stop-opacity: 0.55;
+}
+
+.fk-tone {
+  stroke: var(--color-ink-faint);
+  opacity: 0.7;
+}
+
+.fk-brush {
+  stroke: var(--color-ink-2);
+  opacity: 0.32;
+}
+
+/* ---------- face cortada ---------- */
+
+.fk-shadow {
+  fill: var(--color-shadow);
+  fill-opacity: var(--shadow-opacity);
+  fill-rule: evenodd;
+}
+
+.fk-wall {
+  fill: var(--color-wall);
+  stroke: var(--color-ink-2);
+  stroke-width: calc(0.75px * var(--fk-bold, 1));
+  stroke-linejoin: round;
+  fill-rule: evenodd;
+}
+
+.fk-face {
+  fill: var(--color-stage);
+  fill-rule: evenodd;
+}
+
+.fk-fill {
+  fill-rule: evenodd;
+  stroke: none;
+}
+
+.fk-light {
+  fill: var(--color-ink);
+  fill-opacity: var(--opacity-bevel-light);
+  fill-rule: evenodd;
+}
+
+.fk-faint {
+  fill: var(--color-ink);
+  fill-opacity: var(--opacity-bevel-faint);
+  fill-rule: evenodd;
+}
+
+.fk-inner {
+  fill: none;
+  stroke: var(--color-ink-2);
+  stroke-width: calc(0.5px * var(--fk-bold, 1));
+}
+
+.fk-outline {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: calc(1.3px * var(--fk-bold, 1));
+  stroke-linejoin: round;
+}
+
+/* ---------- atrás do corte ---------- */
+
+.fk-behind {
+  fill: var(--color-chrome);
+  fill-rule: evenodd;
+}
+
+.fk-behind--deep {
+  fill: var(--color-shadow);
+}
+
+.fk-behind-line {
+  fill: none;
+  stroke: var(--color-ink-3);
+  stroke-width: calc(0.75px * var(--fk-bold, 1));
+  stroke-linejoin: round;
+}
+
+/* ---------- aço sem corte ---------- */
+
+.fk-steel {
+  fill: var(--color-raised);
+  fill-rule: evenodd;
+}
+
+.fk-form {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: calc(0.6px * var(--fk-bold, 1));
+  opacity: 0.5;
+}
+
+.fk-form--1 {
+  opacity: 0.34;
+}
+
+.fk-form--2 {
+  opacity: 0.24;
+}
+
+.fk-form--3 {
+  opacity: 0.16;
+}
+
+.fk-dark {
+  fill: var(--color-shadow);
+  fill-opacity: 0.45;
+}
+
+.fk-glow {
+  fill: var(--color-ink);
+  fill-opacity: 0.3;
+  fill-rule: evenodd;
+}
+
+/* ---------- torneados ---------- */
+
+.fk-body {
+  fill: var(--color-stage-low);
+}
+
+.fk-hollow .fk-body {
+  fill: var(--color-shadow);
+}
+
+.fk-line {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: calc(0.9px * var(--fk-bold, 1));
+  opacity: 0.9;
+}
+
+.fk-line--1 {
+  stroke-width: calc(0.75px * var(--fk-bold, 1));
+  opacity: 0.78;
+}
+
+.fk-line--2 {
+  stroke-width: calc(0.6px * var(--fk-bold, 1));
+  opacity: 0.42;
+}
+
+.fk-line--3 {
+  stroke-width: calc(0.5px * var(--fk-bold, 1));
+  opacity: 0.2;
+}
+
+.fk-glint {
+  fill: var(--color-ink);
+  fill-opacity: 0.88;
+}
+
+.fk-reflex {
+  fill: var(--color-ink);
+  fill-opacity: 0.5;
+}
+
+.fk-step {
+  fill: none;
+  stroke: var(--color-ink-2);
+  stroke-width: calc(0.6px * var(--fk-bold, 1));
+}
+
+.fk-edge {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: calc(1px * var(--fk-bold, 1));
+  stroke-linejoin: round;
+}
+
+/* o lado de dentro: a mesma luz, bem mais fraca */
+.fk-hollow .fk-line,
+.fk-hollow .fk-glint,
+.fk-hollow .fk-reflex {
+  opacity: 0.3;
+}
+
+.fk-hollow .fk-line--2 {
+  opacity: 0.2;
+}
+
+.fk-hollow .fk-line--3 {
+  opacity: 0.1;
+}
+
+.fk-hollow .fk-edge {
+  stroke: var(--color-ink-3);
+  stroke-width: calc(0.75px * var(--fk-bold, 1));
+}
+
+/* ---------- molas ---------- */
+
+.fsheet .fk-wire {
+  fill: none;
+  stroke-linecap: round;
+  /* o fio é medido em u: nunca muda de grossura ao comprimir */
+  vector-effect: none;
+}
+
+.fk-wire--back {
+  stroke: var(--color-ink-3);
+}
+
+.fk-wire--backcore {
+  stroke: var(--color-stage-low);
+}
+
+.fk-wire--shade {
+  stroke: var(--color-shadow);
+}
+
+.fk-wire--edge {
+  stroke: var(--color-ink);
+}
+
+.fk-wire--core {
+  stroke: var(--color-raised);
+}
+
+.fk-wire--glint {
+  stroke: var(--color-ink);
+  opacity: 0.85;
+}
+
+/* ---------- peça escolhida (ouro: a mão da pessoa) ---------- */
+
+.fk-pick {
+  display: none;
+  fill: none;
+  stroke: var(--color-gold);
+  stroke-width: var(--stroke-select);
+  stroke-linejoin: round;
+}
+
+.fk-pick.is-picked {
+  display: inline;
+}
+
+/* mola escolhida: o fio vira ouro */
+.is-picked .fk-wire--edge {
+  stroke: var(--color-gold);
+}
