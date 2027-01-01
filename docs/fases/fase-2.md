@@ -216,7 +216,7 @@ O "Lançador de cápsulas" que se realimenta sozinho saiu da lista do coordenado
 
 ## Lote visual 02 · itens 18–20
 
-Manifesto revisado em `docs/coordenacao/lote-02-manifesto.md`; originais aprovados em `art/entrada/lote-02/`.
+Manifesto revisado em `art/source/lote-02/asset-manifest.md`; originais aprovados em `art/source/lote-02/`.
 
 - **Item 18 — Pipeline com mais de um lote.** As 83 peças aprovadas no registry, sem mudar nenhum byte das saídas do lote 01. **Aceite:** hashes do lote 01 iguais; folhas de contato do lote 02; emenda invisível em 3×3, sem faixa fantasma.
 - **Item 19 — Telas que só esperavam imagem.** Capas em Exemplos e em "Novo projeto", objeto do dia a dia no "O que é?", cabeçalhos da gaveta, divisor e madeira nova. **Aceite:** capturas em 844×390, 390×844 e 1440×900; imagem só é pedida quando a folha abre.

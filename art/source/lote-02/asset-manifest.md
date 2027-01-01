@@ -1,8 +1,8 @@
 # asset-manifest — interativLabs, lote visual 02
 
-Escrito pelo coordenador geral em 31/12/2026. Pedidas 98 imagens; o Will entregou as 98 no mesmo dia. Revisão do lote: **83 aprovadas** (em `art/entrada/lote-02/`) e **15 para refazer** (seção "Revisões").
+Escrito pelo coordenador geral em 31/12/2026. Pedidas 98 imagens; o Will entregou as 98 no mesmo dia. Revisão do lote: **83 aprovadas** (em `art/source/lote-02/`) e **15 para refazer** (seção "Revisões").
 
-Na integração, os PNGs vão com `git mv` para `art/source/lote-02/`, e este arquivo vira `art/source/lote-02/asset-manifest.md`. Até lá, não crie `art/source/lote-02/`: `npm run assets` para com erro quando acha um lote sem configuração.
+Integrado na Fase 2, item 18: os originais estão em `art/source/lote-02/`, junto deste manifesto, e `npm run assets` processa os dois lotes.
 
 Nada neste lote lembra arma de fogo.
 

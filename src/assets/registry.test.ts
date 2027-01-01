@@ -3,7 +3,7 @@ import { join } from "node:path";
 import sharp from "sharp";
 import { assets, type Asset } from "./registry";
 
-describe("lote 01 registry", () => {
+describe("registry dos lotes 01 e 02", () => {
   it("resolves all sources beneath a non-root BASE_URL", async () => {
     vi.resetModules();
     vi.stubEnv("BASE_URL", "/laboratorio/");
@@ -20,8 +20,9 @@ describe("lote 01 registry", () => {
       vi.resetModules();
     }
   });
-  it("declares 23 unique outputs and includes every tint at 1x/2x", async () => {
-    expect(Object.keys(assets)).toHaveLength(23);
+  it("declares 23 + 88 unique outputs and includes every tint at 1x/2x", async () => {
+    // 23 do lote 01; do lote 02, 83 imagens, sendo que uma delas dá seis lascas
+    expect(Object.keys(assets)).toHaveLength(23 + 88);
     for (const [id, entry] of Object.entries(assets)) {
       const asset: Asset = entry;
       expect(asset.id).toBe(id);
@@ -30,6 +31,10 @@ describe("lote 01 registry", () => {
       expect(asset.anchor.y).toBeGreaterThanOrEqual(0);
       expect(asset.anchor.y).toBeLessThanOrEqual(1);
       if (asset.mmPerPx !== null) expect(asset.mmPerPx).toBeGreaterThan(0);
+      if (asset.diameter !== undefined) {
+        expect(asset.diameter).toBeGreaterThan(0.1);
+        expect(asset.diameter).toBeLessThan(1);
+      }
       for (const sources of [asset.src, ...asset.tints.map((tint) => tint.src)]) {
         for (const [key, factor] of [
           ["x1", 1],

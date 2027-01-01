@@ -95,7 +95,7 @@ export async function report(metrics, sheets, root) {
     "",
   );
   await writeFile(
-    join(root, "docs/capturas", settings.batch, "medidas.md"),
+    join(root, "docs/capturas/lote-01/medidas.md"),
     await format(lines.join("\n"), { parser: "markdown", printWidth: 110 }),
   );
 }

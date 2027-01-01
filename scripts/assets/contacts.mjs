@@ -9,13 +9,13 @@ const hex = (rgb) => "#" + rgb.map((v) => v.toString(16).padStart(2, "0")).join(
 const escape = (value) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
 const cfg = settings.contact;
 
-export async function contacts(prepared, root) {
+export async function contacts(prepared, root, batch) {
   const byId = new Map(prepared.map((item) => [item.spec.id, item]));
   const stage = prepared.find((item) => item.spec.paper?.token === "stage");
   const path = (item, token = null) =>
     join(root, "public", (item.metrics.files.find((f) => f.token === token) ?? item.metrics.files[0]).src.x1);
   const stageBuffer = await sharp(path(stage)).png().toBuffer();
-  const destination = join(root, "docs/capturas", settings.batch);
+  const destination = join(root, "docs/capturas", batch.id);
   const sheets = [];
   const sheet = async (width, height) => {
     const backgroundTile = await sharp(stageBuffer)
@@ -69,7 +69,7 @@ export async function contacts(prepared, root) {
           .toFile(filename);
         const bytes = (await stat(filename)).size;
         if (bytes > cfg.maxBytes) throw new Error(`Contact sheet exceeds size budget: ${name} (${bytes})`);
-        sheets.push({ path: `docs/capturas/${settings.batch}/${name}.webp`, width, height, bytes });
+        sheets.push({ path: `docs/capturas/${batch.id}/${name}.webp`, width, height, bytes });
       },
       async buffer() {
         return sharp(background).composite(layers).png().toBuffer();

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
-import { outputs, sourceIds, settings, colors } from "./config.mjs";
+import { batches, settings, colors } from "./config.mjs";
 import {
   image,
   keyBlack,
@@ -29,6 +29,9 @@ function synthetic(width, height, pixel) {
     for (let x = 0; x < width; x++) output.data.set(pixel(x, y), (y * width + x) * 4);
   return output;
 }
+
+const [lote01] = batches;
+const { outputs, sourceIds } = lote01;
 
 test("master PNG bytes still match the hashes recorded during ZIP extraction", async () => {
   const document = await readFile(
@@ -83,9 +86,9 @@ test("black key uses 12/235 and removes components below six pixels, with explic
   assert.equal(keyed.data[(2 * 40 + 3) * 4 + 3], 0);
   assert.equal(keyed.data[(6 * 40 + 2) * 4 + 3], 0);
   assert.equal(keyed.data[(9 * 40 + 2) * 4 + 3], 255);
-  assert.deepEqual(settings.preserveDots, ["tex-ink-wear", "fx-gas", "hw-rivet"]);
-  for (const id of settings.preserveDots) {
-    const preserved = keyBlack(raw, { preserveDots: settings.preserveDots.includes(id) });
+  assert.deepEqual(lote01.preserveDots, ["tex-ink-wear", "fx-gas", "hw-rivet"]);
+  for (const id of lote01.preserveDots) {
+    const preserved = keyBlack(raw, { preserveDots: lote01.preserveDots.includes(id) });
     assert.equal(preserved.data[(2 * 40 + 3) * 4 + 3], 255);
     assert.equal(preserved.data[(6 * 40 + 2) * 4 + 3], 255);
   }
