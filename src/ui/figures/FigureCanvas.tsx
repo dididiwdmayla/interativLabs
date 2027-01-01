@@ -10,7 +10,7 @@ import {
 } from "react";
 import { FigureDefs, type Ink } from "@/figures/art/Ink";
 import { FigureNodes, boldness } from "@/figures/art/nodes";
-import type { FigureView } from "@/figures/view";
+import type { FigureState, FigureView } from "@/figures/view";
 import { paperStyle } from "../paper";
 import { useElementSize } from "../useElementSize";
 import type { Player } from "./player";
@@ -52,11 +52,13 @@ export function FigureCanvas({
   view,
   player,
   region,
+  state,
   ref,
 }: {
   view: FigureView;
   player: Player;
   region: Region;
+  state: FigureState;
   ref?: Ref<CanvasHandle>;
 }) {
   const box = useRef<HTMLDivElement>(null);
@@ -117,10 +119,10 @@ export function FigureCanvas({
     Object.assign(l, { home, fit, raster, width, height });
     nodes.setScale(k, fit);
     place();
-    if (ready) view.write(nodes, player.t);
+    if (ready) view.write(nodes, player.t, state);
   });
 
-  useEffect(() => player.onFrame((t) => view.write(nodes, t)), [player, view, nodes]);
+  useEffect(() => player.onFrame((t) => view.write(nodes, t, state)), [player, view, nodes, state]);
 
   /* ---------- gestos ---------- */
 

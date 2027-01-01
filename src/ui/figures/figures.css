@@ -412,3 +412,163 @@
   line-height: 18px;
   color: var(--color-ink-2);
 }
+
+.figmenu__box {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--color-ink-3);
+  color: var(--color-gold);
+}
+
+.figmenu__item[aria-checked="true"] .figmenu__box {
+  border-color: var(--color-gold);
+}
+
+/* ---------- curvas ---------- */
+
+.figc {
+  position: absolute;
+  z-index: 2;
+  right: calc(env(safe-area-inset-right, 0px) + 22px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 66px);
+  width: min(196px, 25vw);
+}
+
+.figc__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink-2);
+  font-family: var(--font-ui);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.figc__chevron {
+  display: grid;
+  transform: rotate(0deg);
+  transition: transform var(--dur-quick) var(--ease-develop);
+}
+
+.figc[data-open="true"] .figc__chevron {
+  transform: rotate(180deg);
+}
+
+.figc__list {
+  display: grid;
+  gap: 6px;
+  margin-top: -14px;
+}
+
+.figc__curve {
+  display: grid;
+  margin: 0;
+}
+
+.figc__curve figcaption {
+  font-size: var(--text-label);
+  line-height: 13px;
+  color: var(--color-ink-2);
+  pointer-events: none;
+}
+
+.figc__plot {
+  height: 34px;
+  touch-action: none;
+  cursor: ew-resize;
+}
+
+.figc__plot svg {
+  display: block;
+  overflow: visible;
+}
+
+.figc__base,
+.figc__line,
+.figc__mark path {
+  fill: none;
+}
+
+.figc__base {
+  stroke: var(--color-ink-faint);
+  stroke-width: 1px;
+}
+
+.figc__line {
+  stroke: var(--color-ink);
+  stroke-width: 1.5px;
+  stroke-linejoin: round;
+}
+
+.figc__curve--ember .figc__line {
+  stroke: var(--color-ember);
+}
+
+.figc__mark path {
+  stroke: var(--color-ink-2);
+  stroke-width: 1px;
+  stroke-dasharray: 2 2;
+}
+
+.figc__mark text {
+  font-family: var(--font-callout);
+  font-style: italic;
+  font-size: 11px;
+  fill: var(--color-ink-2);
+}
+
+.figc__cursor path {
+  stroke: var(--color-gold);
+  stroke-width: 1px;
+}
+
+.figc__cursor circle {
+  fill: var(--color-gold);
+}
+
+.figp[data-layout="tall"] .figc {
+  order: 3;
+  position: static;
+  width: auto;
+  padding: var(--space-2) var(--space-5) 0;
+}
+
+.figp[data-layout="tall"] .figc__list {
+  gap: var(--space-3);
+}
+
+.figp[data-layout="tall"] .figc__plot {
+  height: clamp(44px, 9vh, 84px);
+}
+
+.figp[data-layout="wide"] .figc {
+  left: 456px;
+  right: auto;
+  bottom: 78px;
+  width: 320px;
+}
+
+.figp[data-layout="wide"] .figc__toggle {
+  justify-content: flex-start;
+}
+
+.figp[data-layout="wide"] .figc__list {
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin-top: -8px;
+}
+
+.figp[data-layout="wide"] .figc__plot {
+  height: 48px;
+}

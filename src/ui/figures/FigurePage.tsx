@@ -1,12 +1,14 @@
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useUiStore } from "@/editor/useUiStore";
 import { findFigure } from "@/figures/catalog";
-import { stageAt } from "@/figures/timeline";
-import type { FigureView } from "@/figures/view";
+import { soundsBetween, stageAt } from "@/figures/timeline";
+import type { FigureState, FigureView } from "@/figures/view";
+import { sound, useSoundPrefs } from "@/sound";
 import { Icon } from "../icons";
 import { useMedia } from "../useMedia";
 import { useSafeArea } from "../useSafeArea";
 import { FigureCanvas, type CanvasHandle, type Region } from "./FigureCanvas";
+import { Curves } from "./Curves";
 import { Player, SPEEDS, nextSpeed } from "./player";
 import { Ruler } from "./Ruler";
 import "./figures.css";
@@ -49,6 +51,10 @@ function FigureScreen({ view }: { view: FigureView }) {
   const [stage, setStage] = useState(0);
   const [menu, setMenu] = useState(false);
   const [about, setAbout] = useState(false);
+  const [forces, setForces] = useState(false);
+  const [curves, setCurves] = useState(true);
+  const effects = useSoundPrefs((s) => s.prefs.effects);
+  const state = useMemo<FigureState>(() => ({ forces }), [forces]);
   const canvas = useRef<CanvasHandle>(null);
 
   useEffect(() => player.onFrame((t) => setStage(stageAt(figure, t))), [player, figure]);
@@ -64,6 +70,18 @@ function FigureScreen({ view }: { view: FigureView }) {
       player.stop();
     };
   }, [player]);
+
+  // os sons do roteiro: só tocando para a frente, e nunca no Rápido
+  useEffect(() => {
+    player.listen((from, to, at) => {
+      if (at === "fast") return;
+      for (const e of soundsBetween(figure, from, to)) {
+        if (!e.sfx) continue;
+        sound.play(e.sfx, { gain: e.gain ?? 1 });
+      }
+    });
+    return () => player.listen(null);
+  }, [player, figure]);
 
   const goStage = (dir: -1 | 1) => {
     const t = player.t;
@@ -185,7 +203,7 @@ function FigureScreen({ view }: { view: FigureView }) {
 
   return (
     <main className="figp" data-layout={tall ? "tall" : wide ? "wide" : "flat"}>
-      <FigureCanvas ref={canvas} view={view} player={player} region={region} />
+      <FigureCanvas ref={canvas} view={view} player={player} region={region} state={state} />
       <header className="figp__top">
         <button type="button" className="figp__back" onClick={leave}>
           <span aria-hidden="true">‹</span> Por dentro
@@ -207,11 +225,19 @@ function FigureScreen({ view }: { view: FigureView }) {
         </div>
       </header>
       {text}
+      <Curves figure={figure} player={player} open={curves} onToggle={() => setCurves(!curves)} />
       {controls}
       {menu && (
         <>
           <div className="figp__veil" onPointerDown={() => setMenu(false)} />
           <div className="figmenu" role="menu" aria-label="Opções da figura">
+            <Check label="Forças" on={forces} onClick={() => setForces(!forces)} />
+            <Check label="Curvas" on={curves} onClick={() => setCurves(!curves)} />
+            <Check
+              label="Som"
+              on={effects}
+              onClick={() => useSoundPrefs.getState().setPrefs({ effects: !effects })}
+            />
             <button
               type="button"
               role="menuitem"
@@ -241,5 +267,27 @@ function FigureScreen({ view }: { view: FigureView }) {
         </>
       )}
     </main>
+  );
+}
+
+/** Linha do ⋯ que liga e desliga. */
+function Check({ label, on, onClick }: { label: string; on: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      role="menuitemcheckbox"
+      aria-checked={on}
+      className="figmenu__item"
+      onClick={onClick}
+    >
+      <span className="figmenu__box" aria-hidden="true">
+        {on && (
+          <svg viewBox="0 0 16 16" width="16" height="16">
+            <path d="M3 8.5L6.5 12L13 4" fill="none" stroke="currentColor" strokeWidth="1.8" />
+          </svg>
+        )}
+      </span>
+      {label}
+    </button>
   );
 }

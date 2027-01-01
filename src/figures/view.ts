@@ -4,6 +4,12 @@ import type { Ink } from "./art/Ink";
 import type { FigureNodes } from "./art/nodes";
 import type { Figure } from "./types";
 
+/** O que a pessoa ligou: vale em todo instante. */
+export interface FigureState {
+  /** as setas de força, ligadas no ⋯ */
+  forces: boolean;
+}
+
 /**
  * O que a página precisa de uma figura: o roteiro (dados puros) e o desenho.
  * A página, a régua, as curvas e a miniatura só conhecem isto; nada nelas
@@ -18,5 +24,5 @@ export interface FigureView {
   /** o desenho, em folhas (um corpo por folha) */
   Art: ComponentType<{ ink: Ink }>;
   /** escreve a pose do instante t nos nós: só transform, opacidade e molas */
-  write(nodes: FigureNodes, t: number): void;
+  write(nodes: FigureNodes, t: number, state: FigureState): void;
 }

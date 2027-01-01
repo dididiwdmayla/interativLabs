@@ -4,6 +4,8 @@ import { FigureNodes } from "@/figures/art/nodes";
 import type { FigureView } from "@/figures/view";
 import { useElementSize } from "../useElementSize";
 
+const STILL = { forces: false };
+
 /** Miniatura: o próprio desenho, na etapa 1, parado. */
 export function FigureThumb({ view }: { view: FigureView }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -16,7 +18,7 @@ export function FigureThumb({ view }: { view: FigureView }) {
   const ink = useMemo<Ink>(() => ({ uid, nodes, k, px: 0.8 / k, bold: 0.8 }), [uid, nodes, k]);
   useLayoutEffect(() => {
     nodes.setScale(k, k);
-    if (width > 0) view.write(nodes, 0);
+    if (width > 0) view.write(nodes, 0, STILL);
   });
   return (
     <span className="figthumb" ref={ref} style={{ height: h * k + 2 * pad }} aria-hidden="true">

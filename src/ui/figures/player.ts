@@ -29,7 +29,7 @@ const GLIDE = 0.36;
 export class Player {
   t = 0;
   state: PlayerState = { playing: false, speed: "slow" };
-  onAdvance: Advance | null = null;
+  private advance: Advance | null = null;
   private frames = new Set<Frame>();
   private listeners = new Set<() => void>();
   private raf = 0;
@@ -52,6 +52,11 @@ export class Player {
     this.frames.add(fn);
     fn(this.t);
     return () => void this.frames.delete(fn);
+  }
+
+  /** ouve o tempo que passa tocando */
+  listen(fn: Advance | null) {
+    this.advance = fn;
   }
 
   private set(patch: Partial<PlayerState>) {
@@ -85,9 +90,9 @@ export class Player {
       const rate = SPEEDS.find((s) => s.id === this.state.speed)?.rate ?? 1;
       const from = this.t;
       const to = from + dt * rate;
-      this.onAdvance?.(from, Math.min(to, this.duration), this.state.speed);
+      this.advance?.(from, Math.min(to, this.duration), this.state.speed);
       if (to >= this.duration) {
-        this.onAdvance?.(0, to - this.duration, this.state.speed);
+        this.advance?.(0, to - this.duration, this.state.speed);
         this.show(to - this.duration);
       } else this.show(to);
     }

@@ -1,7 +1,9 @@
 import type { FigureNodes } from "../art/nodes";
-import { sample } from "../timeline";
+import type { FigureState } from "../view";
+import { effectAt, sample } from "../timeline";
 import { COILS } from "./art";
 import { ciclo } from "./figure";
+import { FORCES, strength } from "./forces";
 import { pose, type Pose } from "./rig";
 import { FOLLOWER_FLOOR, G, MAG_FLOOR } from "./shapes";
 
@@ -9,7 +11,7 @@ import { FOLLOWER_FLOOR, G, MAG_FLOOR } from "./shapes";
 
 const f = (n: number) => n.toFixed(2);
 
-export function writeCiclo(nodes: FigureNodes, t: number): void {
+export function writeCiclo(nodes: FigureNodes, t: number, state: FigureState): void {
   const v = sample(ciclo, t);
   const p = pose(v);
   const b = p.body;
@@ -76,4 +78,39 @@ export function writeCiclo(nodes: FigureNodes, t: number): void {
   nodes.opacity("gas1", ramp(0, 0.12));
   nodes.opacity("gas2", ramp(0.15, 0.45));
   nodes.opacity("gas3", ramp(0.4, 0.8));
+
+  // efeitos: cada um é uma folha com transform e opacidade
+  const fx = (id: string, at: (k: number) => { x?: number; y?: number; s: number; o: number }) => {
+    const k = effectAt(ciclo, id, t);
+    nodes.opacity(id, k === null ? 0 : at(k).o);
+    if (k === null) return;
+    const e = at(k);
+    nodes.sheet(id, { x: e.x ?? 0, y: e.y ?? 0 }, e.s);
+  };
+  fx("spark", (k) => ({ s: 0.5 + 0.7 * Math.sqrt(k), o: 1 - k * k }));
+  fx("flash", (k) => ({
+    x: b.barrel.x,
+    s: 0.5 + 0.6 * Math.sqrt(k),
+    o: k < 0.15 ? k / 0.15 : (1 - k) / 0.85,
+  }));
+  fx("exhaust", (k) => ({
+    x: b.barrel.x,
+    s: 0.35 + 0.75 * (1 - (1 - k) ** 3),
+    o: k < 0.1 ? k / 0.1 : 1 - ((k - 0.1) / 0.9) ** 1.5,
+  }));
+  // a fumaça nasce devagar, sobe freando e se desfaz
+  const rise = (k: number, h: number, peak: number) => ({
+    y: -h * (1 - (1 - k) ** 1.7),
+    s: 0.55 + 0.6 * Math.sqrt(k),
+    o: peak * Math.min(1, k / 0.18) * (1 - Math.max(0, (k - 0.3) / 0.7)) ** 1.4,
+  });
+  fx("smoke-muzzle", (k) => ({ x: b.barrel.x - 30 * k, ...rise(k, 12, 0.85) }));
+  fx("smoke-port", (k) => ({ x: 30 * k, ...rise(k, 12, 0.72) }));
+
+  for (const q of FORCES) {
+    const id = `force-${q.id}`;
+    const o = state.forces ? strength(q.when, t) : 0;
+    nodes.opacity(id, o);
+    if (o > 0) put(id, q.on(p));
+  }
 }

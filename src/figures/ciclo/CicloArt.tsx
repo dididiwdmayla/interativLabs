@@ -2,6 +2,7 @@ import { memo, useMemo } from "react";
 import { assets } from "@/assets/registry";
 import { Behind, Coils, Cut, Round, Sheet, Stamp, Whole, type Ink } from "../art/Ink";
 import { COILS, cicloArt, type CicloDrawing } from "./art";
+import { FORCES, arrow } from "./forces";
 import { pileRest } from "./solids";
 import { CAM_PIN, G, PIN_SPRING } from "./shapes";
 import "./ciclo.css";
@@ -144,10 +145,31 @@ export const CicloArt = memo(function CicloArt({ ink }: { ink: Ink }) {
       <Sheet ink={ink} id="camPin" box={[CAM_PIN[0] - 8, CAM_PIN[1] - 8, 16, 16]}>
         <PivotHead at={CAM_PIN} d={8} />
       </Sheet>
+      <Sheet ink={ink} id="round" box={boxes.round}>
+        <WholeRound ink={ink} a={a} lit="roundLit" />
+      </Sheet>
+      <Sheet ink={ink} id="caseBack" box={boxes.case}>
+        <g ref={ink.nodes.ref("caseLit")}>
+          <path
+            className="fk-shadow"
+            d={b.caseCut.d}
+            transform={`translate(${f(2.4 * ink.px)} ${f(2.4 * ink.px)})`}
+          />
+        </g>
+        <CaseBack ink={ink} a={a} />
+        <g ref={ink.nodes.ref("charge")}>
+          <Charge dot={1.5} />
+        </g>
+      </Sheet>
       <Sheet ink={ink} id="gas" box={boxes.gas} pivot={G.muzzle}>
         <defs>
+          <radialGradient id={`${ink.uid}flash`}>
+            <stop offset="0" className="ciclo-flare" />
+            <stop offset="0.35" className="ciclo-flare ciclo-flare--mid" />
+            <stop offset="1" className="ciclo-flare ciclo-flare--out" />
+          </radialGradient>
           <clipPath id={`${ink.uid}borec`}>
-            <path d="M-4 -9H202.4V9H-4Z" />
+            <path d="M-4 -8.7H202.4V8.7H-4Z" />
           </clipPath>
         </defs>
         <g clipPath={`url(#${ink.uid}borec)`}>
@@ -165,22 +187,6 @@ export const CicloArt = memo(function CicloArt({ ink }: { ink: Ink }) {
               />
             ))}
           </g>
-        </g>
-      </Sheet>
-      <Sheet ink={ink} id="round" box={boxes.round}>
-        <WholeRound ink={ink} a={a} lit="roundLit" />
-      </Sheet>
-      <Sheet ink={ink} id="caseBack" box={boxes.case}>
-        <g ref={ink.nodes.ref("caseLit")}>
-          <path
-            className="fk-shadow"
-            d={b.caseCut.d}
-            transform={`translate(${f(2.4 * ink.px)} ${f(2.4 * ink.px)})`}
-          />
-        </g>
-        <CaseBack ink={ink} a={a} />
-        <g ref={ink.nodes.ref("charge")}>
-          <Charge dot={1.5} />
         </g>
       </Sheet>
       <Sheet ink={ink} id="bullet" box={boxes.bullet}>
@@ -264,6 +270,40 @@ export const CicloArt = memo(function CicloArt({ ink }: { ink: Ink }) {
           <Stamp a={assets["hw-screw-slot"]} w={10.4} />
         </g>
       </Sheet>
+      <Sheet ink={ink} id="flash" box={[150, -34, 78, 68]} pivot={[190, 0]}>
+        <circle cx="190" cy="0" r="32" fill={`url(#${ink.uid}flash)`} />
+      </Sheet>
+      <Sheet ink={ink} id="spark" box={[190, -24, 40, 48]} pivot={[210, 0]}>
+        <g transform="translate(209 0)">
+          <Stamp a={assets["fx-spark-2"]} w={30} />
+        </g>
+      </Sheet>
+      <Sheet ink={ink} id="exhaust" box={[-120, -50, 124, 100]} pivot={[-4, 0]}>
+        <g transform="translate(-6 0) scale(-1 1)">
+          <Stamp a={assets["fx-exhaust"]} w={104} />
+        </g>
+      </Sheet>
+      <Sheet ink={ink} id="smoke-muzzle" box={[-36, -84, 64, 88]} pivot={[-4, 0]}>
+        <g transform="translate(-4 2)">
+          <Stamp a={assets["fx-smoke-medium"]} w={48} />
+        </g>
+      </Sheet>
+      <Sheet ink={ink} id="smoke-port" box={[146, -106, 68, 90]} pivot={[180, -20]}>
+        <g transform="translate(180 -18)">
+          <Stamp a={assets["fx-smoke-large"]} w={50} />
+        </g>
+      </Sheet>
+      {FORCES.map((q) => {
+        const w = arrow(q);
+        return (
+          <Sheet key={q.id} ink={ink} id={`force-${q.id}`} box={w.box} pivot={q.pivot}>
+            <path className="ciclo-force-halo" d={w.body + w.head} />
+            <path className="ciclo-force" d={w.body} />
+            <path className="ciclo-force-grain" d={w.grain} />
+            <path className="ciclo-force ciclo-force--head" d={w.head} />
+          </Sheet>
+        );
+      })}
     </>
   );
 });

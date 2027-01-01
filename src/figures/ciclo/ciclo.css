@@ -70,3 +70,46 @@
 .ciclo-foot .fk-steel {
   fill: var(--color-wall);
 }
+
+/* ---------- queima ---------- */
+
+.ciclo-flare {
+  stop-color: var(--color-ember);
+  stop-opacity: 0.95;
+}
+
+.ciclo-flare--mid {
+  stop-opacity: 0.5;
+}
+
+.ciclo-flare--out {
+  stop-opacity: 0;
+}
+
+/* ---------- forças: setas de gravura em brasa ---------- */
+
+.ciclo-force-halo {
+  fill: var(--color-shadow);
+  stroke: var(--color-shadow);
+  stroke-width: calc(4px * var(--fk-bold, 1));
+  stroke-linejoin: round;
+  fill-opacity: 0.85;
+  stroke-opacity: 0.85;
+}
+
+.ciclo-force {
+  fill: var(--color-shadow);
+  stroke: var(--color-ember);
+  stroke-width: calc(1.2px * var(--fk-bold, 1));
+  stroke-linejoin: round;
+}
+
+.ciclo-force--head {
+  fill: var(--color-ember);
+}
+
+.ciclo-force-grain {
+  fill: none;
+  stroke: var(--color-ember);
+  stroke-width: calc(0.7px * var(--fk-bold, 1));
+}
