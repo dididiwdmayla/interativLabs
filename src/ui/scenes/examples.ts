@@ -1,3 +1,4 @@
+import type { AssetId } from "@/assets/registry";
 import { loadScene } from "@/model/scene";
 import type { Scene } from "@/model/types";
 import index from "../../../scenes/examples/index.json";
@@ -12,6 +13,8 @@ interface ExampleIndex {
   default: string;
   order: string[];
   descriptions?: Record<string, string>;
+  /** capa de cada exemplo: ID do registry */
+  covers: Record<string, string>;
 }
 
 const INDEX = index as ExampleIndex;
@@ -33,6 +36,7 @@ export interface ExampleEntry {
   title: string;
   description: string;
   figure: number;
+  cover: AssetId;
 }
 
 const firstSentence = (s: string | undefined) => (s ? (s.match(/^[^.]*\./)?.[0] ?? s) : "");
@@ -47,6 +51,8 @@ export const EXAMPLES: ExampleEntry[] = INDEX.order
     title: titles[fixtureKey(id)] ?? id,
     description: INDEX.descriptions?.[id] ?? firstSentence(notes[fixtureKey(id)]),
     figure: i + 1,
+    // o teste confere que todo exemplo da ordem tem capa no registry
+    cover: INDEX.covers[id] as AssetId,
   }));
 
 export async function loadExample(id: string): Promise<Scene> {

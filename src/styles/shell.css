@@ -912,6 +912,178 @@
   color: var(--color-ink-2);
 }
 
+/* ---------- gravuras do lote 02 ---------- */
+
+/* Exemplos: a capa em 3:2 à esquerda; "Fig. N" sobe para cima do nome */
+.menu__item--cover {
+  grid-template-columns: 96px minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    "cover fig"
+    "cover name"
+    "cover desc";
+}
+
+.menu__cover {
+  grid-area: cover;
+  width: 96px;
+  height: 64px;
+}
+
+.menu__cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (min-width: 1024px) {
+  .menu__item--cover {
+    grid-template-columns: 128px minmax(0, 1fr);
+  }
+
+  .menu__cover {
+    width: 128px;
+    height: 85px;
+  }
+}
+
+/* Novo projeto: dois cartões, capa em cima e nome embaixo */
+.newcards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  margin: var(--space-2) 0;
+}
+
+.newcard {
+  display: grid;
+  align-content: space-between;
+  justify-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: var(--touch-min);
+  padding: var(--space-2);
+  border: 1px solid var(--color-ink-faint);
+  background: var(--color-stage);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.newcard:active {
+  border-color: var(--color-gold);
+}
+
+.newcard__cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+}
+
+.newcard__name {
+  font-family: var(--font-title);
+  font-size: var(--text-button);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* "O que é?": o objeto do dia a dia embaixo dos textos */
+.explain__object {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  margin: var(--space-3) auto 0;
+}
+
+/* celular deitado: a animação e o objeto lado a lado no topo */
+@media (orientation: landscape) and (max-height: 500px) {
+  .sheet--explain {
+    width: min(460px, 60vw);
+  }
+
+  .sheet--explain .explain {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--space-3);
+  }
+
+  .explain .explainart {
+    grid-area: 1 / 1;
+    width: 100%;
+  }
+
+  .explain__object {
+    grid-area: 1 / 2;
+    margin: 0 auto;
+  }
+
+  .explain__text {
+    grid-column: 1 / -1;
+  }
+}
+
+/* camadas da peça: o cubo de bicicleta, quando ela só tem uma */
+.layerhub {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  margin: 0;
+}
+
+.layerhub__img {
+  width: 100%;
+  max-width: 120px;
+  height: auto;
+}
+
+.layerhub__text {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-ink-2);
+}
+
+/* gaveta: cabeçalho de grupo com figura à esquerda */
+.drawerhead {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.drawerhead__img {
+  width: 100%;
+  height: auto;
+}
+
+.drawerhead .sheet__group,
+.drawerhead .sheet__lede {
+  margin: 0;
+}
+
+.tiles + .drawerhead {
+  margin-top: var(--space-5);
+}
+
+/* menu ☰: a gravura no lugar do fio duplo */
+.sheet--main .sheet__head {
+  border-bottom: 0;
+}
+
+.sheet__ornament {
+  flex: none;
+  align-self: center;
+  width: calc(100% - 2 * var(--space-4));
+  max-width: 280px;
+  height: auto;
+}
+
 /* ---------- propriedades (só leitura) ---------- */
 
 .fields {
@@ -2572,7 +2744,7 @@
   color: var(--color-ink);
 }
 
-.explain__text:last-child {
+.explain__text:last-of-type {
   color: var(--color-ink-2);
   font-style: italic;
 }

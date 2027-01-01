@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { EXPLAIN, EXPLAIN_ORDER } from "@/editor/explain";
+import { assets } from "@/assets/registry";
 import { LINK_LABEL } from "@/editor/names";
 import type { LinkKind } from "@/model/types";
 import { ExplainArt } from "./ExplainArt";
@@ -38,14 +39,22 @@ describe('cartões "o que é"', () => {
       expect(classes.filter((c) => animated.has(c)).length).toBeGreaterThan(0);
     });
 
+  it("cada cartão tem a gravura do objeto do dia a dia no registry", () => {
+    for (const e of Object.values(EXPLAIN)) {
+      expect(e.object).toMatch(/^real-/);
+      expect(Object.keys(assets)).toContain(e.object);
+    }
+  });
+
   it("cápsula (peça do ciclo): até três frases curtas e uma animação", () => {
     const e = EXPLAIN.capsule;
     expect(e.title).toBe("Cápsula");
     expect(e.text.length).toBeLessThanOrEqual(3);
-    for (const t of e.text) {
-      expect(t.match(/[.!?](\s|$)/g)?.length).toBe(1);
-      expect(t.length).toBeLessThanOrEqual(110);
-    }
+    // o terceiro item cita o objeto do dia a dia: são duas frases
+    e.text.forEach((t, i) => {
+      expect(t.match(/[.!?](\s|$)/g)?.length).toBe(i === 2 ? 2 : 1);
+      expect(t.length).toBeLessThanOrEqual(i === 2 ? 180 : 110);
+    });
     const html = renderToStaticMarkup(<ExplainArt kind="capsule" />);
     const classes = [...html.matchAll(/class="([^"]+)"/g)].flatMap((m) => (m[1] ?? "").split(" "));
     expect(classes.filter((c) => animated.has(c)).length).toBeGreaterThan(2);

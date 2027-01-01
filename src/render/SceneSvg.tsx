@@ -109,7 +109,7 @@ const Defs = memo(function Defs({ uid, step, woods }: { uid: string; step: numbe
         </pattern>,
       );
   }
-  const wood = assets["hatch-wood"];
+  const wood = assets["hatch-wood-fine"];
   const woodSrc = wood.tints.find((t) => t.token === "ink-2")?.src ?? wood.src;
   const k = hatchScale(step);
   for (const m of woods) {

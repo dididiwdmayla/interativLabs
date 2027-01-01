@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AssetImg } from "../AssetImg";
 import {
   extendProfile,
   mergeCandidates,
@@ -151,6 +152,14 @@ export function PartLayers({ scene, part, layer }: { scene: Scene; part: Part; l
         Fundir peças aparafusadas
       </button>
       {merge.reason && <p className="card__empty">{merge.reason}</p>}
+      {occupied.length === 1 && (
+        <figure className="layerhub">
+          <AssetImg id="real-layers" className="layerhub__img" />
+          <figcaption className="layerhub__text">
+            Como no cubo de uma bicicleta: a catraca e a roda dentada giram juntas, cada uma na sua fatia.
+          </figcaption>
+        </figure>
+      )}
     </section>
   );
 }

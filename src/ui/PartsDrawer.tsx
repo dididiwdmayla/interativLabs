@@ -6,6 +6,7 @@ import type { Scene } from "@/model/types";
 import { GENERATORS, buildPart, type Generator } from "@/parts";
 import { prepareScene } from "@/render/prepare";
 import { thumbnailSvg } from "@/render/thumbnail";
+import { AssetImg } from "./AssetImg";
 import { Sheet } from "./Sheet";
 import { stageApi } from "./stageApi";
 
@@ -149,19 +150,30 @@ export function PartsDrawer() {
   };
   return (
     <Sheet title="Peças prontas" side="tools" className={`sheet--drawer${away ? " is-away" : ""}`}>
-      <p className="sheet__lede">
-        Arraste para a prancha ou toque para pôr no centro. Entra na camada ativa.
-      </p>
+      <div className="drawerhead">
+        <AssetImg id="drawer-parts" className="drawerhead__img" />
+        <div>
+          <h3 className="sheet__group">Peças</h3>
+          <p className="sheet__lede">
+            Arraste para a prancha ou toque para pôr no centro. Entra na camada ativa.
+          </p>
+        </div>
+      </div>
       <ul className="tiles">
         {GENERATORS.filter((g) => !g.category).map((g) => (
           <Tile key={g.id} g={g} onPlace={place} />
         ))}
       </ul>
-      <h3 className="sheet__group">Ciclo</h3>
-      <p className="sheet__lede">
-        Cápsula com a esfera presa, extrator que já entra cravado e ejetor fixo. Gás didático, proporções
-        inventadas.
-      </p>
+      <div className="drawerhead">
+        <AssetImg id="drawer-cycle" className="drawerhead__img" />
+        <div>
+          <h3 className="sheet__group">Ciclo</h3>
+          <p className="sheet__lede">
+            Cápsula com a esfera presa, extrator que já entra cravado e ejetor fixo. Gás didático, proporções
+            inventadas.
+          </p>
+        </div>
+      </div>
       <ul className="tiles" aria-label="Ciclo">
         {GENERATORS.filter((g) => g.category === "ciclo").map((g) => (
           <Tile key={g.id} g={g} onPlace={place} />

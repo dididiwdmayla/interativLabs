@@ -1561,13 +1561,13 @@ exports[`montagem da cena em SVG > estrutura estável: trava 1`] = `
       pattern
         path class=hatch hatch--body
       pattern
-        image href=/assets/materiais/hatch-wood@2x.webp
+        image href=/assets/materiais/hatch-wood-fine@2x.webp
       pattern
-        image href=/assets/materiais/hatch-wood@2x.webp
+        image href=/assets/materiais/hatch-wood-fine@2x.webp
       pattern
-        image href=/assets/materiais/hatch-wood@2x.webp
+        image href=/assets/materiais/hatch-wood-fine@2x.webp
       pattern
-        image href=/assets/materiais/hatch-wood@2x.webp
+        image href=/assets/materiais/hatch-wood-fine@2x.webp
       image href=/assets/ferragens/hw-screw-slot@2x.webp
       image href=/assets/ferragens/hw-screw-slot-gold@2x.webp
       image href=/assets/ferragens/hw-screw-hex@2x.webp

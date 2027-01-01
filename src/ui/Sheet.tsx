@@ -13,13 +13,16 @@ interface SheetProps {
   onClose?: () => void;
   /** lado físico, quando precisa fugir de algo na prancha (o cartão foge da peça) */
   place?: "left" | "right";
+  /** gravura embaixo do título, no lugar do fio duplo */
+  ornament?: ReactNode;
 }
 
 /**
  * Folha lateral em paisagem e no computador; folha de baixo em retrato.
  * Cabeçalho com o título em Old Standard TT caixa alta e fio duplo.
  */
-export function Sheet({ title, side, children, modal = true, className = "", onClose, place }: SheetProps) {
+export function Sheet(props: SheetProps) {
+  const { title, side, children, modal = true, className = "", onClose, place, ornament } = props;
   const uid = useId();
   const setSheet = useUiStore((s) => s.setSheet);
   const ref = useRef<HTMLElement>(null);
@@ -59,6 +62,7 @@ export function Sheet({ title, side, children, modal = true, className = "", onC
           <Icon name="close" uid={`${uid}x`} />
         </button>
       </header>
+      {ornament}
       <div className="sheet__body">{children}</div>
     </aside>
   );
