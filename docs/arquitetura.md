@@ -24,6 +24,7 @@ Scene (JSON) ──compile──▶ EngineWorld ──step──▶ Snapshot ─
 | `src/engine` | Adaptador do motor: compila a cena, aplica forças customizadas, devolve snapshots | Conhecer o renderizador |
 | `src/sim` | Laço de passo fixo, gravação de quadros, linha do tempo, eventos (sensor, câmara) | Tocar DOM |
 | `src/parts` | Geradores paramétricos: mola, engrenagem, cremalheira, came, catraca, alavanca, parafuso | Guardar estado |
+| `src/figures` | Figuras de "Por dentro": roteiro em dados puros e o desenho em corte (§11) | Usar `src/engine`, `src/sim` ou o formato da cena; virar peça do editor |
 | `src/render` | Desenho SVG da cena e do snapshot: peças, materiais, ligações, efeitos | Alterar a cena |
 | `src/editor` | Ferramentas, seleção, encaixes, comandos de desfazer/refazer | Falar direto com o motor |
 | `src/ui` | Painéis, barras, folhas, campos, menus | Lógica de domínio |
@@ -643,3 +644,49 @@ A variante B é desenhada como contornos tracejados em ouro sobre a A (`src/rend
 - O evento por cruzamento só vem dos instrumentos prontos; a interface oferece só tiques da régua.
 - A "saída" do Lançador (10,59 m/s) fica a 0,01 m/s do limite de 10,6 do aceite (10,3 ± 0,3); a cena de teste do exemplo mede 10,586 pelo pico na boca.
 
+## 11. Por dentro
+
+Cortes animados que explicam um mecanismo conhecido. Rota `#por-dentro/<id>`, carregada à parte (`lazy`); entrada pela aba "Por dentro" do menu.
+
+### O que não é
+
+Não é simulação nem cena: não usa `src/engine`, `src/sim` nem `src/model`, não abre no editor, não vira peça e não se exporta. É roteiro: quadros-chave num relógio de desenho. A unidade é "u" de desenho e não corresponde a medida nenhuma; não entram modelo, marca, calibre, folga, força ou pressão.
+
+### O formato
+
+`Figure` (`src/figures/types.ts`), só dados, testável no Node:
+
+| Campo | O que é |
+| --- | --- |
+| `stages` | título, texto e início de cada etapa, em ordem |
+| `parts` | as peças que respondem ao toque: id, número, nome e frase |
+| `tracks` | trilhas de quadros-chave `[t, valor, curva]`; a curva é a do trecho que chega ao quadro |
+| `events` | instantes com som (ids de `src/sound`) ou efeito visual |
+| `curves` | trilhas de 0 a 1 mostradas em gráfico, sem eixo numerado |
+
+`sample(figura, t)` devolve o valor de todas as trilhas num instante. É uma função pura de `t`: arrastar a régua para trás dá o mesmo quadro que tocar para a frente.
+
+### Do roteiro à tela
+
+`FigureView` (`src/figures/view.ts`) é tudo o que a página conhece; régua, curvas, miniatura, números e toque não sabem qual figura está aberta.
+
+- `sample()` → `pose()` (`rig.ts`): as trilhas mandam nos corpos que comandam; os que só obedecem (retém, barra, extrator, haste do cão) saem da geometria. Os caminhos que dependem de contato vêm prontos em `paths.ts`, gerado por `scripts/figures/ciclo-paths.ts`: mudou `shapes.ts`, rode `node scripts/run-ts.mjs scripts/figures/ciclo-paths.ts`.
+- `pose()` → `write()`: escreve em `FigureNodes`. Cada corpo é uma folha `<svg>` composta à parte; por quadro só mudam `transform`, `opacity` e o `d` das molas. Um teste no navegador reprova qualquer outra coisa.
+- O traço é fixo em px de tela e refeito quando a escala assenta (pinça, explodida); durante o gesto só o conjunto é ampliado.
+- `src/figures/art/` é o traço comum: face serrada com hachura, chanfro e sombra (`Cut`), peça inteira (`Whole`), torneada (`Round`), molas (`Coils`).
+
+### Vistas
+
+- **Corte**: a figura.
+- **Por fora** (`Outside`): folhas por cima do corte, com as mesmas poses; entram por máscara na direção da luz e só existem enquanto estão ligadas.
+- **Explodida**: `explode.ts` dá a cada grupo um caminho em trechos, função de um controle de 0 a 1; montar é percorrer o mesmo caminho de volta. `exploded` é o enquadramento dela.
+- **Números** (`numbers.ts`): arranjo em px de tela que proíbe linha cruzando linha ou número. Tocando, o arranjo é o do repouso e o número some enquanto a peça dele está fora do lugar.
+- **Toque** (`pick.ts`): a peça da frente sob o dedo; as finas ganham área até 44 px.
+
+### Como acrescentar outra
+
+1. `src/figures/<id>/figure.ts` com o roteiro, e as formas em "u" com `ring.ts`.
+2. Um `pose()` que leve as trilhas aos corpos e um `write()` que escreva nas folhas.
+3. O desenho com os componentes de `art/`, a vista por fora, os trechos da explodida e, por peça, silhueta (`spots`) e ponto de chamada (`anchors`).
+4. Reunir em `FigureView` e pôr em `FIGURES` (`catalog.ts`). Cartão, rota, régua, curvas e sons vêm de graça.
+5. Testes: etapas em ordem, trilhas contínuas, peças paradas sem se atravessar, nada coberto na explodida e fim do ciclo igual ao começo. Os de `ciclo.test.ts` servem de molde.
