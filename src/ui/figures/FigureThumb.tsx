@@ -4,7 +4,7 @@ import { FigureNodes } from "@/figures/art/nodes";
 import type { FigureView } from "@/figures/view";
 import { useElementSize } from "../useElementSize";
 
-const STILL = { forces: false };
+const STILL = { forces: false, explode: 0 };
 
 /** Miniatura: o próprio desenho, na etapa 1, parado. */
 export function FigureThumb({ view }: { view: FigureView }) {

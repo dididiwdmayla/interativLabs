@@ -294,6 +294,135 @@
   line-height: 23px;
 }
 
+/* ---------- vistas ---------- */
+
+.figp__looks {
+  display: flex;
+}
+
+.figp__look {
+  min-height: var(--touch-min);
+  padding: 0 10px;
+  border: 1px solid var(--color-ink-3);
+  border-left-width: 0;
+  background: var(--color-chrome-float);
+  color: var(--color-ink-2);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.figp__look:first-child {
+  border-left-width: 1px;
+}
+
+.figp__look[aria-pressed="true"] {
+  color: var(--color-gold);
+  box-shadow: inset 0 -2px 0 var(--color-gold);
+}
+
+/* sem lugar para o título entre o voltar e as vistas */
+@media (max-width: 760px) {
+  .figp[data-layout="flat"] .figp__title {
+    visibility: hidden;
+    width: 0;
+  }
+}
+
+.figp__end {
+  flex: none;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-ink-2);
+}
+
+.figp__stagename--part {
+  color: var(--color-gold);
+}
+
+/* por fora entra como uma revelação na direção da luz, de cima à esquerda */
+.figp__outside {
+  position: absolute;
+}
+
+.figp__outside[data-wipe="in"],
+.figp__outside[data-wipe="leave"] {
+  mask-image: linear-gradient(135deg, black 46%, transparent 54%);
+  mask-size: 220% 220%;
+  mask-repeat: no-repeat;
+  animation: fig-wipe var(--dur-develop) var(--ease-develop) both;
+}
+
+.figp__outside[data-wipe="leave"] {
+  mask-image: linear-gradient(135deg, transparent 46%, black 54%);
+}
+
+@keyframes fig-wipe {
+  from {
+    mask-position: 100% 100%;
+  }
+
+  to {
+    mask-position: 0% 0%;
+  }
+}
+
+/* ---------- números ---------- */
+
+.fign {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.fign__call {
+  transition: opacity var(--dur-quick) linear;
+}
+
+.fign__halo,
+.fign__line {
+  fill: none;
+}
+
+.fign__halo {
+  stroke: var(--color-stage);
+  stroke-width: 3px;
+  opacity: 0.7;
+}
+
+.fign__line {
+  stroke: var(--color-ink);
+  stroke-width: var(--stroke-callout);
+}
+
+.fign__dot {
+  fill: var(--color-ink);
+}
+
+.fign text {
+  font-family: var(--font-callout);
+  font-style: italic;
+  font-size: 16px;
+  fill: var(--color-ink);
+}
+
+.fign .is-picked .fign__line {
+  stroke: var(--color-gold);
+}
+
+.fign .is-picked .fign__dot,
+.fign .is-picked text {
+  fill: var(--color-gold);
+}
+
+.figmenu__item:disabled {
+  color: var(--color-ink-3);
+  cursor: default;
+}
+
 /* ---------- retrato: desenho, texto e controles em pilha ---------- */
 
 .figp[data-layout="tall"] {
@@ -323,6 +452,19 @@
   line-height: 16px;
 }
 
+.figp[data-layout="tall"][data-look="apart"] .figp__stage {
+  max-height: none;
+}
+
+.figp[data-layout="tall"] .figp__looks {
+  order: 2;
+  margin: var(--space-2) var(--space-5) 0;
+}
+
+.figp[data-layout="tall"] .figp__look {
+  flex: 1 1 0;
+}
+
 .figp[data-layout="tall"] .figp__text {
   order: 2;
   position: static;
@@ -342,6 +484,12 @@
   flex-wrap: wrap;
   margin-top: auto;
   padding: 0 var(--space-4);
+}
+
+.figp[data-layout="tall"][data-look="apart"] .figp__controls {
+  justify-content: space-between;
+  min-height: 92px;
+  align-content: flex-start;
 }
 
 .figp[data-layout="tall"] .figr {

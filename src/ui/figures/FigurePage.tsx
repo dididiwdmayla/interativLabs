@@ -2,20 +2,28 @@ import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } fro
 import { useUiStore } from "@/editor/useUiStore";
 import { findFigure } from "@/figures/catalog";
 import { soundsBetween, stageAt } from "@/figures/timeline";
-import type { FigureState, FigureView } from "@/figures/view";
+import type { FigureView } from "@/figures/view";
 import { sound, useSoundPrefs } from "@/sound";
 import { Icon } from "../icons";
 import { useMedia } from "../useMedia";
 import { useSafeArea } from "../useSafeArea";
-import { FigureCanvas, type CanvasHandle, type Region } from "./FigureCanvas";
+import { FigureCanvas, type Look, type Region } from "./FigureCanvas";
 import { Curves } from "./Curves";
 import { Player, SPEEDS, nextSpeed } from "./player";
 import { Ruler } from "./Ruler";
+import { Spread } from "./spread";
+import { Spreader } from "./Spreader";
 import "./figures.css";
 
 const TALL = "(orientation: portrait) and (max-width: 820px)";
 const WIDE = "(min-width: 1100px) and (min-height: 600px)";
 const REDUCED = "(prefers-reduced-motion: reduce)";
+
+const LOOKS: readonly { id: Look; name: string }[] = [
+  { id: "cut", name: "Corte" },
+  { id: "out", name: "Por fora" },
+  { id: "apart", name: "Explodida" },
+];
 
 /** Volta ao menu, na aba de onde a pessoa veio. */
 function leave() {
@@ -54,8 +62,20 @@ function FigureScreen({ view }: { view: FigureView }) {
   const [forces, setForces] = useState(false);
   const [curves, setCurves] = useState(true);
   const effects = useSoundPrefs((s) => s.prefs.effects);
-  const state = useMemo<FigureState>(() => ({ forces }), [forces]);
-  const canvas = useRef<CanvasHandle>(null);
+  const [spread] = useState(() => new Spread());
+  const [look, setLook] = useState<Look>("cut");
+  const apart = look === "apart";
+  // ligados na Explodida, opcionais no Corte
+  const [numbersCut, setNumbersCut] = useState(false);
+  const [numbersApart, setNumbersApart] = useState(true);
+  const numbers = look === "cut" ? numbersCut : apart && numbersApart;
+  const [picked, setPicked] = useState<string | null>(null);
+
+  const change = (to: Look) => {
+    if (to === look) return;
+    setLook(to);
+    if (to === "out") setPicked(null);
+  };
 
   useEffect(() => player.onFrame((t) => setStage(stageAt(figure, t))), [player, figure]);
 
@@ -101,8 +121,11 @@ function FigureScreen({ view }: { view: FigureView }) {
       if (e.key === "Escape") {
         if (about) setAbout(false);
         else if (menu) setMenu(false);
+        else if (picked) setPicked(null);
         else return;
-      } else if (e.key === " ") {
+      } else if (apart)
+        return; // parada na etapa 1
+      else if (e.key === " ") {
         if (button) return; // o espaço já aciona o botão em foco
         player.toggle();
       } else if (el.closest("input")) return;
@@ -127,24 +150,49 @@ function FigureScreen({ view }: { view: FigureView }) {
   }, []);
 
   const region = useMemo<Region>(() => {
+    if (tall && apart) return { left: 34, right: 42, top: 30, bottom: 30 };
     if (tall) return { left: 18, right: 18, top: 18, bottom: 18 };
     if (wide) return { left: 90, right: 90, top: 76, bottom: 150 };
-    return { left: 20 + safe.left, right: 20 + safe.right, top: 54, bottom: 60 + safe.bottom };
-  }, [tall, wide, safe]);
+    return { left: 20 + safe.left, right: 20 + safe.right, top: 62, bottom: 60 + safe.bottom };
+  }, [tall, wide, safe, apart]);
 
   const now = figure.stages[stage];
+  const part = figure.parts.find((p) => p.id === picked);
   const text = (
-    <div className="figp__text" aria-live={playing ? "off" : "polite"}>
-      <h2 className="figp__stagename">
-        <span className="figp__n">{stage + 1}</span>
-        {now?.title}
+    <div className="figp__text" aria-live={part || !playing ? "polite" : "off"}>
+      <h2 className={`figp__stagename${part ? " figp__stagename--part" : ""}`}>
+        {(part || !apart) && <span className="figp__n">{part ? part.number : stage + 1}</span>}
+        {part ? part.name : apart ? "Vista explodida" : now?.title}
       </h2>
-      <p className="figp__words">{now?.text}</p>
+      <p className="figp__words">
+        {part ? part.text : apart ? "Toque numa peça para saber o que ela faz." : now?.text}
+      </p>
     </div>
   );
 
   const speedName = SPEEDS.find((s) => s.id === speed)?.name;
-  const controls = (
+  const looks = (
+    <div className="figp__looks" role="group" aria-label="Vista">
+      {LOOKS.map((l) => (
+        <button
+          key={l.id}
+          type="button"
+          className="figp__look"
+          aria-pressed={look === l.id}
+          onClick={() => change(l.id)}
+        >
+          {l.name}
+        </button>
+      ))}
+    </div>
+  );
+  const controls = apart ? (
+    <div className="figp__controls" role="group" aria-label="Afastamento">
+      <span className="figp__end">Montada</span>
+      <Spreader spread={spread} />
+      <span className="figp__end">Afastada</span>
+    </div>
+  ) : (
     <div className="figp__controls" role="group" aria-label="Andamento">
       <button
         type="button"
@@ -202,14 +250,26 @@ function FigureScreen({ view }: { view: FigureView }) {
   );
 
   return (
-    <main className="figp" data-layout={tall ? "tall" : wide ? "wide" : "flat"}>
-      <FigureCanvas ref={canvas} view={view} player={player} region={region} state={state} />
+    <main className="figp" data-look={look} data-layout={tall ? "tall" : wide ? "wide" : "flat"}>
+      <FigureCanvas
+        view={view}
+        player={player}
+        spread={spread}
+        region={region}
+        look={look}
+        forces={forces && look === "cut"}
+        numbers={numbers}
+        picked={picked}
+        onPick={setPicked}
+        reduced={reduced}
+      />
       <header className="figp__top">
         <button type="button" className="figp__back" onClick={leave}>
           <span aria-hidden="true">‹</span> Por dentro
         </button>
         <h1 className="figp__title">{figure.title}</h1>
         <div className="figp__right">
+          {!tall && looks}
           <button
             type="button"
             className="tool figp__more"
@@ -224,15 +284,27 @@ function FigureScreen({ view }: { view: FigureView }) {
           </button>
         </div>
       </header>
+      {tall && looks}
       {text}
-      <Curves figure={figure} player={player} open={curves} onToggle={() => setCurves(!curves)} />
+      {!apart && <Curves figure={figure} player={player} open={curves} onToggle={() => setCurves(!curves)} />}
       {controls}
       {menu && (
         <>
           <div className="figp__veil" onPointerDown={() => setMenu(false)} />
           <div className="figmenu" role="menu" aria-label="Opções da figura">
-            <Check label="Forças" on={forces} onClick={() => setForces(!forces)} />
-            <Check label="Curvas" on={curves} onClick={() => setCurves(!curves)} />
+            <Check
+              label="Forças"
+              on={forces && look === "cut"}
+              off={look !== "cut"}
+              onClick={() => setForces(!forces)}
+            />
+            <Check label="Curvas" on={curves && !apart} off={apart} onClick={() => setCurves(!curves)} />
+            <Check
+              label="Números"
+              on={numbers}
+              off={look === "out"}
+              onClick={() => (apart ? setNumbersApart(!numbersApart) : setNumbersCut(!numbersCut))}
+            />
             <Check
               label="Som"
               on={effects}
@@ -271,12 +343,24 @@ function FigureScreen({ view }: { view: FigureView }) {
 }
 
 /** Linha do ⋯ que liga e desliga. */
-function Check({ label, on, onClick }: { label: string; on: boolean; onClick: () => void }) {
+function Check({
+  label,
+  on,
+  off,
+  onClick,
+}: {
+  label: string;
+  on: boolean;
+  /** não vale na vista atual */
+  off?: boolean;
+  onClick: () => void;
+}) {
   return (
     <button
       type="button"
       role="menuitemcheckbox"
       aria-checked={on}
+      disabled={off}
       className="figmenu__item"
       onClick={onClick}
     >

@@ -2,6 +2,7 @@ import { memo, useMemo } from "react";
 import { assets } from "@/assets/registry";
 import { Behind, Coils, Cut, Round, Sheet, Stamp, Whole, type Ink } from "../art/Ink";
 import { COILS, cicloArt, type CicloDrawing } from "./art";
+import { AXES, EXPLODED } from "./explode";
 import { FORCES, arrow } from "./forces";
 import { pileRest } from "./solids";
 import { CAM_PIN, G, PIN_SPRING } from "./shapes";
@@ -58,6 +59,7 @@ function WholeRound({ ink, a, lit }: { ink: Ink; a: CicloDrawing; lit?: string }
       <Charge dot={1.5} />
       <Round ink={ink} t={a.turned.bullet} />
       <CaseFront ink={ink} a={a} />
+      <path className="fk-pick" data-pick="round" d={a.shell} />
     </>
   );
 }
@@ -100,6 +102,11 @@ export const CicloArt = memo(function CicloArt({ ink }: { ink: Ink }) {
   const seatAngle = (Math.atan2(G.seat[1] - G.strut[1], G.seat[0] - G.strut[0]) * 180) / Math.PI;
   return (
     <>
+      <Sheet ink={ink} id="axes" box={EXPLODED}>
+        {AXES.map(([p, q], i) => (
+          <path key={i} className="ciclo-axis" d={`M${p[0]} ${p[1]}L${q[0]} ${q[1]}`} />
+        ))}
+      </Sheet>
       <Sheet ink={ink} id="slideBack" box={boxes.slideBack}>
         <Behind ink={ink} d={a.back.slide} />
         <Round ink={ink} t={turned.channel} hollow />
@@ -209,9 +216,8 @@ export const CicloArt = memo(function CicloArt({ ink }: { ink: Ink }) {
         <Round ink={ink} t={turned.rod} pick="rod" />
       </Sheet>
       <Sheet ink={ink} id="spring" box={[6, G.springAxis - 14, 140, 28]}>
-        <g ref={ink.nodes.ref("recoilAt")}>
+        <g ref={ink.nodes.ref("recoilAt")} data-pick="spring">
           <Coils ink={ink} id="coil-recoil" wire={COILS.recoil.wire} part="front" />
-          <path ref={ink.nodes.ref("springPick")} className="fk-pick" data-pick="spring" />
         </g>
       </Sheet>
       <Sheet ink={ink} id="pin" box={boxes.pin}>

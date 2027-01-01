@@ -163,3 +163,92 @@ test("o som toca para a frente em Devagar e Normal, nunca arrastando nem no Ráp
   await expect.poll(async () => (await now(page)).t, { timeout: 6000 }).toBeGreaterThan(9.5);
   expect((await played()).length).toBe(3);
 });
+
+const look = (page: Page, name: string) => page.getByRole("button", { name, exact: true }).click();
+const spreadNow = (page: Page) => page.locator(".figr--spread").getAttribute("aria-valuenow");
+
+test("Por fora entra por máscara, o ciclo segue rodando e a volta ao Corte desmonta a camada", async ({
+  page,
+}) => {
+  await open(page);
+  const t0 = (await now(page)).t;
+  await look(page, "Por fora");
+  await expect(page.locator(".figp__outside")).toHaveAttribute("data-wipe", "in");
+  await expect(page.locator(".figp__outside")).toHaveAttribute("data-wipe", "on");
+  const a = await now(page);
+  expect(a.playing).toBe(true);
+  expect(a.t).toBeGreaterThan(t0);
+  await look(page, "Corte");
+  await expect(page.locator(".figp__outside")).toHaveCount(0);
+});
+
+test("Explodida leva à etapa 1, pausa, afasta de 0 a 100% e monta tudo de novo ao sair", async ({ page }) => {
+  await open(page);
+  const at = (id: string) =>
+    page.locator(`[data-sheet=${id}]`).evaluate((e) => (e as unknown as HTMLElement).style.transform);
+  await page.evaluate(() => {
+    const p = (window as unknown as Win).__IL_FIGURE__;
+    p.pause();
+    p.seek(0);
+  });
+  const home = await at("slide");
+  await seek(page, 7.5);
+  await look(page, "Explodida");
+  await expect.poll(() => spreadNow(page), { timeout: 5000 }).toBe("100");
+  expect(await now(page)).toMatchObject({ t: 0, playing: false });
+  expect(await at("slide")).not.toBe(home);
+  const ruler = await page.locator(".figr--spread").boundingBox();
+  if (!ruler) throw new Error("sem controle");
+  await page.mouse.move(ruler.x + ruler.width - 12, ruler.y + 22);
+  await page.mouse.down();
+  await page.mouse.move(ruler.x + ruler.width / 2, ruler.y + 22);
+  expect(await spreadNow(page)).toBe("50");
+  await page.mouse.up();
+  await look(page, "Corte");
+  await expect.poll(() => at("slide"), { timeout: 5000 }).toBe(home);
+});
+
+test("os números ficam na Explodida, e a peça tocada mostra nome e frase", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await open(page);
+  await look(page, "Explodida");
+  await expect(page.locator(".fign__call")).toHaveCount(14);
+  const numbers = await page
+    .locator(".fign__call text")
+    .evaluateAll((els) =>
+      els.map(
+        (e) => [e.textContent ?? "", Number(e.getAttribute("x")), Number(e.getAttribute("y"))] as const,
+      ),
+    );
+  const seen = new Set<string>();
+  for (const [n, x, y] of numbers) {
+    await page.waitForTimeout(340); // dois toques seguidos contariam como duplo
+    await page.mouse.click(x, y);
+    await expect(page.locator(".figp__stagename--part .figp__n")).toHaveText(n);
+    expect((await page.locator(".figp__words").textContent())?.length).toBeGreaterThan(20);
+    await expect(page.locator(".is-picked[data-pick]").first()).toBeVisible();
+    seen.add((await page.locator(".figp__stagename").textContent()) ?? "");
+  }
+  expect(seen.size).toBe(14);
+  // tocar no fundo desfaz
+  await page.waitForTimeout(340);
+  await page.mouse.click(760, 200);
+  await expect(page.locator(".figp__stagename--part")).toHaveCount(0);
+});
+
+test("no Corte, o número some quando a peça anda e volta com ela", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await open(page);
+  await page.getByRole("button", { name: "Mais" }).click();
+  await page.getByRole("menuitemcheckbox", { name: "Números" }).click();
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".fign__call")).toHaveCount(14);
+  const slide = page.locator("[data-number=slide]");
+  const frame = page.locator("[data-number=frame]");
+  await page.evaluate(() => (window as unknown as Win).__IL_FIGURE__.play());
+  await seek(page, 8);
+  await expect(slide).toHaveCSS("opacity", "0");
+  await expect(frame).toHaveCSS("opacity", "1");
+  await seek(page, 13.9);
+  await expect(slide).toHaveCSS("opacity", "1");
+});

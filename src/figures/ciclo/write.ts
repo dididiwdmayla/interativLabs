@@ -2,6 +2,7 @@ import type { FigureNodes } from "../art/nodes";
 import type { FigureState } from "../view";
 import { effectAt, sample } from "../timeline";
 import { COILS } from "./art";
+import { groupOfSheet, offsetOf } from "./explode";
 import { ciclo } from "./figure";
 import { FORCES, strength } from "./forces";
 import { pose, type Pose } from "./rig";
@@ -11,11 +12,32 @@ import { FOLLOWER_FLOOR, G, MAG_FLOOR } from "./shapes";
 
 const f = (n: number) => n.toFixed(2);
 
+/** Folhas que só saem do lugar na explodida. */
+const STILL = [
+  "springBack",
+  "rod",
+  "spring",
+  "ejector",
+  "hammerSpring",
+  "magazine",
+  "magazineBack",
+  "magazineSpring",
+  "pileFresh",
+];
+const HOME: Pose = { x: 0, y: 0, r: 0 };
+
 export function writeCiclo(nodes: FigureNodes, t: number, state: FigureState): void {
   const v = sample(ciclo, t);
   const p = pose(v);
   const b = p.body;
-  const put = (id: string, q: Pose) => nodes.sheet(id, q);
+  // na explodida, cada folha leva o deslocamento do grupo dela
+  const e = state.explode;
+  const put = (id: string, q: Pose) => {
+    const g = e > 0 ? groupOfSheet(id) : undefined;
+    if (!g) return nodes.sheet(id, q);
+    const [dx, dy] = offsetOf(g, e);
+    nodes.sheet(id, { x: q.x + dx, y: q.y + dy, r: q.r });
+  };
 
   for (const id of ["slide", "slideBack", "pinSpring"]) put(id, b.slide);
   for (const id of ["barrel", "barrelBack", "gas"]) put(id, b.barrel);
@@ -33,6 +55,13 @@ export function writeCiclo(nodes: FigureNodes, t: number, state: FigureState): v
     put(id, b[id]);
   put("case", b.case);
   put("caseBack", b.case);
+  for (const id of STILL) put(id, HOME);
+  nodes.opacity("axes", Math.max(0, (e - 0.25) / 0.75));
+  // por fora
+  put("slideOut", b.slide);
+  put("barrelOut", b.barrel);
+  put("caseOut", b.case);
+  put("roundOut", b.round);
 
   // a luz não gira com a peça: a sombra é desvirada dentro da folha
   const unspin = (id: string, r: number) => {
@@ -66,7 +95,7 @@ export function writeCiclo(nodes: FigureNodes, t: number, state: FigureState): v
   nodes.opacity("pile", 1 - fresh);
   nodes.opacity("pileFresh", fresh);
   const spent = t < 9.6 ? v.ejected : 0;
-  for (const id of ["case", "caseBack"]) nodes.opacity(id, spent);
+  for (const id of ["case", "caseBack", "caseOut"]) nodes.opacity(id, spent);
   nodes.opacity("bullet", p.fired ? (v.bullet > 600 ? 0 : 1) : t < 9.6 ? 1 : 0);
   nodes.opacity("charge", v.charge);
   nodes.opacity("dent", v.pin > 0.9 || t > 2.8 ? 1 : 0);

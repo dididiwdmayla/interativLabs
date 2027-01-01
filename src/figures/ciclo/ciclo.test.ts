@@ -3,7 +3,10 @@ import { intersection } from "@/geometry/clip";
 import { area, type PolyWithHoles } from "@/geometry/polygon";
 import { sample } from "../timeline";
 import { BULLET_OUT, EJECT, UNLOCK, ciclo } from "./figure";
+import { layoutNumbers, numbersClash } from "../numbers";
+import { pickPart } from "../pick";
 import { barrelAt, pose } from "./rig";
+import { FRONT, THIN, anchorsAt, spotsAt } from "./spots";
 import { BULLET, G } from "./shapes";
 import { solidsAt, type SolidId } from "./solids";
 
@@ -146,6 +149,68 @@ describe("o ciclo em 400 instantes", () => {
           // 2,6 u² é menos de dois px de tela no celular: a folga do encosto
           if (!apart(a, b)) expect(size(at[a], at[b]), `${a} × ${b} em ${t.toFixed(2)}`).toBeLessThan(2.6);
         }
+    }
+  });
+});
+
+describe("vista explodida e toque", () => {
+  it("toda afastada, nenhuma peça cobre outra", () => {
+    const s = spotsAt(0, 1);
+    // a pilha é da montagem do carregador; a cápsula da câmara sai sozinha
+    const inMagazine = (q: PolyWithHoles) => Math.min(...q.outer.map((v) => v[1])) > 200;
+    const apartNow: Record<string, PolyWithHoles[]> = {
+      ...s,
+      round: s.round!.filter((q) => !inMagazine(q)),
+      magazine: [...s.magazine!, ...s.round!.filter(inMagazine)],
+    };
+    expect(apartNow.round!.length).toBe(2);
+    const ids = Object.keys(apartNow);
+    expect(ids.sort()).toEqual(ciclo.parts.map((p) => p.id).sort());
+    for (let i = 0; i < ids.length; i++)
+      for (let j = i + 1; j < ids.length; j++)
+        expect(size(apartNow[ids[i]!]!, apartNow[ids[j]!]!), `${ids[i]} × ${ids[j]}`).toBe(0);
+  });
+
+  it("toda peça da tabela responde ao toque, montada e afastada", () => {
+    // montada e afastada, na escala do celular deitado
+    for (const [e, px] of [
+      [0, 1 / 1.1],
+      [1, 1 / 0.5],
+    ] as const) {
+      const spots = spotsAt(0, e);
+      const at = anchorsAt(0, e);
+      for (const p of ciclo.parts)
+        expect(pickPart(at[p.id]!, spots, FRONT, THIN, px), `${p.id}, ${e}`).toBe(p.id);
+    }
+  });
+
+  it("fora da figura, o toque não escolhe nada", () => {
+    expect(pickPart([-60, 180], spotsAt(0, 0), FRONT, THIN, 1)).toBeNull();
+  });
+
+  it("os quatorze números têm lugar e nenhuma linha cruza outra", () => {
+    // enquadramento da página: escala e o canto da figura, px
+    for (const [w, h, e, s, x, y] of [
+      [844, 390, 0, 1.09, 190, 106],
+      [844, 390, 1, 0.49, 327, 134],
+      [1440, 900, 0, 2.6, 190, 190],
+      [1440, 900, 1, 1.23, 485, 255],
+    ] as const) {
+      const px = (q: readonly [number, number]): [number, number] => [q[0] * s + x, q[1] * s + y];
+      const shapes = Object.values(spotsAt(0, e))
+        .flat()
+        .map((q) => ({ outer: q.outer.map(px), holes: q.holes.map((r) => r.map(px)) }));
+      const at = Object.fromEntries(Object.entries(anchorsAt(0, e)).map(([id, q]) => [id, px(q)]));
+      const list = layoutNumbers(
+        ciclo.parts,
+        shapes,
+        at,
+        ([a, b]) => a < 27 || b < 60 || a > w - 27 || b > h - 60,
+      );
+      expect(list.length, `${w}, ${e}`).toBe(ciclo.parts.length);
+      for (const a of list)
+        for (const b of list)
+          if (a !== b) expect(numbersClash(a, b), `${w}, ${e}: ${a.n} × ${b.n}`).toBe(false);
     }
   });
 });

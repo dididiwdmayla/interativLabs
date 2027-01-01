@@ -62,6 +62,7 @@ export function cicloArt(px: number) {
       caseIn: turned(S.CASE_INSIDE, 0, gap, true),
       bullet: turned(S.BULLET, 0, 1.55 * px),
     },
+    shell: pathOf(S.roundShell),
     rifling: rifling(0, 168, 9.1, 150, 3),
     back: {
       slide: pathOf(S.slideBack),

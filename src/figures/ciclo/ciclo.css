@@ -113,3 +113,43 @@
   stroke: var(--color-ember);
   stroke-width: calc(0.7px * var(--fk-bold, 1));
 }
+
+/* ---------- por fora ---------- */
+
+.ciclo-shade {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: calc(0.6px * var(--fk-bold, 1));
+  opacity: 0.4;
+}
+
+.ciclo-facet {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: calc(1px * var(--fk-bold, 1));
+  opacity: 0.8;
+}
+
+.ciclo-slot {
+  fill: var(--color-wall);
+  stroke: var(--color-ink);
+  stroke-width: calc(0.9px * var(--fk-bold, 1));
+}
+
+/* o corpo de polímero é mais escuro que o aço do ferrolho */
+.ciclo-polymer .fk-steel {
+  fill: var(--color-stage-low);
+}
+
+.ciclo-knurl--out {
+  opacity: 0.55;
+}
+
+/* ---------- explodida ---------- */
+
+.ciclo-axis {
+  fill: none;
+  stroke: var(--color-ink-3);
+  stroke-width: var(--stroke-center);
+  stroke-dasharray: 8 2 1 2;
+}

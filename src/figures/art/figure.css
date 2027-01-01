@@ -289,3 +289,12 @@
   stroke-width: var(--stroke-select);
   stroke-linejoin: round;
 }
+
+.fk-pick.is-picked {
+  display: inline;
+}
+
+/* mola escolhida: o fio vira ouro */
+.is-picked .fk-wire--edge {
+  stroke: var(--color-gold);
+}

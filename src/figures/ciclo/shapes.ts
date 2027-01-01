@@ -234,8 +234,16 @@ export const BORE: Profile = [
 /** Atrás do rasgo do came: a outra metade do ressalto. */
 export const lugBack = box(156, 20, 199, 45, 3);
 
-/** Por fora: o que se vê do cano pela janela e na boca. */
-export const barrelOut = join(box(-4, -16.4, 30, 16.4, 2), box(149, -26, 210, 12, 1.5));
+/** Por fora: o cano inteiro e o bloco da câmara, que aparece na janela. */
+export const TUBE: Profile = [
+  [-4, 15],
+  [-2.6, 16.4],
+  [16, 16.4],
+  [20, 13.4],
+  [150, 13.4],
+];
+export const hoodOut = box(149, -26, 210, 12, 1.5);
+export const barrelOut = join(revolve(TUBE), hoodOut);
 
 /* ---------- armação ---------- */
 
@@ -529,15 +537,17 @@ const side = (x0: number, x1: number, y0: number, y1: number): PolyWithHoles[] =
     0.8,
   );
 export const MAG_FLOOR = 200.8;
+/** O fundo do carregador: aparece embaixo do cabo. */
+export const magazineFloor = solid([
+  [lean(MAG.front, 200) - 5, MAG_FLOOR, 1],
+  [lean(MAG.rear, 200) + 4, MAG_FLOOR, 1],
+  [lean(MAG.rear, 208) + 4, 209.5, 2.5],
+  [lean(MAG.front, 208) - 7, 209.5, 3],
+]);
 export const magazineCut = join(
   side(MAG.front, MAG.front + MAG.wall, 41, MAG_FLOOR + 2),
   side(MAG.rear - MAG.wall, MAG.rear, 24, MAG_FLOOR + 2),
-  solid([
-    [lean(MAG.front, 200) - 5, MAG_FLOOR, 1],
-    [lean(MAG.rear, 200) + 4, MAG_FLOOR, 1],
-    [lean(MAG.rear, 208) + 4, 209.5, 2.5],
-    [lean(MAG.front, 208) - 7, 209.5, 3],
-  ]),
+  magazineFloor,
 );
 export const magazineBack = solid([
   [lean(MAG.front + 1, 41), 41, 1],
