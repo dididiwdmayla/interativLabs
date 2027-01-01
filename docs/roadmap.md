@@ -25,6 +25,7 @@ Profundidade mecânica, que é o que o Will mais quer da plataforma: ver, altera
 
 - **M1 · Instrumentos e variantes.** Gráficos ao vivo de pressão, posição, velocidade, ângulo e força numa ligação; folga e contato; contagem de ciclos. **Comparar variantes:** duas versões do mesmo mecanismo rodando a mesma entrada, com os gráficos sobrepostos e a diferença medida. Vem primeiro porque as partes seguintes usam esses instrumentos nos próprios aceites.
 - **M2 · Ciclo.** Cápsula com carga didática (a câmara aciona; o projétil sai e o estojo empurra a face da culatra), extrator e ejetor, tomada de gás para um pistão, trancamento por báscula e por alavanca articulada (o que cabe no plano), tudo como peças e ligações genéricas. Exemplo-vitrine: lançador de cápsulas com extração e ejeção pela física.
+- **Lote 02 e "Por dentro"** (pedidos pelo Will em 31/12, antes da M2b). Primeiro o lote 02 entra no pipeline e nas telas que só esperavam imagem. Depois vem "Por dentro": cortes animados, por roteiro, que mostram um mecanismo conhecido funcionando por dentro. A primeira figura é o ciclo de uma pistola; as próximas são o escape de relógio e a fechadura de pinos.
 - **M3 · Pneumática.** Reservatório, válvula de retenção, válvula de carretel, bomba de pistão. Exemplo: bomba enchendo um reservatório que move um cilindro.
 - **M4 · Relojoaria.** Escape de âncora, pêndulo, roda de balanço com espiral. Exemplos: escape de relógio e fechadura de pinos.
 
@@ -38,7 +39,7 @@ Saída: alguém que nunca abriu o app monta um trinco e um escape seguindo a ofi
 
 ## Fase 4 — Acabamento visual
 
-**Lote de arte adiantado em 31/12, a pedido do Will.** O lote visual 02 (98 imagens em 7 levas, `docs/coordenacao/lote-02-manifesto.md`) sai agora e já cobre as peças da M2b, da M3 e da M4, para não precisar de outro. Quando as imagens chegarem, a integração vem antes da M2b e leva junto as 14 saídas do lote 01 que nunca entraram no app. O que resta desta fase é a revisão de diretor de arte em todas as telas.
+**Lote de arte adiantado em 31/12, a pedido do Will.** O lote visual 02 (98 imagens em 7 levas, `docs/coordenacao/lote-02-manifesto.md`) sai agora e já cobre as peças da M2b, da M3 e da M4, para não precisar de outro. As imagens chegaram no mesmo dia: 83 aprovadas e 15 para refazer. A integração vem antes da M2b (itens 18 a 20 da Fase 2) e, numa segunda parte, leva as 14 saídas do lote 01 que nunca entraram no app. O que resta desta fase é a revisão de diretor de arte em todas as telas.
 
 Vem depois da mecânica para o coordenador visual fazer um lote só, cobrindo as peças novas (cápsula, extrator, escape, válvulas, trava). Fecha o acabamento: falhas de tinta e madeira (lote 01 revisto), efeitos (pontilhado do gás, leque do escape, faíscas de impacto), tela de entrada com a ilustração das pranchas, movimento de interface com as curvas da identidade, ícones finais e revisão de diretor de arte em todas as telas. Criação visual no Opus (`docs/coordenacao/papeis.md`).
 

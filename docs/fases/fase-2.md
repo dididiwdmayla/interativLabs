@@ -197,7 +197,10 @@ No Martelo, a câmara ganha o modo "recebe cápsula" no cartão. No cartão da p
 - Arquitetura §3.3 (formato v4) e §4 (cápsula no motor).
 - `docs/verificacao-fase-2-m2a.md`.
 
-### Itens 13–17 — M2b (planejados)
+### Itens 13–17 — M2b (em aberto desde 31/12)
+
+O "Lançador de cápsulas" que se realimenta sozinho saiu da lista do coordenador. Proposta, à espera do Will: a tomada de gás e o trancamento viram figuras de "Por dentro", e a M2 fecha com o que a M2a já entregou. O plano antigo fica abaixo, para registro.
+
 
 - **Tomada de gás:** porta do cano para uma câmara de pistão (as portas já existem) e a peça pronta "pistão de gás".
 - **Trancamento:**
@@ -210,6 +213,26 @@ No Martelo, a câmara ganha o modo "recebe cápsula" no cartão. No cartão da p
   - Instrumentos prontos: pressão, velocidade na saída, recuo e força na garra do extrator.
   - "Experimente comparar" com a mola do extrator fraca e forte, que mostra quando a garra solta o aro.
 - Verificação.
+
+## Lote visual 02 · itens 18–20
+
+Manifesto revisado em `docs/coordenacao/lote-02-manifesto.md`; originais aprovados em `art/entrada/lote-02/`.
+
+- **Item 18 — Pipeline com mais de um lote.** As 83 peças aprovadas no registry, sem mudar nenhum byte das saídas do lote 01. **Aceite:** hashes do lote 01 iguais; folhas de contato do lote 02; emenda invisível em 3×3, sem faixa fantasma.
+- **Item 19 — Telas que só esperavam imagem.** Capas em Exemplos e em "Novo projeto", objeto do dia a dia no "O que é?", cabeçalhos da gaveta, divisor e madeira nova. **Aceite:** capturas em 844×390, 390×844 e 1440×900; imagem só é pedida quando a folha abre.
+- **Item 20 — Verificação.**
+
+Ficam para a segunda parte, depois das 15 refeitas: aparência de ferragem, miolo e acabamento no cartão, face das esferas, materiais novos, efeitos no palco (com as saídas paradas do lote 01), instrumentos e ícone.
+
+## Por dentro · itens 21–25
+
+Cortes animados por roteiro (regra em `AGENTS.md`, "Figuras de 'Por dentro'"). Primeira figura: **O ciclo de uma pistola**, genérica, em dez etapas.
+
+- **Item 21 — Motor de figura e página.** Roteiro em dados puros, régua com etapas, entrada no menu ☰, rota `#por-dentro/<id>`, carregada sob demanda. **Aceite:** testes do roteiro no Node; a rota não pesa no pacote principal.
+- **Item 22 — O desenho em corte.** Peças com hachura de material, chanfro, parede, sombreado de cilindro e molas espira por espira. **Aceite:** três rodadas de captura e correção, com as quatro regiões de perto.
+- **Item 23 — Movimento, gás, forças, curvas e som.** **Aceite:** os invariantes do ciclo em teste (travado enquanto a bala está no cano, estojo junto do ferrolho na extração, laço que fecha).
+- **Item 24 — Por fora, explodida e números.** **Aceite:** tocar numa peça diz o nome e o que ela faz; a explodida não sobrepõe peças.
+- **Item 25 — Verificação.**
 
 ## M3 · Pneumática · M4 · Relojoaria
 

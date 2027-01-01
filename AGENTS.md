@@ -37,6 +37,7 @@ Antes de adicionar ou atualizar uma biblioteca, confirme a versão atual e a API
 
 ```
 art/source/lote-NN/      originais dos assets + asset-manifest.md (versionados, nunca servidos)
+art/entrada/lote-NN/     originais aprovados à espera da integração (a integração move para art/source/)
 art/source/som-NN/       originais do som + sound-manifest.md (nunca servidos)
 scripts/assets/          pipeline de assets (npm run assets)
 scripts/audio/           pipeline de áudio (npm run audio), quando houver som
@@ -47,6 +48,7 @@ src/geometry/            polígonos, furos e rasgos, booleanos, decomposição c
 src/engine/              adaptador do motor de física; sem DOM, roda no Node
 src/sim/                 execução da simulação: passo fixo, gravação, linha do tempo, eventos
 src/parts/               biblioteca de peças paramétricas (geradores + presets)
+src/figures/             figuras de "Por dentro": roteiro (dados puros, sem DOM) e desenho em corte
 src/render/              renderizador SVG: peças, materiais, ligações, efeitos
 src/editor/              ferramentas, seleção, encaixes, comandos (desfazer/refazer)
 src/ui/                  componentes de interface (painéis, barras, folhas, campos)
@@ -94,6 +96,10 @@ docs/                    arquitetura, fases, decisões, identidade, verificaçõ
   - carregador.
 
   O que não entra é um cálculo de balística com propelentes e números reais: o gás continua didático.
+- **Figuras de "Por dentro"** (`src/figures/`) são cortes animados que explicam como um mecanismo conhecido funciona: o ciclo de uma pistola, o escape de um relógio, uma fechadura de pinos. Regras delas:
+  - são **roteiro, não física**: quadros-chave em unidades de desenho, sem motor e sem cena;
+  - são **genéricas**: sem modelo, marca, calibre, medida, folga, força de mola ou pressão, e nenhum modelo real serve de base para o traço;
+  - **não viram peças** do editor, não entram na gaveta e não se exportam.
 
 ## Movimento e acessibilidade
 

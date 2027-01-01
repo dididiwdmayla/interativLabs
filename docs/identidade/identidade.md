@@ -298,7 +298,7 @@ Se um dia houver tema claro, o caminho histórico é a cópia Pellet: traço ín
 - Grunge, papel rasgado, mancha de café, sépia. O envelhecimento é só a textura da cópia.
 - Elástico e mola nas transições da interface.
 - Emojis, ícones de biblioteca genérica, logotipo, assinatura, marca d'água, nomes de inventor.
-- Qualquer coisa que lembre arma de fogo, nos exemplos, nos frames ou nos assets.
+- Qualquer coisa que lembre arma de fogo, nos exemplos, nos frames ou nos assets. A exceção é a figura "O ciclo de uma pistola", em "Por dentro" (pedida pelo Will em 31/12/2026): desenhada em código, genérica e sem medida.
 
 ## Decisões do Will (03/11/2026)
 
