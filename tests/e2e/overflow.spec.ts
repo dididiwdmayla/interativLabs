@@ -92,6 +92,8 @@ const SHEETS = [
   // Fase 2 · M2a: a gaveta rolada até o grupo Ciclo e o "o que é" da cápsula
   "drawer-ciclo",
   "explain-capsule",
+  // Fase 2 · lote visual 02: os Exemplos com as capas
+  "examples",
 ] as const;
 for (const { width, height } of [{ width: 360, height: 800 }, ...OVERFLOW_LANDSCAPE]) {
   for (const sheet of SHEETS) {
@@ -117,6 +119,7 @@ for (const { width, height } of [{ width: 360, height: 800 }, ...OVERFLOW_LANDSC
                   setHideMode(on: boolean): void;
                   hide(id: string): void;
                   setExplain(k: string): void;
+                  setMainTab(t: string): void;
                   setSoundBar(on: boolean): void;
                 };
               };
@@ -137,7 +140,10 @@ for (const { width, height } of [{ width: 360, height: 800 }, ...OVERFLOW_LANDSC
         else if (sh === "explain") ui.setExplain("spring");
         else if (sh === "explain-capsule") ui.setExplain("capsule");
         else if (sh === "drawer-ciclo") ui.setSheet("drawer");
-        else if (sh === "sound") ui.setSoundBar(true);
+        else if (sh === "examples") {
+          ui.setMainTab("examples");
+          ui.setSheet("main");
+        } else if (sh === "sound") ui.setSoundBar(true);
         else if (sh === "sound-sim") {
           ui.setMode("simulate");
           ui.setSoundBar(true);
