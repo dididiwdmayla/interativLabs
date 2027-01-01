@@ -151,17 +151,20 @@ export function turned(p: Profile, cy: number, gap: number, hollow = false): Tur
   }
   const band = (s0: number, s1: number, i0: number, i1: number) => {
     // afina nas pontas, como o buril entrando e saindo
-    const xs: number[] = [];
     const L = last[0] - first[0];
     const a = first[0] + L * i0;
     const b = first[0] + L * i1;
-    for (let i = 0; i <= 24; i++) xs.push(a + ((b - a) * i) / 24);
+    const taper = Math.min((b - a) / 6, 2.4 * gap);
+    const xs = [a, a + taper * 0.3, a + taper, b - taper, b - taper * 0.3, b];
+    // a faixa quebra junto com os degraus do perfil
+    for (const [x] of p) if (x > a && x < b) xs.push(x - 0.02, x + 0.02);
+    xs.sort((m, n) => m - n);
     const mid = (s0 + s1) / 2;
     const half = (s1 - s0) / 2;
     const top: string[] = [];
     const bottom: string[] = [];
-    xs.forEach((x, i) => {
-      const t = Math.min(1, Math.min(i, 24 - i) / 3);
+    xs.forEach((x) => {
+      const t = Math.sqrt(Math.min(1, Math.min(x - a, b - x) / taper));
       const r = radiusAt(p, x);
       top.push(`${f(x)} ${f(cy + r * (mid - half * t))}`);
       bottom.unshift(`${f(x)} ${f(cy + r * (mid + half * t))}`);

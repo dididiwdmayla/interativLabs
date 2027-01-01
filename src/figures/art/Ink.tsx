@@ -18,8 +18,10 @@ export interface Ink {
   nodes: FigureNodes;
   /** px por u no zoom assentado */
   k: number;
-  /** u por px no enquadramento: as medidas de traço saem daqui */
+  /** u por px de traço no enquadramento: chanfro, sombra e fios saem daqui */
   px: number;
+  /** o traço engrossa junto com o desenho, até uma vez e meia (1 no celular) */
+  bold: number;
 }
 
 /** Folha de um corpo: um `<svg>` só dele, do tamanho dele, movido por transform. */
@@ -68,7 +70,7 @@ export function Cut({
   r,
   hatch,
   wear = false,
-  drop = 3,
+  drop = 4.5,
   lit,
   pick,
 }: {
@@ -93,6 +95,7 @@ export function Cut({
       </g>
       <path className="fk-face" d={r.d} />
       <path className="fk-fill" d={r.inner} fill={`url(#${ink.uid}${hatch})`} />
+      <path className="fk-fill" d={r.inner} fill={`url(#${ink.uid}fall)`} />
       {r.shade && <path className="fk-fill fk-shade" d={r.shade} fill={`url(#${ink.uid}cross)`} />}
       {wear && <path className="fk-fill" d={r.inner} fill={`url(#${ink.uid}wear)`} />}
       <path className="fk-light" d={r.light} />
@@ -110,6 +113,7 @@ export function Behind({ ink, d, tone = "back" }: { ink: Ink; d: string; tone?: 
     <>
       <path className={`fk-behind fk-behind--${tone}`} d={d} />
       <path className="fk-fill" d={d} fill={`url(#${ink.uid}tone)`} />
+      <path className="fk-fill" d={d} fill={`url(#${ink.uid}depth)`} />
       <path className="fk-behind-line" d={d} />
     </>
   );
@@ -120,7 +124,7 @@ export function Whole({
   ink,
   r,
   forms,
-  drop = 3,
+  drop = 4.5,
   lit,
   pick,
   className = "",
@@ -146,6 +150,7 @@ export function Whole({
       {forms.map((d, i) => (
         <path key={i} className={`fk-form fk-form--${Math.min(i, 3)}`} d={d} />
       ))}
+      <path className="fk-fill" d={r.inner} fill={`url(#${ink.uid}fall)`} />
       {r.shade && <path className="fk-fill fk-dark" d={r.shade} />}
       {r.shade && <path className="fk-fill" d={r.shade} fill={`url(#${ink.uid}cross)`} />}
       {r.lit && <path className="fk-glow" d={r.lit} />}
@@ -295,6 +300,16 @@ export function FigureDefs({ uid, px, fit }: { uid: string; px: number; fit: num
         {hatch("polymer", "polymer", 45, 0.62)}
         {hatch("aluminum", "aluminum", 45, 0.5)}
         {hatch("brass", "brass", 45, 0.5)}
+        {/* a luz vem de cima e da esquerda: a face clareia ali e cai para a sombra */}
+        <linearGradient id={`${uid}fall`} x1="0" y1="0" x2="0.55" y2="1">
+          <stop offset="0" className="fk-fall fk-fall--lit" />
+          <stop offset="0.42" className="fk-fall" />
+          <stop offset="1" className="fk-fall fk-fall--dark" />
+        </linearGradient>
+        <linearGradient id={`${uid}depth`} x1="0" y1="0" x2="0.3" y2="1">
+          <stop offset="0" className="fk-fall fk-fall--deep" />
+          <stop offset="0.7" className="fk-fall" />
+        </linearGradient>
         {/* contra-hachura da sombra */}
         <pattern
           id={`${uid}cross`}
@@ -310,10 +325,10 @@ export function FigureDefs({ uid, px, fit }: { uid: string; px: number; fit: num
           id={`${uid}tone`}
           patternUnits="userSpaceOnUse"
           width="40"
-          height="3.4"
+          height="4.6"
           patternTransform={`scale(${f(px)})`}
         >
-          <path d="M-1 1.7H41" className="fk-tone" strokeWidth="0.6" />
+          <path d="M-1 2.3H41" className="fk-tone" strokeWidth="0.6" />
         </pattern>
         {/* escovado do aço sem corte */}
         <pattern

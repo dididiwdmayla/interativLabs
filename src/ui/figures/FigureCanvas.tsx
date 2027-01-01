@@ -9,7 +9,7 @@ import {
   type Ref,
 } from "react";
 import { FigureDefs, type Ink } from "@/figures/art/Ink";
-import { FigureNodes } from "@/figures/art/nodes";
+import { FigureNodes, boldness } from "@/figures/art/nodes";
 import type { FigureView } from "@/figures/view";
 import { paperStyle } from "../paper";
 import { useElementSize } from "../useElementSize";
@@ -73,7 +73,8 @@ export function FigureCanvas({
   // arredonda para não refazer o desenho a cada px de mudança da janela
   const ready = width > 0 && rw > 0 && rh > 0;
   const k = fit * raster;
-  const ink = useMemo<Ink>(() => ({ uid, nodes, k, px: 1 / fit }), [uid, nodes, k, fit]);
+  const bold = boldness(fit);
+  const ink = useMemo<Ink>(() => ({ uid, nodes, k, px: bold / fit, bold }), [uid, nodes, k, fit, bold]);
 
   const home = {
     x: region.left + (rw - bw * fit) / 2 - bx * fit,
@@ -204,10 +205,10 @@ export function FigureCanvas({
       aria-label={`${view.figure.title}, desenho em corte`}
     >
       <div className="stage__vignette" aria-hidden="true" />
-      <FigureDefs uid={uid} px={1 / fit} fit={1 / fit} />
+      <FigureDefs uid={uid} px={bold / fit} fit={1 / fit} />
       <div className="figp__clip" aria-hidden="true">
         <div className="figp__origin">
-          <div className="figp__world" ref={world}>
+          <div className="figp__world" ref={world} style={{ "--fk-bold": bold } as React.CSSProperties}>
             {ready && <Art ink={ink} />}
           </div>
         </div>

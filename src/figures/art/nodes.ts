@@ -1,5 +1,8 @@
 import { coilPaths, type Coil } from "./engrave";
 
+/** Grossura do traço para um enquadramento de `fit` px por u. */
+export const boldness = (fit: number) => Math.min(1.5, Math.max(1, Math.sqrt(fit / 1.18)));
+
 /** Posição de uma folha: deslocamento em u, giro em graus em torno do centro dela. */
 export interface SheetPose {
   x: number;

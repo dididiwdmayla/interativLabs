@@ -38,6 +38,7 @@ function CaseFront({ ink, a }: { ink: Ink; a: CicloDrawing }) {
       <path className="fk-light" d={r.light} />
       <path className="fk-outline" d={r.d} />
       <path className="ciclo-primer" d={a.bodies.primer.d} />
+      <path className="ciclo-primer-light" d="M-3.5 -2.9H-0.2V-1.1H-3.5Z" />
       <path className="ciclo-flash" d="M-7.6 0H-4.4" />
     </g>
   );
@@ -124,13 +125,11 @@ export const CicloArt = memo(function CicloArt({ ink }: { ink: Ink }) {
         <Cut ink={ink} r={b.magazine} hatch="aluminum" drop={2.2} pick="magazine" />
       </Sheet>
       <Sheet ink={ink} id="ejector" box={boxes.ejector}>
-        <Cut ink={ink} r={b.ejector} hatch="steel-45" drop={2} pick="ejector" />
+        <Cut ink={ink} r={b.ejector} hatch="steel-45" drop={3} pick="ejector" />
       </Sheet>
       <Sheet ink={ink} id="hammerSpring" box={[316, 36, 46, 138]}>
         <g ref={ink.nodes.ref("strutAt")}>
-          <path className="ciclo-strut" d="M0 -1.5H62V1.5H0Z" />
-          <path className="ciclo-strut" d="M58 -5H62V5H58Z" />
-          <path className="ciclo-strut ciclo-strut--rod" d="M62 -1.1H100V1.1H62Z" />
+          <Round ink={ink} t={turned.strut} />
         </g>
         <g transform={`translate(${G.seat[0]} ${G.seat[1]}) rotate(${f(seatAngle + 180)})`}>
           <Coils ink={ink} id="coil-hammer" wire={COILS.hammer.wire} part="both" />
@@ -222,6 +221,11 @@ export const CicloArt = memo(function CicloArt({ ink }: { ink: Ink }) {
       </Sheet>
       <Sheet ink={ink} id="slide" box={boxes.slide}>
         <Cut ink={ink} r={b.slide} hatch="steel-45" wear pick="slide" />
+        <path
+          className="ciclo-serration ciclo-serration--dark"
+          d={SERRATION}
+          transform="translate(0.9 0.5)"
+        />
         <path className="ciclo-serration" d={SERRATION} />
       </Sheet>
       <Sheet ink={ink} id="frame" box={boxes.frameCut}>
@@ -231,16 +235,20 @@ export const CicloArt = memo(function CicloArt({ ink }: { ink: Ink }) {
         <Whole ink={ink} r={b.hammer} forms={a.forms.hammer} lit="hammerLit" pick="hammer" />
       </Sheet>
       <Sheet ink={ink} id="sear" box={boxes.sear} pivot={G.sear}>
-        <Cut ink={ink} r={b.sear} hatch="steel-135" drop={2.2} pick="sear" />
+        <Cut ink={ink} r={b.sear} hatch="steel-135" drop={3.6} pick="sear" />
       </Sheet>
       <Sheet ink={ink} id="trigger" box={boxes.trigger} pivot={G.trigger}>
-        <Whole ink={ink} r={b.trigger} forms={a.forms.trigger} drop={2.6} pick="trigger" />
+        <Whole ink={ink} r={b.trigger} forms={a.forms.trigger} drop={4} pick="trigger" />
         <path className="ciclo-serration" d={TRIGGER_LINES} />
       </Sheet>
       <Sheet ink={ink} id="bar" box={boxes.bar} pivot={G.link}>
-        <Whole ink={ink} r={b.bar} forms={a.forms.bar} drop={2.6} pick="bar" />
+        <Whole ink={ink} r={b.bar} forms={a.forms.bar} drop={4} pick="bar" />
       </Sheet>
       <Sheet ink={ink} id="heads" box={[168, 30, 186, 70]}>
+        <g transform="translate(299.6 43)">
+          <circle className="ciclo-seat" r="3.4" />
+          <Stamp a={assets["hw-screw-slot"]} w={6} />
+        </g>
         <PivotHead at={G.hammer} d={11} />
         <PivotHead at={G.sear} d={7} />
         <PivotHead at={G.trigger} d={7.4} />
@@ -263,7 +271,7 @@ export const CicloArt = memo(function CicloArt({ ink }: { ink: Ink }) {
 /** Serrilhado de mão atrás do ferrolho: riscos inclinados, na faixa maciça de cima. */
 const SERRATION = Array.from(
   { length: 9 },
-  (_, i) => `M${282 + i * 4.6} -30.5L${279.6 + i * 4.6} -23.5`,
+  (_, i) => `M${f(287 + i * 4.4)} -29.4L${f(283.4 + i * 4.4)} -18.6`,
 ).join("");
 /** Estrias da frente do gatilho. */
 const TRIGGER_LINES = Array.from({ length: 7 }, (_, i) => {

@@ -13,7 +13,7 @@ export function FigureThumb({ view }: { view: FigureView }) {
   const [x, y, w, h] = view.rest;
   const pad = 20;
   const k = Math.max(0.05, (width - 2 * pad) / w);
-  const ink = useMemo<Ink>(() => ({ uid, nodes, k, px: 1 / k }), [uid, nodes, k]);
+  const ink = useMemo<Ink>(() => ({ uid, nodes, k, px: 0.8 / k, bold: 0.8 }), [uid, nodes, k]);
   useLayoutEffect(() => {
     nodes.setScale(k, k);
     if (width > 0) view.write(nodes, 0);
@@ -22,10 +22,15 @@ export function FigureThumb({ view }: { view: FigureView }) {
     <span className="figthumb" ref={ref} style={{ height: h * k + 2 * pad }} aria-hidden="true">
       {width > 0 && (
         <>
-          <FigureDefs uid={uid} px={1 / k} fit={1 / k} />
+          <FigureDefs uid={uid} px={0.8 / k} fit={1 / k} />
           <span
             className="figp__world"
-            style={{ transform: `translate(${pad - x * k}px, ${pad - y * k}px)` }}
+            style={
+              {
+                transform: `translate(${pad - x * k}px, ${pad - y * k}px)`,
+                "--fk-bold": 0.8,
+              } as React.CSSProperties
+            }
           >
             <view.Art ink={ink} />
           </span>

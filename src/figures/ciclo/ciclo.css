@@ -8,32 +8,42 @@
 }
 
 .ciclo-brass .fk-outline {
-  stroke-width: 1px;
+  stroke-width: calc(1px * var(--fk-bold, 1));
+}
+
+/* latão: a face fica mais clara que a do aço */
+.ciclo-brass .fk-face {
+  fill: var(--color-wall);
+}
+
+.ciclo-primer-light {
+  fill: var(--color-ink);
+  fill-opacity: 0.8;
 }
 
 .ciclo-primer {
-  fill: var(--color-ink-2);
+  fill: var(--color-ink-3);
   stroke: var(--color-ink);
-  stroke-width: 0.75px;
+  stroke-width: calc(0.75px * var(--fk-bold, 1));
 }
 
 .ciclo-flash {
   fill: none;
   stroke: var(--color-shadow);
-  stroke-width: 1.5px;
+  stroke-width: calc(1.5px * var(--fk-bold, 1));
 }
 
 .ciclo-dent {
   fill: var(--color-shadow);
   stroke: var(--color-shadow);
-  stroke-width: 0.75px;
+  stroke-width: calc(0.75px * var(--fk-bold, 1));
 }
 
 .ciclo-rifling {
   fill: none;
   stroke: var(--color-ink-2);
-  stroke-width: 0.8px;
-  opacity: 0.55;
+  stroke-width: calc(0.9px * var(--fk-bold, 1));
+  opacity: 0.7;
 }
 
 .ciclo-seat {
@@ -41,21 +51,15 @@
   fill-opacity: 0.8;
 }
 
-.ciclo-strut {
-  fill: var(--color-raised);
-  stroke: var(--color-ink);
-  stroke-width: 0.9px;
-}
-
-.ciclo-strut--rod {
-  stroke: var(--color-ink-2);
-}
-
 .ciclo-serration {
   fill: none;
   stroke: var(--color-ink);
-  stroke-width: 1.1px;
-  opacity: 0.85;
+  stroke-width: calc(1.1px * var(--fk-bold, 1));
+}
+
+.ciclo-serration--dark {
+  stroke: var(--color-shadow);
+  stroke-width: calc(1.6px * var(--fk-bold, 1));
 }
 
 .ciclo-knurl {

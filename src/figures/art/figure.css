@@ -33,16 +33,36 @@
 }
 
 .fk-hatch {
-  stroke: var(--color-ink-2);
+  stroke: var(--color-ink);
+  opacity: 0.78;
+}
+
+.fk-fall {
+  stop-color: var(--color-shadow);
+  stop-opacity: 0;
+}
+
+.fk-fall--lit {
+  stop-color: var(--color-ink);
+  stop-opacity: 0.08;
+}
+
+.fk-fall--dark {
+  stop-opacity: 0.5;
+}
+
+.fk-fall--deep {
+  stop-opacity: 0.55;
 }
 
 .fk-tone {
   stroke: var(--color-ink-faint);
+  opacity: 0.7;
 }
 
 .fk-brush {
   stroke: var(--color-ink-2);
-  opacity: 0.55;
+  opacity: 0.32;
 }
 
 /* ---------- face cortada ---------- */
@@ -56,7 +76,7 @@
 .fk-wall {
   fill: var(--color-wall);
   stroke: var(--color-ink-2);
-  stroke-width: 0.75px;
+  stroke-width: calc(0.75px * var(--fk-bold, 1));
   stroke-linejoin: round;
   fill-rule: evenodd;
 }
@@ -86,13 +106,13 @@
 .fk-inner {
   fill: none;
   stroke: var(--color-ink-2);
-  stroke-width: 0.5px;
+  stroke-width: calc(0.5px * var(--fk-bold, 1));
 }
 
 .fk-outline {
   fill: none;
   stroke: var(--color-ink);
-  stroke-width: 1.25px;
+  stroke-width: calc(1.3px * var(--fk-bold, 1));
   stroke-linejoin: round;
 }
 
@@ -110,7 +130,7 @@
 .fk-behind-line {
   fill: none;
   stroke: var(--color-ink-3);
-  stroke-width: 0.75px;
+  stroke-width: calc(0.75px * var(--fk-bold, 1));
   stroke-linejoin: round;
 }
 
@@ -124,7 +144,7 @@
 .fk-form {
   fill: none;
   stroke: var(--color-ink);
-  stroke-width: 0.6px;
+  stroke-width: calc(0.6px * var(--fk-bold, 1));
   opacity: 0.5;
 }
 
@@ -164,22 +184,22 @@
 .fk-line {
   fill: none;
   stroke: var(--color-ink);
-  stroke-width: 0.9px;
+  stroke-width: calc(0.9px * var(--fk-bold, 1));
   opacity: 0.9;
 }
 
 .fk-line--1 {
-  stroke-width: 0.75px;
-  opacity: 0.66;
+  stroke-width: calc(0.75px * var(--fk-bold, 1));
+  opacity: 0.78;
 }
 
 .fk-line--2 {
-  stroke-width: 0.6px;
+  stroke-width: calc(0.6px * var(--fk-bold, 1));
   opacity: 0.42;
 }
 
 .fk-line--3 {
-  stroke-width: 0.5px;
+  stroke-width: calc(0.5px * var(--fk-bold, 1));
   opacity: 0.2;
 }
 
@@ -196,13 +216,13 @@
 .fk-step {
   fill: none;
   stroke: var(--color-ink-2);
-  stroke-width: 0.6px;
+  stroke-width: calc(0.6px * var(--fk-bold, 1));
 }
 
 .fk-edge {
   fill: none;
   stroke: var(--color-ink);
-  stroke-width: 1px;
+  stroke-width: calc(1px * var(--fk-bold, 1));
   stroke-linejoin: round;
 }
 
@@ -223,7 +243,7 @@
 
 .fk-hollow .fk-edge {
   stroke: var(--color-ink-3);
-  stroke-width: 0.75px;
+  stroke-width: calc(0.75px * var(--fk-bold, 1));
 }
 
 /* ---------- molas ---------- */

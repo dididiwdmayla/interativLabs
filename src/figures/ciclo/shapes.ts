@@ -144,8 +144,8 @@ export const slideBack = solid([
   [209, -13, 4],
   [212, -31, 1],
   [328, -31, 4],
-  [328, 24, 1],
-  [13, 24, 1],
+  [328, 19, 1],
+  [13, 19, 1],
   [13, 43, 1],
   [3, 43, 2],
 ]);
@@ -239,28 +239,30 @@ export const barrelOut = join(box(-4, -16.4, 30, 16.4, 2), box(149, -26, 210, 12
 
 /* ---------- armação ---------- */
 
-const silhouette = solid([
-  [14, 25, 1],
-  [14, 49, 4],
-  [21, 56, 6],
-  [118, 56, 12],
-  [134, 66, 8],
-  [141, 84, 8],
-  [143, 116, 16],
-  [158, 137, 14],
-  [198, 137, 16],
-  [221, 122, 8],
-  [236, 200, 3],
-  [366, 200, 3],
-  [354, 114, 20],
-  [355, 90, 16],
-  [365, 73, 12],
-  [391, 67, 3],
-  [391, 61, 3],
-  [366, 57, 10],
-  [353, 33, 8],
-  [350, 25, 1],
-]);
+const body = (top: number) =>
+  solid([
+    [14, top, 1],
+    [14, 49, 4],
+    [21, 56, 6],
+    [118, 56, 12],
+    [134, 66, 8],
+    [141, 84, 8],
+    [143, 116, 16],
+    [158, 137, 14],
+    [198, 137, 16],
+    [221, 122, 8],
+    [236, 200, 3],
+    [366, 200, 3],
+    [354, 114, 20],
+    [355, 90, 16],
+    [365, 73, 12],
+    [391, 67, 3],
+    [391, 61, 3],
+    [366, 57, 10],
+    [353, 33, 8],
+    [350, top, 1],
+  ]);
+const silhouette = body(25);
 
 const guardWindow = solid([
   [151, 86, 4],
@@ -287,10 +289,11 @@ const well = (y0: number, y1: number, gap = 1): PolyWithHoles[] =>
 const channel = (y: number) =>
   G.strut[0] + ((G.seat[0] - G.strut[0]) * (y - G.strut[1])) / (G.seat[1] - G.strut[1]);
 
-export const frameBack = minus(silhouette, guardWindow);
+/** O lado de trás: sobe até debaixo do ferrolho. */
+export const frameBack = minus(body(18.6), guardWindow);
 
 export const frameCut = minus(
-  frameBack,
+  minus(silhouette, guardWindow),
   // túnel da mola recuperadora, aberto em cima e na frente
   solid([
     [8, 20, 0],
@@ -325,8 +328,8 @@ export const frameCut = minus(
     [350.6, 90, 4],
     [349, 104, 0],
     [319, 104, 2],
-    [lean(MAG.rear, 101) + 4, 101, 3],
-    [lean(MAG.rear, 20) + 0, 20, 0],
+    [lean(MAG.rear, 101) + 0.5, 101, 0],
+    [lean(MAG.rear, 20) + 0.5, 20, 0],
   ]),
   // canal da mola do cão
   solid([
@@ -337,7 +340,7 @@ export const frameCut = minus(
   ]),
 );
 
-export const frameOut = frameBack;
+export const frameOut = minus(silhouette, guardWindow);
 
 /** Placa do cabo: por fora, inteira; no corte, só o pé dela fica, com a borda quebrada. */
 const panel = solid([
@@ -390,8 +393,8 @@ export const extractor = solid([
 export const ejector = solid([
   [G.ejector, 11.2, 0.6],
   [302, 11.2, 2],
-  [303, 46, 1.5],
-  [296.5, 48, 1.5],
+  [303.6, 48, 3],
+  [295.6, 48.6, 3],
   [295.5, 17, 2],
   [G.ejector, 14.8, 0.6],
 ]);
@@ -431,16 +434,16 @@ export const hammer = minus(
   join(
     solid(
       at(G.hammer, [
-        [-11, -24, 3],
-        [-11, -54, 2],
-        [-4, -57, 3],
-        [5, -56, 4],
-        [14, -60, 6],
-        [24, -61, 2.4],
-        [25, -56.5, 2.4],
-        [15, -50, 8],
-        [6.5, -40, 10],
-        [5.5, -26, 16],
+        [-11, -24, 4],
+        [-11, -52, 2],
+        [-5, -56, 5],
+        [6, -57, 12],
+        [15, -62, 9],
+        [26, -62.5, 2.6],
+        [26.5, -57.5, 2.6],
+        [17, -52.5, 12],
+        [8, -41, 16],
+        [5, -26, 20],
         [15, -9, 10],
         [0, 8, 0],
         [-16, -7, 8],
@@ -491,12 +494,12 @@ export const trigger = minus(
     solid(
       at(G.trigger, [
         [-7.5, 0, 0],
-        [-9.5, 14, 14],
-        [-8.5, 28, 18],
-        [-13.5, 42, 2],
-        [-7, 44, 2.5],
-        [0, 32, 16],
-        [1.5, 16, 14],
+        [-10, 12, 16],
+        [-7.5, 28, 22],
+        [-13.5, 43, 2.2],
+        [-6.5, 45.5, 3],
+        [2.4, 32, 18],
+        [3.4, 14, 16],
         [7.5, 0, 0],
       ]),
     ),
