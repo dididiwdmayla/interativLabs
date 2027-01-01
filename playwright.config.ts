@@ -53,6 +53,7 @@ export default defineConfig({
     { name: "bench", testMatch: /bench\.spec\.ts/, timeout: 30 * 60_000 },
     { name: "lab", testMatch: /lab\.spec\.ts/ },
     { name: "capture-f", testMatch: /parte-f\.spec\.ts/, timeout: 120_000 },
+    { name: "capture-lote02", testMatch: /capture-lote02\.spec\.ts/, timeout: 120_000 },
     { name: "determinism", testMatch: /determinism\.spec\.ts/, timeout: 20 * 60_000 },
   ],
 });

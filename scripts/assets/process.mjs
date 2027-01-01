@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import { outputs, sourceIds, settings, colors } from "./config.mjs";
+import { settings, colors } from "./config.mjs";
 import { readImage, resize } from "./io.mjs";
 import {
   keyBlack,
@@ -30,7 +30,7 @@ import {
   fitRayCenter,
 } from "./operations.mjs";
 
-function marginBox(input, center = null) {
+export function marginBox(input, center = null) {
   const box = bounds(input, settings.alphaBounds);
   const padding = Math.ceil(Math.max(box.width, box.height) * settings.padding);
   if (center) {
@@ -56,11 +56,12 @@ function marginBox(input, center = null) {
   };
 }
 
-export async function processBatch(root) {
+export async function processLote01(root, batch) {
+  const { outputs, sourceIds, preserveDots } = batch;
   const raw = new Map();
   for (const id of sourceIds) {
     const spec = outputs.find((output) => output.source === id);
-    const original = await readImage(join(root, "art/source", settings.batch, `${id}.png`), {
+    const original = await readImage(join(root, "art/source", batch.id, `${id}.png`), {
       grayscale: spec.format === "MÁSCARA",
     });
     raw.set(
@@ -70,7 +71,7 @@ export async function processBatch(root) {
             black: settings.black,
             white: settings.white,
             minArea: settings.minArea,
-            preserveDots: settings.preserveDots.includes(id),
+            preserveDots: preserveDots.includes(id),
           })
         : original,
     );

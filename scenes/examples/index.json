@@ -17,5 +17,14 @@
     "trava": "Girar a maçaneta recolhe a lingueta pelo pino; as molas devolvem tudo.",
     "lancador": "Puxe o gatilho: o retém solta o percussor, que acende a carga e lança a esfera.",
     "roda-e-lingueta": "Solte a trava e gire a manivela: a roda só anda para um lado."
+  },
+  "covers": {
+    "lancador-bancada": "cover-bench-launcher",
+    "roda-e-lingueta": "cover-ratchet-wheel",
+    "cilindro-dois-pistoes": "cover-two-pistons",
+    "engrenagens": "cover-gear-train",
+    "biela-manivela": "cover-crank-rod",
+    "trava": "cover-door-latch",
+    "lancador": "cover-marble-shooter"
   }
 }

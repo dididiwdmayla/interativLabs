@@ -4,7 +4,7 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawn } from "node:child_process";
 import { format } from "prettier";
-import { settings } from "./config.mjs";
+import { batches } from "./config.mjs";
 
 export const projectRoot = fileURLToPath(new URL("../../", import.meta.url));
 
@@ -19,14 +19,19 @@ async function filesBelow(directory, prefix = "") {
 }
 
 export async function generatedHashes(root) {
-  const contactRoot = `docs/capturas/${settings.batch}`;
   const paths = [
     ...(await filesBelow(join(root, "public/assets"))).map((file) => `public/assets/${file}`),
     "src/assets/registry.ts",
-    ...(await filesBelow(join(root, contactRoot)))
-      .filter((file) => file.endsWith(".webp") || ["medidas.json", "medidas.md"].includes(file))
-      .map((file) => `${contactRoot}/${file}`),
-  ].sort();
+  ];
+  for (const batch of batches) {
+    const contactRoot = `docs/capturas/${batch.id}`;
+    paths.push(
+      ...(await filesBelow(join(root, contactRoot)))
+        .filter((file) => file.endsWith(".webp") || ["medidas.json", "medidas.md"].includes(file))
+        .map((file) => `${contactRoot}/${file}`),
+    );
+  }
+  paths.sort();
   const hashes = {};
   for (const path of paths)
     hashes[path] = createHash("sha256")
@@ -74,7 +79,7 @@ export async function verify(destination = null) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const evidence = await verify();
   await writeFile(
-    join(projectRoot, "docs/capturas", settings.batch, "determinismo.json"),
+    join(projectRoot, "docs/capturas", batches.at(-1).id, "determinismo.json"),
     await format(JSON.stringify(evidence), { parser: "json", printWidth: 110 }),
   );
   console.log(`Determinism verified: ${evidence.filesChecked} files, SHA-256 ${evidence.first}`);

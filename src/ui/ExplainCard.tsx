@@ -1,9 +1,10 @@
 import { EXPLAIN } from "@/editor/explain";
 import { useUiStore } from "@/editor/useUiStore";
+import { AssetImg } from "./AssetImg";
 import { ExplainArt } from "./ExplainArt";
 import { Sheet } from "./Sheet";
 
-/** Cartão "o que é" da ligação escolhida: a animação e até três frases. */
+/** Cartão "o que é" da ligação escolhida: a animação, até três frases e o objeto do dia a dia. */
 export function ExplainCard() {
   const kind = useUiStore((s) => s.explain);
   const close = useUiStore((s) => s.setExplain);
@@ -18,6 +19,7 @@ export function ExplainCard() {
             {t}
           </p>
         ))}
+        <AssetImg id={e.object} className="explain__object" />
       </div>
     </Sheet>
   );

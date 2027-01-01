@@ -1,0 +1,2439 @@
+{
+  "library": {
+    "aom": "3.15.1",
+    "archive": "3.8.9",
+    "cairo": "1.18.6",
+    "cgif": "0.5.4",
+    "exif": "0.6.26",
+    "expat": "2.8.5",
+    "ffi": "3.8.0",
+    "fontconfig": "2.18.3",
+    "freetype": "2.14.3",
+    "fribidi": "1.0.17",
+    "glib": "2.90.0",
+    "harfbuzz": "14.5.0",
+    "heif": "1.23.5",
+    "highway": "1.4.0",
+    "imagequant": "2.4.1",
+    "lcms": "2.19.1",
+    "mozjpeg": "0826579",
+    "pango": "1.58.2",
+    "pixman": "0.46.4",
+    "png": "1.6.58",
+    "proxy-libintl": "0.5",
+    "rsvg": "2.63.2",
+    "tiff": "4.7.2",
+    "uhdr": "2.0.2",
+    "vips": "8.18.7",
+    "webp": "1.6.0",
+    "xml2": "2.15.4",
+    "zlib-ng": "2.3.3",
+    "sharp": "0.35.5"
+  },
+  "assetsBytes": 10108556,
+  "outputs": [
+    {
+      "id": "hw-screw-cross",
+      "source": "hw-screw-cross",
+      "sourceSize": [1024, 1024],
+      "factor": 0.9833984375,
+      "axesDifference": 0.0005787479889193446,
+      "measuredFactor": 0.9836908062724083,
+      "crop": { "left": 34, "top": 35, "width": 938, "height": 938 },
+      "anchor": [0.5009723444723467, 0.5003185167285626],
+      "mmPerPx": 0.025609183197946937,
+      "diameter1x": 234.29095546011067,
+      "coverage": { "binary": 0.613983154296875, "weighted": 0.3421285591873644 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": {
+            "x1": "assets/ferragens/hw-screw-cross.webp",
+            "x2": "assets/ferragens/hw-screw-cross@2x.webp"
+          },
+          "bytes": { "x1": 20736, "x2": 68024 }
+        },
+        {
+          "token": "gold",
+          "src": {
+            "x1": "assets/ferragens/hw-screw-cross-gold.webp",
+            "x2": "assets/ferragens/hw-screw-cross-gold@2x.webp"
+          },
+          "bytes": { "x1": 20756, "x2": 68044 }
+        }
+      ],
+      "delivered": {
+        "width": 256,
+        "height": 256,
+        "coverage": { "binary": 0.613983154296875, "weighted": 0.3420501708984509 }
+      }
+    },
+    {
+      "id": "hw-bolt-hex",
+      "source": "hw-bolt-hex",
+      "sourceSize": [1024, 1024],
+      "factor": 0.986328125,
+      "axesDifference": 0.003006783139657407,
+      "measuredFactor": 0.986,
+      "faces": [768, 769.4158218508328, 767.1023553303061],
+      "crop": { "left": 30, "top": 24, "width": 957, "height": 957 },
+      "anchor": [0.5003903987723447, 0.5005395465362859],
+      "mmPerPx": 0.029198755369466096,
+      "diameter1x": 205.488210852794,
+      "coverage": { "binary": 0.5601348876953125, "weighted": 0.2742007984834825 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/ferragens/hw-bolt-hex.webp", "x2": "assets/ferragens/hw-bolt-hex@2x.webp" },
+          "bytes": { "x1": 16492, "x2": 65612 }
+        },
+        {
+          "token": "gold",
+          "src": {
+            "x1": "assets/ferragens/hw-bolt-hex-gold.webp",
+            "x2": "assets/ferragens/hw-bolt-hex-gold@2x.webp"
+          },
+          "bytes": { "x1": 16512, "x2": 65632 }
+        }
+      ],
+      "delivered": {
+        "width": 256,
+        "height": 256,
+        "coverage": { "binary": 0.5598297119140625, "weighted": 0.27401410271148485 }
+      }
+    },
+    {
+      "id": "hw-bolt-square",
+      "source": "hw-bolt-square",
+      "sourceSize": [1024, 1024],
+      "factor": 1.0146484375,
+      "axesDifference": 0,
+      "measuredFactor": 1.0145985401459854,
+      "crop": { "left": 57, "top": 73, "width": 903, "height": 903 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": 0.025346182634730537,
+      "diameter1x": 236.72203765227022,
+      "coverage": { "binary": 0.8228607177734375, "weighted": 0.501374727136931 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": {
+            "x1": "assets/ferragens/hw-bolt-square.webp",
+            "x2": "assets/ferragens/hw-bolt-square@2x.webp"
+          },
+          "bytes": { "x1": 23324, "x2": 87382 }
+        },
+        {
+          "token": "gold",
+          "src": {
+            "x1": "assets/ferragens/hw-bolt-square-gold.webp",
+            "x2": "assets/ferragens/hw-bolt-square-gold@2x.webp"
+          },
+          "bytes": { "x1": 23344, "x2": 87402 }
+        }
+      ],
+      "delivered": {
+        "width": 256,
+        "height": 256,
+        "coverage": { "binary": 0.821929931640625, "weighted": 0.5015994202856258 }
+      }
+    },
+    {
+      "id": "hw-screw-thumb",
+      "source": "hw-screw-thumb",
+      "sourceSize": [1024, 1024],
+      "factor": 1.01171875,
+      "axesDifference": 0.00025183111091278584,
+      "measuredFactor": 1.0115580568875857,
+      "crop": { "left": 37, "top": 41, "width": 946, "height": 946 },
+      "anchor": [0.5003402627733791, 0.5010068405190519],
+      "mmPerPx": 0.025810278037515493,
+      "diameter1x": 232.465531416552,
+      "coverage": { "binary": 0.64044189453125, "weighted": 0.3550480262906118 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": {
+            "x1": "assets/ferragens/hw-screw-thumb.webp",
+            "x2": "assets/ferragens/hw-screw-thumb@2x.webp"
+          },
+          "bytes": { "x1": 17972, "x2": 65470 }
+        },
+        {
+          "token": "gold",
+          "src": {
+            "x1": "assets/ferragens/hw-screw-thumb-gold.webp",
+            "x2": "assets/ferragens/hw-screw-thumb-gold@2x.webp"
+          },
+          "bytes": { "x1": 17992, "x2": 65490 }
+        }
+      ],
+      "delivered": {
+        "width": 256,
+        "height": 256,
+        "coverage": { "binary": 0.639739990234375, "weighted": 0.35544828527112377 }
+      }
+    },
+    {
+      "id": "hw-nut-castle",
+      "source": "hw-nut-castle",
+      "sourceSize": [1024, 1024],
+      "factor": 0.9736328125,
+      "axesDifference": 0.0056650399176271125,
+      "measuredFactor": 0.9734,
+      "faces": [643, 642.4524108447473, 646.1126648825916],
+      "crop": { "left": -6, "top": -11, "width": 1025, "height": 1025 },
+      "anchor": [0.5008449028329606, 0.5003687722264114],
+      "mmPerPx": 0.03731187388178554,
+      "diameter1x": 160.80671849957682,
+      "coverage": { "binary": 0.312957763671875, "weighted": 0.1956137264476095 },
+      "alphaQuality": null,
+      "files": [
+        {
+          "token": "ink",
+          "src": {
+            "x1": "assets/ferragens/hw-nut-castle.webp",
+            "x2": "assets/ferragens/hw-nut-castle@2x.webp"
+          },
+          "bytes": { "x1": 21166, "x2": 72732 }
+        },
+        {
+          "token": "gold",
+          "src": {
+            "x1": "assets/ferragens/hw-nut-castle-gold.webp",
+            "x2": "assets/ferragens/hw-nut-castle-gold@2x.webp"
+          },
+          "bytes": { "x1": 21166, "x2": 72732 }
+        }
+      ],
+      "delivered": {
+        "width": 256,
+        "height": 256,
+        "coverage": { "binary": 0.312957763671875, "weighted": 0.1956137264476095 }
+      }
+    },
+    {
+      "id": "ball-steel",
+      "source": "ball-steel",
+      "sourceSize": [1024, 1024],
+      "factor": 0.9921875,
+      "axesDifference": 0.00034771539983330895,
+      "measuredFactor": 0.9921701341451225,
+      "crop": { "left": 4, "top": 5, "width": 1004, "height": 1004 },
+      "anchor": [0.5000495626465705, 0.5008671114139303],
+      "mmPerPx": null,
+      "diameter1x": 236.95462671387546,
+      "coverage": { "binary": 0.5998992919921875, "weighted": 0.2610397039675898 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/esferas/ball-steel.webp", "x2": "assets/esferas/ball-steel@2x.webp" },
+          "bytes": { "x1": 19596, "x2": 70864 }
+        }
+      ],
+      "delivered": {
+        "width": 256,
+        "height": 256,
+        "coverage": { "binary": 0.5998992919921875, "weighted": 0.26083780924484834 }
+      }
+    },
+    {
+      "id": "ball-aluminum",
+      "source": "ball-aluminum",
+      "sourceSize": [1024, 1024],
+      "factor": 1,
+      "axesDifference": 0.005973381985040943,
+      "crop": { "left": 196, "top": -1, "width": 626, "height": 626 },
+      "anchor": [0.5013418530351438, 0.5005750798722045],
+      "mmPerPx": null,
+      "diameter1x": 236.7059424920128,
+      "coverage": { "binary": 0.6452789306640625, "weighted": 0.47058063581878795 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/esferas/ball-aluminum.webp", "x2": "assets/esferas/ball-aluminum@2x.webp" },
+          "bytes": { "x1": 14480, "x2": 46224 }
+        }
+      ],
+      "delivered": {
+        "width": 256,
+        "height": 256,
+        "coverage": { "binary": 0.6452789306640625, "weighted": 0.47063802083333495 },
+        "transition": 1
+      }
+    },
+    {
+      "id": "ball-brass",
+      "source": "ball-brass",
+      "sourceSize": [1024, 1024],
+      "factor": 0.9892578125,
+      "axesDifference": 0.00003554398590111262,
+      "measuredFactor": 0.9896311852347955,
+      "crop": { "left": 9, "top": 12, "width": 991, "height": 991 },
+      "anchor": [0.5005865953404013, 0.5007687226941293],
+      "mmPerPx": null,
+      "diameter1x": 236.9567964348594,
+      "coverage": { "binary": 0.6738128662109375, "weighted": 0.26301736270685805 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/esferas/ball-brass.webp", "x2": "assets/esferas/ball-brass@2x.webp" },
+          "bytes": { "x1": 18518, "x2": 77216 }
+        }
+      ],
+      "delivered": {
+        "width": 256,
+        "height": 256,
+        "coverage": { "binary": 0.6721954345703125, "weighted": 0.26281965667130536 }
+      }
+    },
+    {
+      "id": "ball-polymer",
+      "source": "ball-polymer",
+      "sourceSize": [1024, 1024],
+      "factor": 0.97265625,
+      "axesDifference": 0.0005190582733467602,
+      "measuredFactor": 0.972545932257874,
+      "crop": { "left": 30, "top": 20, "width": 952, "height": 952 },
+      "anchor": [0.5008632754110108, 0.5007663380051481],
+      "mmPerPx": null,
+      "diameter1x": 237.02412446173506,
+      "coverage": { "binary": 0.562347412109375, "weighted": 0.2708189122817333 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/esferas/ball-polymer.webp", "x2": "assets/esferas/ball-polymer@2x.webp" },
+          "bytes": { "x1": 19130, "x2": 68082 }
+        }
+      ],
+      "delivered": {
+        "width": 256,
+        "height": 256,
+        "coverage": { "binary": 0.562347412109375, "weighted": 0.2705678304036626 }
+      }
+    },
+    {
+      "id": "ball-rubber",
+      "source": "ball-rubber",
+      "sourceSize": [1024, 1024],
+      "factor": 0.998046875,
+      "axesDifference": 0.0009461214250773982,
+      "measuredFactor": 0.9985109563575294,
+      "crop": { "left": 6, "top": 11, "width": 998, "height": 998 },
+      "anchor": [0.5005496869246042, 0.5004444876481143],
+      "mmPerPx": null,
+      "diameter1x": 236.8681621178161,
+      "coverage": { "binary": 0.636444091796875, "weighted": 0.2064490823185263 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/esferas/ball-rubber.webp", "x2": "assets/esferas/ball-rubber@2x.webp" },
+          "bytes": { "x1": 18396, "x2": 74554 }
+        }
+      ],
+      "delivered": {
+        "width": 256,
+        "height": 256,
+        "coverage": { "binary": 0.636444091796875, "weighted": 0.20622827866498927 }
+      }
+    },
+    {
+      "id": "ball-wood",
+      "source": "ball-wood",
+      "sourceSize": [1024, 1024],
+      "factor": 0.982421875,
+      "axesDifference": 0.0010247402498342383,
+      "measuredFactor": 0.9819423461581879,
+      "crop": { "left": -6, "top": -8, "width": 1018, "height": 1018 },
+      "anchor": [0.5001444001409465, 0.500961592848717],
+      "mmPerPx": null,
+      "diameter1x": 236.82751945024444,
+      "coverage": { "binary": 0.6656036376953125, "weighted": 0.3835506065219092 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/esferas/ball-wood.webp", "x2": "assets/esferas/ball-wood@2x.webp" },
+          "bytes": { "x1": 18976, "x2": 75668 }
+        }
+      ],
+      "delivered": {
+        "width": 256,
+        "height": 256,
+        "coverage": { "binary": 0.6656036376953125, "weighted": 0.38375567267928484 }
+      }
+    },
+    {
+      "id": "hub-spokes-curved",
+      "source": "hub-spokes-curved",
+      "sourceSize": [1024, 1024],
+      "factor": 0.9892578125,
+      "axesDifference": 0.0004484073407270959,
+      "measuredFactor": 0.9891352360648614,
+      "crop": { "left": 6, "top": 8, "width": 993, "height": 993 },
+      "anchor": [0.5006724436182661, 0.5000663314384539],
+      "mmPerPx": null,
+      "diameter1x": 296.0974933537907,
+      "coverage": { "binary": 0.654326171875, "weighted": 0.3151778109681587 },
+      "alphaQuality": 30,
+      "files": [
+        {
+          "token": "ink",
+          "src": {
+            "x1": "assets/miolos/hub-spokes-curved.webp",
+            "x2": "assets/miolos/hub-spokes-curved@2x.webp"
+          },
+          "bytes": { "x1": 24072, "x2": 91806 }
+        }
+      ],
+      "delivered": {
+        "width": 320,
+        "height": 320,
+        "coverage": { "binary": 0.62861328125, "weighted": 0.31474023437494125 }
+      }
+    },
+    {
+      "id": "hub-spokes-straight",
+      "source": "hub-spokes-straight",
+      "sourceSize": [1024, 1024],
+      "factor": 0.9833984375,
+      "axesDifference": 0.00021106712670761768,
+      "measuredFactor": 0.9830643249003335,
+      "crop": { "left": -15, "top": -17, "width": 1040, "height": 1040 },
+      "anchor": [0.5006989546987292, 0.5008470346718795],
+      "mmPerPx": null,
+      "diameter1x": 296.1716728610495,
+      "coverage": { "binary": 0.647490234375, "weighted": 0.33896036305147076 },
+      "alphaQuality": 30,
+      "files": [
+        {
+          "token": "ink",
+          "src": {
+            "x1": "assets/miolos/hub-spokes-straight.webp",
+            "x2": "assets/miolos/hub-spokes-straight@2x.webp"
+          },
+          "bytes": { "x1": 22390, "x2": 87552 }
+        }
+      ],
+      "delivered": {
+        "width": 320,
+        "height": 320,
+        "coverage": { "binary": 0.63134765625, "weighted": 0.3386971124386553 }
+      }
+    },
+    {
+      "id": "hub-dimples",
+      "source": "hub-dimples",
+      "sourceSize": [1024, 1024],
+      "factor": 0.98046875,
+      "axesDifference": 0.00033851237294068367,
+      "measuredFactor": 0.9806700151565818,
+      "crop": { "left": -15, "top": -21, "width": 1046, "height": 1046 },
+      "anchor": [0.5007151380401894, 0.5000718609180748],
+      "mmPerPx": null,
+      "diameter1x": 296.16668010602666,
+      "coverage": { "binary": 0.434150390625, "weighted": 0.25534581801469775 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/miolos/hub-dimples.webp", "x2": "assets/miolos/hub-dimples@2x.webp" },
+          "bytes": { "x1": 22328, "x2": 81424 }
+        }
+      ],
+      "delivered": {
+        "width": 320,
+        "height": 320,
+        "coverage": { "binary": 0.434150390625, "weighted": 0.25529036458332444 }
+      }
+    },
+    {
+      "id": "hub-rosette",
+      "source": "hub-rosette",
+      "sourceSize": [1024, 1024],
+      "factor": 0.9931640625,
+      "axesDifference": 0.00031073303785619224,
+      "measuredFactor": 0.9930746888293366,
+      "crop": { "left": -18, "top": -16, "width": 1044, "height": 1044 },
+      "anchor": [0.5008595165810296, 0.5002103078520264],
+      "mmPerPx": null,
+      "diameter1x": 296.2435965997175,
+      "coverage": { "binary": 0.6403125, "weighted": 0.331591260723045 },
+      "alphaQuality": 20,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/miolos/hub-rosette.webp", "x2": "assets/miolos/hub-rosette@2x.webp" },
+          "bytes": { "x1": 22326, "x2": 83774 }
+        }
+      ],
+      "delivered": {
+        "width": 320,
+        "height": 320,
+        "coverage": { "binary": 0.602666015625, "weighted": 0.33107126991429164 }
+      }
+    },
+    {
+      "id": "knob-grip",
+      "source": "knob-grip",
+      "sourceSize": [1024, 1024],
+      "factor": 0.9814453125,
+      "axesDifference": 0.00026615418240173857,
+      "measuredFactor": 0.9811494129502352,
+      "crop": { "left": 12, "top": 15, "width": 981, "height": 981 },
+      "anchor": [0.5006717163162256, 0.5002441679990774],
+      "mmPerPx": null,
+      "diameter1x": 236.9310083053848,
+      "coverage": { "binary": 0.66815185546875, "weighted": 0.34145561667052116 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/pontas/knob-grip.webp", "x2": "assets/pontas/knob-grip@2x.webp" },
+          "bytes": { "x1": 20474, "x2": 80624 }
+        }
+      ],
+      "delivered": {
+        "width": 256,
+        "height": 256,
+        "coverage": { "binary": 0.66680908203125, "weighted": 0.3416420132505927 }
+      }
+    },
+    {
+      "id": "rod-eye",
+      "source": "rod-eye",
+      "sourceSize": [1024, 1024],
+      "factor": 0.9951171875,
+      "axesDifference": 0.002524256886612718,
+      "measuredFactor": 0.9946646996322309,
+      "crop": { "left": -28, "top": 109, "width": 1050, "height": 804 },
+      "anchor": [0.35439807711850585, 0.5023531442500574],
+      "mmPerPx": null,
+      "diameter1x": 74.38367761146502,
+      "coverage": { "binary": 0.4985849808673469, "weighted": 0.2775196797469002 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/pontas/rod-eye.webp", "x2": "assets/pontas/rod-eye@2x.webp" },
+          "bytes": { "x1": 10948, "x2": 46370 }
+        },
+        {
+          "token": "gold",
+          "src": { "x1": "assets/pontas/rod-eye-gold.webp", "x2": "assets/pontas/rod-eye-gold@2x.webp" },
+          "bytes": { "x1": 10968, "x2": 46392 }
+        }
+      ],
+      "delivered": {
+        "width": 256,
+        "height": 196,
+        "coverage": { "binary": 0.49808673469387754, "weighted": 0.27762268970090237 }
+      }
+    },
+    {
+      "id": "cable-eye",
+      "source": "cable-eye",
+      "sourceSize": [1024, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -30, "top": 206, "width": 1052, "height": 611 },
+      "anchor": [0.27822467767101966, 0.5086414693148188],
+      "mmPerPx": null,
+      "diameter1x": 61.445263032190425,
+      "coverage": { "binary": 0.3911493288590604, "weighted": 0.22817033902487469 },
+      "alphaQuality": null,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/pontas/cable-eye.webp", "x2": "assets/pontas/cable-eye@2x.webp" },
+          "bytes": { "x1": 16006, "x2": 55090 }
+        },
+        {
+          "token": "gold",
+          "src": { "x1": "assets/pontas/cable-eye-gold.webp", "x2": "assets/pontas/cable-eye-gold@2x.webp" },
+          "bytes": { "x1": 16006, "x2": 55090 }
+        }
+      ],
+      "delivered": {
+        "width": 256,
+        "height": 149,
+        "coverage": { "binary": 0.3911493288590604, "weighted": 0.22817033902487469 }
+      }
+    },
+    {
+      "id": "bob-pendulum",
+      "source": "bob-pendulum",
+      "sourceSize": [1024, 1024],
+      "factor": 1,
+      "axesDifference": 0.0005164876531830362,
+      "measuredFactor": 0.999483512346817,
+      "crop": { "left": 85, "top": 0, "width": 842, "height": 1031 },
+      "anchor": [0.5006902760490153, 0.47276846656732663],
+      "mmPerPx": null,
+      "diameter1x": 288.97380573747023,
+      "coverage": { "binary": 0.540282206632653, "weighted": 0.3237572841636557 },
+      "alphaQuality": 30,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/pontas/bob-pendulum.webp", "x2": "assets/pontas/bob-pendulum@2x.webp" },
+          "bytes": { "x1": 23182, "x2": 83808 }
+        }
+      ],
+      "delivered": {
+        "width": 320,
+        "height": 392,
+        "coverage": { "binary": 0.5314333545918367, "weighted": 0.32432497999197846 }
+      }
+    },
+    {
+      "id": "hatch-cast-iron",
+      "source": "hatch-cast-iron",
+      "sourceSize": [1024, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "anchor": [0, 0],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.9191741943359375, "weighted": 0.3392590691062204 },
+      "masterSeam": { "seam": 90.64453125, "internal": 58.87907235153959, "ratio": 1.5395033860045146 },
+      "alphaQuality": 30,
+      "files": [
+        {
+          "token": "ink-2",
+          "src": {
+            "x1": "assets/materiais/hatch-cast-iron.webp",
+            "x2": "assets/materiais/hatch-cast-iron@2x.webp"
+          },
+          "bytes": { "x1": 21196, "x2": 88020 }
+        }
+      ],
+      "delivered": {
+        "width": 256,
+        "height": 256,
+        "coverage": { "binary": 0.86383056640625, "weighted": 0.3363689946193678 },
+        "seam": { "seam": 32.21588541666692, "internal": 32.17914334335162, "ratio": 1.0011417977453054 }
+      }
+    },
+    {
+      "id": "hatch-leather",
+      "source": "hatch-leather",
+      "sourceSize": [1024, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "anchor": [0, 0],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.8598785400390625, "weighted": 0.24326429180078185 },
+      "masterSeam": { "seam": 55.40771484375, "internal": 50.2977441692632, "ratio": 1.1015944305034955 },
+      "alphaQuality": 30,
+      "files": [
+        {
+          "token": "ink-2",
+          "src": {
+            "x1": "assets/materiais/hatch-leather.webp",
+            "x2": "assets/materiais/hatch-leather@2x.webp"
+          },
+          "bytes": { "x1": 19174, "x2": 81360 }
+        }
+      ],
+      "delivered": {
+        "width": 256,
+        "height": 256,
+        "coverage": { "binary": 0.770599365234375, "weighted": 0.23776161343441107 },
+        "seam": { "seam": 23.556142769607845, "internal": 24.733383254035058, "ratio": 0.9524027718999925 }
+      }
+    },
+    {
+      "id": "hatch-stone",
+      "source": "hatch-stone",
+      "sourceSize": [1024, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "anchor": [0, 0],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.9072265625, "weighted": 0.386053287281755 },
+      "masterSeam": { "seam": 74.70703125, "internal": 49.754542017961874, "ratio": 1.5015117860602563 },
+      "alphaQuality": 30,
+      "files": [
+        {
+          "token": "ink-2",
+          "src": { "x1": "assets/materiais/hatch-stone.webp", "x2": "assets/materiais/hatch-stone@2x.webp" },
+          "bytes": { "x1": 22510, "x2": 85674 }
+        }
+      ],
+      "delivered": {
+        "width": 256,
+        "height": 256,
+        "coverage": { "binary": 0.865997314453125, "weighted": 0.38455487419582246 },
+        "seam": { "seam": 32.57670802696087, "internal": 37.907567251776676, "ratio": 0.8593721620432935 }
+      }
+    },
+    {
+      "id": "hatch-felt",
+      "source": "hatch-felt",
+      "sourceSize": [1024, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "anchor": [0, 0],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.9160614013671875, "weighted": 0.4755126354741189 },
+      "masterSeam": { "seam": 76.57470703125, "internal": 58.14210416284824, "ratio": 1.317026759416455 },
+      "alphaQuality": 30,
+      "files": [
+        {
+          "token": "ink-2",
+          "src": { "x1": "assets/materiais/hatch-felt.webp", "x2": "assets/materiais/hatch-felt@2x.webp" },
+          "bytes": { "x1": 22872, "x2": 87714 }
+        }
+      ],
+      "delivered": {
+        "width": 256,
+        "height": 256,
+        "coverage": { "binary": 0.87628173828125, "weighted": 0.4753242043887246 },
+        "seam": { "seam": 30.017214307598028, "internal": 35.59958950583332, "ratio": 0.843189899779025 }
+      }
+    },
+    {
+      "id": "hatch-wood-fine",
+      "source": "hatch-wood-fine",
+      "sourceSize": [1024, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "anchor": [0, 0],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.76226806640625, "weighted": 0.20910800111066927 },
+      "masterSeam": { "seam": 42.45849609375, "internal": 39.711205267137096, "ratio": 1.069181753818145 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink-2",
+          "src": {
+            "x1": "assets/materiais/hatch-wood-fine.webp",
+            "x2": "assets/materiais/hatch-wood-fine@2x.webp"
+          },
+          "bytes": { "x1": 22332, "x2": 86280 }
+        }
+      ],
+      "delivered": {
+        "width": 256,
+        "height": 256,
+        "coverage": { "binary": 0.778045654296875, "weighted": 0.20719024059832195 },
+        "seam": { "seam": 14.99320618872555, "internal": 20.26526831626951, "ratio": 0.7398474056565338 }
+      }
+    },
+    {
+      "id": "finish-hammered",
+      "source": "finish-hammered",
+      "sourceSize": [1024, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "anchor": [0, 0],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.8926849365234375, "weighted": 0.3974103142233918 },
+      "masterSeam": { "seam": 83.4228515625, "internal": 63.29723011363637, "ratio": 1.3179542203147352 },
+      "alphaQuality": 30,
+      "files": [
+        {
+          "token": "ink-2",
+          "src": {
+            "x1": "assets/materiais/finish-hammered.webp",
+            "x2": "assets/materiais/finish-hammered@2x.webp"
+          },
+          "bytes": { "x1": 17538, "x2": 83894 }
+        }
+      ],
+      "delivered": {
+        "width": 256,
+        "height": 256,
+        "coverage": { "binary": 0.8443756103515625, "weighted": 0.3945222144033547 },
+        "seam": { "seam": 15.31149280024504, "internal": 19.5304029700122, "ratio": 0.7839824310719521 }
+      }
+    },
+    {
+      "id": "finish-damascus",
+      "source": "finish-damascus",
+      "sourceSize": [1024, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "anchor": [0, 0],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.9291839599609375, "weighted": 0.322354664522132 },
+      "masterSeam": { "seam": 80.06103515625, "internal": 53.65091899972507, "ratio": 1.4922584113919888 },
+      "alphaQuality": 30,
+      "files": [
+        {
+          "token": "ink-2",
+          "src": {
+            "x1": "assets/materiais/finish-damascus.webp",
+            "x2": "assets/materiais/finish-damascus@2x.webp"
+          },
+          "bytes": { "x1": 18864, "x2": 84556 }
+        }
+      ],
+      "delivered": {
+        "width": 256,
+        "height": 256,
+        "coverage": { "binary": 0.87457275390625, "weighted": 0.31900018430224236 },
+        "seam": { "seam": 21.54668351715686, "internal": 24.484359876604376, "ratio": 0.8800182494354463 }
+      }
+    },
+    {
+      "id": "finish-perlage",
+      "source": "finish-perlage",
+      "sourceSize": [1024, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": 141, "top": 25, "width": 854, "height": 960 },
+      "anchor": [0, 0],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.9854871961805556, "weighted": 0.5079675479132753 },
+      "masterSeam": {
+        "seam": 18.836824696802648,
+        "internal": 67.08667864159827,
+        "ratio": 0.28078338469304615
+      },
+      "alphaQuality": 20,
+      "files": [
+        {
+          "token": "ink-2",
+          "src": {
+            "x1": "assets/materiais/finish-perlage.webp",
+            "x2": "assets/materiais/finish-perlage@2x.webp"
+          },
+          "bytes": { "x1": 16334, "x2": 80194 }
+        }
+      ],
+      "delivered": {
+        "width": 256,
+        "height": 288,
+        "coverage": { "binary": 0.9660508897569444, "weighted": 0.5099082265281972 },
+        "seam": { "seam": 17.134501153402606, "internal": 21.07407360844524, "ratio": 0.8130607053842743 }
+      }
+    },
+    {
+      "id": "finish-geneva",
+      "source": "finish-geneva",
+      "sourceSize": [1024, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": 127, "top": 26, "width": 513, "height": 763 },
+      "anchor": [0, 0],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.7569307742782152, "weighted": 0.4660004068884789 },
+      "masterSeam": { "seam": 17.78605015673981, "internal": 53.78849662598745, "ratio": 0.330666430043829 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink-2",
+          "src": {
+            "x1": "assets/materiais/finish-geneva.webp",
+            "x2": "assets/materiais/finish-geneva@2x.webp"
+          },
+          "bytes": { "x1": 35092, "x2": 71170 }
+        }
+      ],
+      "delivered": {
+        "width": 256,
+        "height": 381,
+        "coverage": { "binary": 0.7569307742782152, "weighted": 0.46554683881428083 },
+        "seam": { "seam": 36.8475544063779, "internal": 66.36565269812253, "ratio": 0.5552202518671275 }
+      }
+    },
+    {
+      "id": "finish-guilloche",
+      "source": "finish-guilloche",
+      "sourceSize": [1024, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": 156, "top": 101, "width": 684, "height": 684 },
+      "anchor": [0, 0],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.8088836669921875, "weighted": 0.4105750588809921 },
+      "masterSeam": {
+        "seam": 25.350877192982455,
+        "internal": 57.05966967198377,
+        "ratio": 0.4442871355322568
+      },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink-2",
+          "src": {
+            "x1": "assets/materiais/finish-guilloche.webp",
+            "x2": "assets/materiais/finish-guilloche@2x.webp"
+          },
+          "bytes": { "x1": 29616, "x2": 88306 }
+        }
+      ],
+      "delivered": {
+        "width": 256,
+        "height": 256,
+        "coverage": { "binary": 0.8088836669921875, "weighted": 0.41023661295572816 },
+        "seam": { "seam": 44.03502604166655, "internal": 58.32458767360683, "ratio": 0.7549993544419582 }
+      }
+    },
+    {
+      "id": "finish-knurl",
+      "source": "finish-knurl",
+      "sourceSize": [1024, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": 48, "top": 134, "width": 854, "height": 855 },
+      "anchor": [0, 0],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.820343017578125, "weighted": 0.6195506376378167 },
+      "masterSeam": { "seam": 19.0988882387361, "internal": 41.8190412791172, "ratio": 0.4567031585268154 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink-2",
+          "src": {
+            "x1": "assets/materiais/finish-knurl.webp",
+            "x2": "assets/materiais/finish-knurl@2x.webp"
+          },
+          "bytes": { "x1": 23978, "x2": 74162 }
+        }
+      ],
+      "delivered": {
+        "width": 256,
+        "height": 256,
+        "coverage": { "binary": 0.8242645263671875, "weighted": 0.6201006721048357 },
+        "seam": { "seam": 18.13940333946076, "internal": 27.4891585117371, "ratio": 0.659874813254678 }
+      }
+    },
+    {
+      "id": "fx-smoke-medium",
+      "source": "fx-smoke-medium",
+      "sourceSize": [1024, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": 137, "top": -33, "width": 714, "height": 1057 },
+      "anchor": [0.5, 1],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.23820789319248825, "weighted": 0.108467605058453 },
+      "alphaQuality": null,
+      "files": [
+        {
+          "token": "ink",
+          "src": {
+            "x1": "assets/efeitos/fx-smoke-medium.webp",
+            "x2": "assets/efeitos/fx-smoke-medium@2x.webp"
+          },
+          "bytes": { "x1": 15430, "x2": 52064 }
+        }
+      ],
+      "delivered": {
+        "width": 192,
+        "height": 284,
+        "coverage": { "binary": 0.23820789319248825, "weighted": 0.108467605058453 }
+      }
+    },
+    {
+      "id": "fx-smoke-large",
+      "source": "fx-smoke-large",
+      "sourceSize": [1024, 1536],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -73, "top": -41, "width": 1104, "height": 1577 },
+      "anchor": [0.5, 1],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.3712933394160584, "weighted": 0.17037548900338256 },
+      "alphaQuality": null,
+      "files": [
+        {
+          "token": "ink",
+          "src": {
+            "x1": "assets/efeitos/fx-smoke-large.webp",
+            "x2": "assets/efeitos/fx-smoke-large@2x.webp"
+          },
+          "bytes": { "x1": 21714, "x2": 78210 }
+        }
+      ],
+      "delivered": {
+        "width": 192,
+        "height": 274,
+        "coverage": { "binary": 0.3712933394160584, "weighted": 0.17037548900338256 }
+      }
+    },
+    {
+      "id": "fx-puff",
+      "source": "fx-puff",
+      "sourceSize": [1024, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": 39, "top": 123, "width": 918, "height": 761 },
+      "anchor": [0.7167755991285403, 0.5019710906701709],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.31618514150943394, "weighted": 0.14259532232704378 },
+      "alphaQuality": null,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/efeitos/fx-puff.webp", "x2": "assets/efeitos/fx-puff@2x.webp" },
+          "bytes": { "x1": 5164, "x2": 18308 }
+        }
+      ],
+      "delivered": {
+        "width": 128,
+        "height": 106,
+        "coverage": { "binary": 0.31618514150943394, "weighted": 0.14259532232704378 }
+      }
+    },
+    {
+      "id": "fx-impact-heavy",
+      "source": "fx-impact-heavy",
+      "sourceSize": [1024, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -10, "top": -21, "width": 984, "height": 984 },
+      "anchor": [0.516260162601626, 0.5630081300813008],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.21759033203125, "weighted": 0.12385325712316168 },
+      "alphaQuality": null,
+      "files": [
+        {
+          "token": "ink",
+          "src": {
+            "x1": "assets/efeitos/fx-impact-heavy.webp",
+            "x2": "assets/efeitos/fx-impact-heavy@2x.webp"
+          },
+          "bytes": { "x1": 5268, "x2": 16044 }
+        }
+      ],
+      "delivered": {
+        "width": 128,
+        "height": 128,
+        "coverage": { "binary": 0.21759033203125, "weighted": 0.12385325712316168 }
+      }
+    },
+    {
+      "id": "fx-chips-1",
+      "source": "fx-chips",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -37, "top": 11, "width": 498, "height": 498 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.3828125, "weighted": 0.1882094439338233 },
+      "alphaQuality": null,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/efeitos/fx-chips-1.webp", "x2": "assets/efeitos/fx-chips-1@2x.webp" },
+          "bytes": { "x1": 2112, "x2": 6840 }
+        }
+      ],
+      "delivered": {
+        "width": 64,
+        "height": 64,
+        "coverage": { "binary": 0.3828125, "weighted": 0.1882094439338233 }
+      }
+    },
+    {
+      "id": "fx-chips-2",
+      "source": "fx-chips",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -18, "top": 89, "width": 414, "height": 414 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.56103515625, "weighted": 0.24128944546568604 },
+      "alphaQuality": null,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/efeitos/fx-chips-2.webp", "x2": "assets/efeitos/fx-chips-2@2x.webp" },
+          "bytes": { "x1": 2898, "x2": 9834 }
+        }
+      ],
+      "delivered": {
+        "width": 64,
+        "height": 64,
+        "coverage": { "binary": 0.56103515625, "weighted": 0.24128944546568604 }
+      }
+    },
+    {
+      "id": "fx-chips-3",
+      "source": "fx-chips",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -172, "top": -22, "width": 584, "height": 584 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.165771484375, "weighted": 0.08258080575980387 },
+      "alphaQuality": null,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/efeitos/fx-chips-3.webp", "x2": "assets/efeitos/fx-chips-3@2x.webp" },
+          "bytes": { "x1": 1118, "x2": 3286 }
+        }
+      ],
+      "delivered": {
+        "width": 64,
+        "height": 64,
+        "coverage": { "binary": 0.165771484375, "weighted": 0.08258080575980387 }
+      }
+    },
+    {
+      "id": "fx-chips-4",
+      "source": "fx-chips",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -17, "top": -42, "width": 437, "height": 437 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.36865234375, "weighted": 0.20962584252450953 },
+      "alphaQuality": null,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/efeitos/fx-chips-4.webp", "x2": "assets/efeitos/fx-chips-4@2x.webp" },
+          "bytes": { "x1": 2048, "x2": 6536 }
+        }
+      ],
+      "delivered": {
+        "width": 64,
+        "height": 64,
+        "coverage": { "binary": 0.36865234375, "weighted": 0.20962584252450953 }
+      }
+    },
+    {
+      "id": "fx-chips-5",
+      "source": "fx-chips",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -19, "top": -79, "width": 512, "height": 512 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.251220703125, "weighted": 0.10644339767156863 },
+      "alphaQuality": null,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/efeitos/fx-chips-5.webp", "x2": "assets/efeitos/fx-chips-5@2x.webp" },
+          "bytes": { "x1": 1464, "x2": 4732 }
+        }
+      ],
+      "delivered": {
+        "width": 64,
+        "height": 64,
+        "coverage": { "binary": 0.251220703125, "weighted": 0.10644339767156863 }
+      }
+    },
+    {
+      "id": "fx-chips-6",
+      "source": "fx-chips",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -16, "top": -29, "width": 422, "height": 422 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.424072265625, "weighted": 0.2350049785539212 },
+      "alphaQuality": null,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/efeitos/fx-chips-6.webp", "x2": "assets/efeitos/fx-chips-6@2x.webp" },
+          "bytes": { "x1": 2204, "x2": 7318 }
+        }
+      ],
+      "delivered": {
+        "width": 64,
+        "height": 64,
+        "coverage": { "binary": 0.424072265625, "weighted": 0.2350049785539212 }
+      }
+    },
+    {
+      "id": "gauge-face",
+      "source": "gauge-face",
+      "sourceSize": [1024, 1024],
+      "factor": 0.984375,
+      "axesDifference": 0.0001266757911224752,
+      "measuredFactor": 0.9840194172033669,
+      "crop": { "left": 97, "top": -26, "width": 819, "height": 1058 },
+      "anchor": [0.4935210969915126, 0.3760320030693885],
+      "mmPerPx": null,
+      "diameter1x": 189.02149227154192,
+      "coverage": { "binary": 0.20685422960725075, "weighted": 0.11163391905100027 },
+      "alphaQuality": null,
+      "files": [
+        {
+          "token": "ink",
+          "src": {
+            "x1": "assets/instrumentos/gauge-face.webp",
+            "x2": "assets/instrumentos/gauge-face@2x.webp"
+          },
+          "bytes": { "x1": 19346, "x2": 62376 }
+        }
+      ],
+      "delivered": {
+        "width": 256,
+        "height": 331,
+        "coverage": { "binary": 0.20685422960725075, "weighted": 0.11163391905100027 }
+      }
+    },
+    {
+      "id": "gauge-needle",
+      "source": "gauge-needle",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -25, "top": 329, "width": 1586, "height": 366 },
+      "anchor": [0.25283732660781844, 0.49453551912568305],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.2180217161016949, "weighted": 0.12763298645729465 },
+      "alphaQuality": null,
+      "files": [
+        {
+          "token": "ink",
+          "src": {
+            "x1": "assets/instrumentos/gauge-needle.webp",
+            "x2": "assets/instrumentos/gauge-needle@2x.webp"
+          },
+          "bytes": { "x1": 3792, "x2": 12726 }
+        },
+        {
+          "token": "ember",
+          "src": {
+            "x1": "assets/instrumentos/gauge-needle-ember.webp",
+            "x2": "assets/instrumentos/gauge-needle-ember@2x.webp"
+          },
+          "bytes": { "x1": 3792, "x2": 12726 }
+        }
+      ],
+      "delivered": {
+        "width": 256,
+        "height": 59,
+        "coverage": { "binary": 0.2180217161016949, "weighted": 0.12763298645729465 }
+      }
+    },
+    {
+      "id": "counter-body",
+      "source": "counter-body",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": 292, "top": -24, "width": 1040, "height": 1064 },
+      "anchor": [0.4125, 0.525375939849624],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.4364066475826972, "weighted": 0.26716200793294814 },
+      "alphaQuality": 30,
+      "files": [
+        {
+          "token": "ink",
+          "src": {
+            "x1": "assets/instrumentos/counter-body.webp",
+            "x2": "assets/instrumentos/counter-body@2x.webp"
+          },
+          "bytes": { "x1": 26774, "x2": 80376 }
+        }
+      ],
+      "delivered": {
+        "width": 384,
+        "height": 393,
+        "coverage": { "binary": 0.4191648112807464, "weighted": 0.2672594286866898 }
+      }
+    },
+    {
+      "id": "caliper",
+      "source": "caliper",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -31, "top": 110, "width": 1598, "height": 807 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.28674022766323026, "weighted": 0.18748715551513437 },
+      "alphaQuality": null,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/instrumentos/caliper.webp", "x2": "assets/instrumentos/caliper@2x.webp" },
+          "bytes": { "x1": 20556, "x2": 71116 }
+        }
+      ],
+      "delivered": {
+        "width": 384,
+        "height": 194,
+        "coverage": { "binary": 0.28674022766323026, "weighted": 0.18748715551513437 }
+      }
+    },
+    {
+      "id": "vent-open",
+      "source": "vent-open",
+      "sourceSize": [1024, 1024],
+      "factor": 0.986328125,
+      "axesDifference": 0.000731278626771746,
+      "measuredFactor": 0.98596319000355,
+      "crop": { "left": -3, "top": 5, "width": 1008, "height": 1008 },
+      "anchor": [0.5000999239141682, 0.5001426595148839],
+      "mmPerPx": null,
+      "diameter1x": 236.91487389946735,
+      "coverage": { "binary": 0.5373077392578125, "weighted": 0.32304573807061326 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": {
+            "x1": "assets/instrumentos/vent-open.webp",
+            "x2": "assets/instrumentos/vent-open@2x.webp"
+          },
+          "bytes": { "x1": 16296, "x2": 67522 }
+        }
+      ],
+      "delivered": {
+        "width": 256,
+        "height": 256,
+        "coverage": { "binary": 0.5373077392578125, "weighted": 0.32302467495788095 }
+      }
+    },
+    {
+      "id": "vent-closed",
+      "source": "vent-closed",
+      "sourceSize": [1024, 1024],
+      "factor": 0.9775390625,
+      "axesDifference": 0.0004970768360633397,
+      "measuredFactor": 0.9773934533839241,
+      "crop": { "left": -5, "top": -9, "width": 1020, "height": 1020 },
+      "anchor": [0.5009559759345766, 0.5002650347791169],
+      "mmPerPx": null,
+      "diameter1x": 236.9099923073778,
+      "coverage": { "binary": 0.603363037109375, "weighted": 0.3964854520909766 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": {
+            "x1": "assets/instrumentos/vent-closed.webp",
+            "x2": "assets/instrumentos/vent-closed@2x.webp"
+          },
+          "bytes": { "x1": 17264, "x2": 69404 }
+        }
+      ],
+      "delivered": {
+        "width": 256,
+        "height": 256,
+        "coverage": { "binary": 0.603363037109375, "weighted": 0.39634824266626456 }
+      }
+    },
+    {
+      "id": "real-screw",
+      "source": "real-screw",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -24, "top": -47, "width": 1580, "height": 1120 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.44683210784313726, "weighted": 0.24753080545944117 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/objetos/real-screw.webp", "x2": "assets/objetos/real-screw@2x.webp" },
+          "bytes": { "x1": 36470, "x2": 131924 }
+        }
+      ],
+      "delivered": {
+        "width": 480,
+        "height": 340,
+        "coverage": { "binary": 0.44683210784313726, "weighted": 0.24746200980392952 }
+      }
+    },
+    {
+      "id": "real-axle",
+      "source": "real-axle",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -40, "top": 15, "width": 1610, "height": 988 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.21819209039548024, "weighted": 0.13231333776448578 },
+      "alphaQuality": null,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/objetos/real-axle.webp", "x2": "assets/objetos/real-axle@2x.webp" },
+          "bytes": { "x1": 33694, "x2": 106056 }
+        }
+      ],
+      "delivered": {
+        "width": 480,
+        "height": 295,
+        "coverage": { "binary": 0.21819209039548024, "weighted": 0.13231333776448578 }
+      }
+    },
+    {
+      "id": "real-pin",
+      "source": "real-pin",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": 114, "top": -33, "width": 1265, "height": 1087 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.48906755663430423, "weighted": 0.25853785931850065 },
+      "alphaQuality": 50,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/objetos/real-pin.webp", "x2": "assets/objetos/real-pin@2x.webp" },
+          "bytes": { "x1": 49920, "x2": 157434 }
+        }
+      ],
+      "delivered": {
+        "width": 480,
+        "height": 412,
+        "coverage": { "binary": 0.48070388349514565, "weighted": 0.25812611047661943 }
+      }
+    },
+    {
+      "id": "real-slot",
+      "source": "real-slot",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": 31, "top": 14, "width": 1481, "height": 1000 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.3482638888888889, "weighted": 0.2201433773097655 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/objetos/real-slot.webp", "x2": "assets/objetos/real-slot@2x.webp" },
+          "bytes": { "x1": 27900, "x2": 89834 }
+        }
+      ],
+      "delivered": {
+        "width": 480,
+        "height": 324,
+        "coverage": { "binary": 0.3482638888888889, "weighted": 0.22018732853223177 }
+      }
+    },
+    {
+      "id": "real-slider",
+      "source": "real-slider",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": 39, "top": -42, "width": 1454, "height": 1108 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.3769865664845173, "weighted": 0.22804714007641994 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/objetos/real-slider.webp", "x2": "assets/objetos/real-slider@2x.webp" },
+          "bytes": { "x1": 33356, "x2": 108206 }
+        }
+      ],
+      "delivered": {
+        "width": 480,
+        "height": 366,
+        "coverage": { "binary": 0.3769865664845173, "weighted": 0.2279933211900361 }
+      }
+    },
+    {
+      "id": "real-rod",
+      "source": "real-rod",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": 161, "top": -39, "width": 1160, "height": 1101 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.31133954678362574, "weighted": 0.1890775319630731 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/objetos/real-rod.webp", "x2": "assets/objetos/real-rod@2x.webp" },
+          "bytes": { "x1": 37548, "x2": 109642 }
+        }
+      ],
+      "delivered": {
+        "width": 480,
+        "height": 456,
+        "coverage": { "binary": 0.31133954678362574, "weighted": 0.18892543859648708 }
+      }
+    },
+    {
+      "id": "real-cable",
+      "source": "real-cable",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -32, "top": -56, "width": 1509, "height": 1136 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.21587026777469992, "weighted": 0.12065214636177957 },
+      "alphaQuality": null,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/objetos/real-cable.webp", "x2": "assets/objetos/real-cable@2x.webp" },
+          "bytes": { "x1": 43126, "x2": 131588 }
+        }
+      ],
+      "delivered": {
+        "width": 480,
+        "height": 361,
+        "coverage": { "binary": 0.21587026777469992, "weighted": 0.12065214636177957 }
+      }
+    },
+    {
+      "id": "real-mount",
+      "source": "real-mount",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": 101, "top": -44, "width": 1350, "height": 1114 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.49015151515151517, "weighted": 0.29132798573974755 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/objetos/real-mount.webp", "x2": "assets/objetos/real-mount@2x.webp" },
+          "bytes": { "x1": 46270, "x2": 142416 }
+        }
+      ],
+      "delivered": {
+        "width": 480,
+        "height": 396,
+        "coverage": { "binary": 0.49015151515151517, "weighted": 0.2912885802468844 }
+      }
+    },
+    {
+      "id": "real-spring",
+      "source": "real-spring",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -33, "top": 35, "width": 1613, "height": 930 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.22408995186522263, "weighted": 0.1333355454095032 },
+      "alphaQuality": null,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/objetos/real-spring.webp", "x2": "assets/objetos/real-spring@2x.webp" },
+          "bytes": { "x1": 34404, "x2": 110582 }
+        }
+      ],
+      "delivered": {
+        "width": 480,
+        "height": 277,
+        "coverage": { "binary": 0.22408995186522263, "weighted": 0.1333355454095032 }
+      }
+    },
+    {
+      "id": "real-lock",
+      "source": "real-lock",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -51, "top": -54, "width": 1638, "height": 1131 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.6531092648539778, "weighted": 0.3051583140809545 },
+      "alphaQuality": 30,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/objetos/real-lock.webp", "x2": "assets/objetos/real-lock@2x.webp" },
+          "bytes": { "x1": 40086, "x2": 146418 }
+        }
+      ],
+      "delivered": {
+        "width": 480,
+        "height": 331,
+        "coverage": { "binary": 0.6165344914400805, "weighted": 0.30348446478309776 }
+      }
+    },
+    {
+      "id": "real-chamber",
+      "source": "real-chamber",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -36, "top": 57, "width": 1607, "height": 870 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.2779407051282051, "weighted": 0.14641339869281828 },
+      "alphaQuality": null,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/objetos/real-chamber.webp", "x2": "assets/objetos/real-chamber@2x.webp" },
+          "bytes": { "x1": 37930, "x2": 122990 }
+        }
+      ],
+      "delivered": {
+        "width": 480,
+        "height": 260,
+        "coverage": { "binary": 0.2779407051282051, "weighted": 0.14641339869281828 }
+      }
+    },
+    {
+      "id": "real-sensor",
+      "source": "real-sensor",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -62, "top": -62, "width": 1660, "height": 1114 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.3893374741200828, "weighted": 0.2156237821215485 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/objetos/real-sensor.webp", "x2": "assets/objetos/real-sensor@2x.webp" },
+          "bytes": { "x1": 31588, "x2": 104584 }
+        }
+      ],
+      "delivered": {
+        "width": 480,
+        "height": 322,
+        "coverage": { "binary": 0.3893374741200828, "weighted": 0.21556849551415153 }
+      }
+    },
+    {
+      "id": "real-capsule",
+      "source": "real-capsule",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -41, "top": -22, "width": 1601, "height": 1082 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.22142489711934157, "weighted": 0.10862331558139082 },
+      "alphaQuality": null,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/objetos/real-capsule.webp", "x2": "assets/objetos/real-capsule@2x.webp" },
+          "bytes": { "x1": 39904, "x2": 127856 }
+        }
+      ],
+      "delivered": {
+        "width": 480,
+        "height": 324,
+        "coverage": { "binary": 0.22142489711934157, "weighted": 0.10862331558139082 }
+      }
+    },
+    {
+      "id": "real-layers",
+      "source": "real-layers",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -36, "top": -10, "width": 1609, "height": 1045 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.4388822115384615, "weighted": 0.2388358890564855 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/objetos/real-layers.webp", "x2": "assets/objetos/real-layers@2x.webp" },
+          "bytes": { "x1": 33312, "x2": 109300 }
+        }
+      ],
+      "delivered": {
+        "width": 480,
+        "height": 312,
+        "coverage": { "binary": 0.4388822115384615, "weighted": 0.23880787037037865 }
+      }
+    },
+    {
+      "id": "cover-bench-launcher",
+      "source": "cover-bench-launcher",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": 30, "top": -37, "width": 1474, "height": 1097 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.46990546218487395, "weighted": 0.26859561798575066 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": {
+            "x1": "assets/capas/cover-bench-launcher.webp",
+            "x2": "assets/capas/cover-bench-launcher@2x.webp"
+          },
+          "bytes": { "x1": 41076, "x2": 138780 }
+        }
+      ],
+      "delivered": {
+        "width": 480,
+        "height": 357,
+        "coverage": { "binary": 0.46990546218487395, "weighted": 0.26849517584810195 }
+      }
+    },
+    {
+      "id": "cover-ratchet-wheel",
+      "source": "cover-ratchet-wheel",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -43, "top": -49, "width": 1623, "height": 1124 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.37897213855421685, "weighted": 0.20955818371525736 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": {
+            "x1": "assets/capas/cover-ratchet-wheel.webp",
+            "x2": "assets/capas/cover-ratchet-wheel@2x.webp"
+          },
+          "bytes": { "x1": 30792, "x2": 111060 }
+        }
+      ],
+      "delivered": {
+        "width": 480,
+        "height": 332,
+        "coverage": { "binary": 0.37897213855421685, "weighted": 0.20950552208835774 }
+      }
+    },
+    {
+      "id": "cover-two-pistons",
+      "source": "cover-two-pistons",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -36, "top": -37, "width": 1590, "height": 1079 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.47393277096114517, "weighted": 0.2594346204739694 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": {
+            "x1": "assets/capas/cover-two-pistons.webp",
+            "x2": "assets/capas/cover-two-pistons@2x.webp"
+          },
+          "bytes": { "x1": 37206, "x2": 123156 }
+        }
+      ],
+      "delivered": {
+        "width": 480,
+        "height": 326,
+        "coverage": { "binary": 0.47393277096114517, "weighted": 0.25936903544649936 }
+      }
+    },
+    {
+      "id": "cover-gear-train",
+      "source": "cover-gear-train",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -49, "top": -45, "width": 1637, "height": 1113 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.5438714212678937, "weighted": 0.28713210232968195 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": {
+            "x1": "assets/capas/cover-gear-train.webp",
+            "x2": "assets/capas/cover-gear-train@2x.webp"
+          },
+          "bytes": { "x1": 43826, "x2": 153752 }
+        }
+      ],
+      "delivered": {
+        "width": 480,
+        "height": 326,
+        "coverage": { "binary": 0.5438714212678937, "weighted": 0.28706203135650726 }
+      }
+    },
+    {
+      "id": "cover-crank-rod",
+      "source": "cover-crank-rod",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -49, "top": -47, "width": 1634, "height": 1118 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.4417365345528455, "weighted": 0.22907241351826604 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/capas/cover-crank-rod.webp", "x2": "assets/capas/cover-crank-rod@2x.webp" },
+          "bytes": { "x1": 34010, "x2": 125212 }
+        }
+      ],
+      "delivered": {
+        "width": 480,
+        "height": 328,
+        "coverage": { "binary": 0.4417365345528455, "weighted": 0.22893292682927993 }
+      }
+    },
+    {
+      "id": "cover-door-latch",
+      "source": "cover-door-latch",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -36, "top": 46, "width": 1607, "height": 961 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.6035060975609756, "weighted": 0.31728595909908924 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": {
+            "x1": "assets/capas/cover-door-latch.webp",
+            "x2": "assets/capas/cover-door-latch@2x.webp"
+          },
+          "bytes": { "x1": 42872, "x2": 141094 }
+        }
+      ],
+      "delivered": {
+        "width": 480,
+        "height": 287,
+        "coverage": { "binary": 0.6035060975609756, "weighted": 0.3172377080913397 }
+      }
+    },
+    {
+      "id": "cover-marble-shooter",
+      "source": "cover-marble-shooter",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -37, "top": 52, "width": 1608, "height": 972 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.5071048850574713, "weighted": 0.26775284539103383 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": {
+            "x1": "assets/capas/cover-marble-shooter.webp",
+            "x2": "assets/capas/cover-marble-shooter@2x.webp"
+          },
+          "bytes": { "x1": 36160, "x2": 124162 }
+        }
+      ],
+      "delivered": {
+        "width": 480,
+        "height": 290,
+        "coverage": { "binary": 0.5071048850574713, "weighted": 0.2676858237547983 }
+      }
+    },
+    {
+      "id": "cover-blank",
+      "source": "cover-blank",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -36, "top": 6, "width": 1591, "height": 1014 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.6576320806100218, "weighted": 0.31697528194284985 },
+      "alphaQuality": 50,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/capas/cover-blank.webp", "x2": "assets/capas/cover-blank@2x.webp" },
+          "bytes": { "x1": 41224, "x2": 153550 }
+        }
+      ],
+      "delivered": {
+        "width": 480,
+        "height": 306,
+        "coverage": { "binary": 0.6517633442265796, "weighted": 0.3166979313512456 }
+      }
+    },
+    {
+      "id": "cover-cup-feeder",
+      "source": "cover-cup-feeder",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -23, "top": -48, "width": 1584, "height": 1118 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.4277286135693215, "weighted": 0.24768212447220608 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": {
+            "x1": "assets/capas/cover-cup-feeder.webp",
+            "x2": "assets/capas/cover-cup-feeder@2x.webp"
+          },
+          "bytes": { "x1": 33970, "x2": 118880 }
+        }
+      ],
+      "delivered": {
+        "width": 480,
+        "height": 339,
+        "coverage": { "binary": 0.4277286135693215, "weighted": 0.24766715830877578 }
+      }
+    },
+    {
+      "id": "cover-air-pump",
+      "source": "cover-air-pump",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -50, "top": -39, "width": 1629, "height": 1052 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.38383064516129034, "weighted": 0.20876267657600947 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/capas/cover-air-pump.webp", "x2": "assets/capas/cover-air-pump@2x.webp" },
+          "bytes": { "x1": 28826, "x2": 101244 }
+        }
+      ],
+      "delivered": {
+        "width": 480,
+        "height": 310,
+        "coverage": { "binary": 0.38383064516129034, "weighted": 0.2087123655914016 }
+      }
+    },
+    {
+      "id": "cover-escapement",
+      "source": "cover-escapement",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": 178, "top": -28, "width": 1177, "height": 1085 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.5606523378582202, "weighted": 0.30572490610121017 },
+      "alphaQuality": 20,
+      "files": [
+        {
+          "token": "ink",
+          "src": {
+            "x1": "assets/capas/cover-escapement.webp",
+            "x2": "assets/capas/cover-escapement@2x.webp"
+          },
+          "bytes": { "x1": 42832, "x2": 146066 }
+        }
+      ],
+      "delivered": {
+        "width": 480,
+        "height": 442,
+        "coverage": { "binary": 0.5155872926093514, "weighted": 0.30515356519706244 }
+      }
+    },
+    {
+      "id": "cover-balance-wheel",
+      "source": "cover-balance-wheel",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -37, "top": -17, "width": 1581, "height": 1065 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.5261674406604747, "weighted": 0.2938149294805771 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": {
+            "x1": "assets/capas/cover-balance-wheel.webp",
+            "x2": "assets/capas/cover-balance-wheel@2x.webp"
+          },
+          "bytes": { "x1": 43470, "x2": 139732 }
+        }
+      ],
+      "delivered": {
+        "width": 480,
+        "height": 323,
+        "coverage": { "binary": 0.5261674406604747, "weighted": 0.2936240110079016 }
+      }
+    },
+    {
+      "id": "cover-pin-lock",
+      "source": "cover-pin-lock",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -43, "top": 4, "width": 1609, "height": 1040 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.6436424731182796, "weighted": 0.3155022137887673 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/capas/cover-pin-lock.webp", "x2": "assets/capas/cover-pin-lock@2x.webp" },
+          "bytes": { "x1": 51960, "x2": 161804 }
+        }
+      ],
+      "delivered": {
+        "width": 480,
+        "height": 310,
+        "coverage": { "binary": 0.6436424731182796, "weighted": 0.3152871863799278 }
+      }
+    },
+    {
+      "id": "cover-catch",
+      "source": "cover-catch",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -48, "top": 16, "width": 1618, "height": 1023 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.5216240374037404, "weighted": 0.25965678185466606 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/capas/cover-catch.webp", "x2": "assets/capas/cover-catch@2x.webp" },
+          "bytes": { "x1": 37082, "x2": 135012 }
+        }
+      ],
+      "delivered": {
+        "width": 480,
+        "height": 303,
+        "coverage": { "binary": 0.5216240374037404, "weighted": 0.2595228272827192 }
+      }
+    },
+    {
+      "id": "hand-tap",
+      "source": "hand-tap",
+      "sourceSize": [1024, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": 41, "top": 170, "width": 1021, "height": 800 },
+      "anchor": [0.04995102840352596, 0.74625],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.38482638888888887, "weighted": 0.27165019063181806 },
+      "alphaQuality": null,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/maos/hand-tap.webp", "x2": "assets/maos/hand-tap@2x.webp" },
+          "bytes": { "x1": 11502, "x2": 39660 }
+        }
+      ],
+      "delivered": {
+        "width": 192,
+        "height": 150,
+        "coverage": { "binary": 0.38482638888888887, "weighted": 0.27165019063181806 }
+      }
+    },
+    {
+      "id": "hand-hold",
+      "source": "hand-hold",
+      "sourceSize": [1024, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": 73, "top": 10, "width": 990, "height": 1053 },
+      "anchor": [0.1717171717171717, 0.16144349477682812],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.3295547385620915, "weighted": 0.2412906093810129 },
+      "alphaQuality": null,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/maos/hand-hold.webp", "x2": "assets/maos/hand-hold@2x.webp" },
+          "bytes": { "x1": 12856, "x2": 42956 }
+        }
+      ],
+      "delivered": {
+        "width": 192,
+        "height": 204,
+        "coverage": { "binary": 0.3295547385620915, "weighted": 0.2412906093810129 }
+      }
+    },
+    {
+      "id": "hand-drag",
+      "source": "hand-drag",
+      "sourceSize": [1024, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -14, "top": 238, "width": 1078, "height": 826 },
+      "anchor": [0.13543599257884972, 0.1694915254237288],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.3239795918367347, "weighted": 0.22135770975057759 },
+      "alphaQuality": null,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/maos/hand-drag.webp", "x2": "assets/maos/hand-drag@2x.webp" },
+          "bytes": { "x1": 9652, "x2": 33480 }
+        }
+      ],
+      "delivered": {
+        "width": 192,
+        "height": 147,
+        "coverage": { "binary": 0.3239795918367347, "weighted": 0.22135770975057759 }
+      }
+    },
+    {
+      "id": "hand-pinch",
+      "source": "hand-pinch",
+      "sourceSize": [1024, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": 54, "top": 95, "width": 1008, "height": 967 },
+      "anchor": [0.0882936507936508, 0.31023784901758017],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.3816802536231884, "weighted": 0.27324179898409423 },
+      "alphaQuality": null,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/maos/hand-pinch.webp", "x2": "assets/maos/hand-pinch@2x.webp" },
+          "bytes": { "x1": 13714, "x2": 48054 }
+        }
+      ],
+      "delivered": {
+        "width": 192,
+        "height": 184,
+        "coverage": { "binary": 0.3816802536231884, "weighted": 0.27324179898409423 }
+      }
+    },
+    {
+      "id": "hand-two-fingers",
+      "source": "hand-two-fingers",
+      "sourceSize": [1024, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": 63, "top": 16, "width": 998, "height": 930 },
+      "anchor": [0.12925851703406813, 0.9559139784946237],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.3581820297951583, "weighted": 0.24387642859751835 },
+      "alphaQuality": null,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/maos/hand-two-fingers.webp", "x2": "assets/maos/hand-two-fingers@2x.webp" },
+          "bytes": { "x1": 12958, "x2": 45520 }
+        }
+      ],
+      "delivered": {
+        "width": 192,
+        "height": 179,
+        "coverage": { "binary": 0.3581820297951583, "weighted": 0.24387642859751835 }
+      }
+    },
+    {
+      "id": "hand-pen",
+      "source": "hand-pen",
+      "sourceSize": [1024, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -10, "top": 59, "width": 1074, "height": 1005 },
+      "anchor": [0.12756052141527002, 0.6985074626865672],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.36493055555555554, "weighted": 0.2422188180827981 },
+      "alphaQuality": null,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/maos/hand-pen.webp", "x2": "assets/maos/hand-pen@2x.webp" },
+          "bytes": { "x1": 13174, "x2": 46016 }
+        }
+      ],
+      "delivered": {
+        "width": 192,
+        "height": 180,
+        "coverage": { "binary": 0.36493055555555554, "weighted": 0.2422188180827981 }
+      }
+    },
+    {
+      "id": "drawer-parts",
+      "source": "drawer-parts",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": 96, "top": -4, "width": 1326, "height": 1047 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.5035323844884488, "weighted": 0.2975508396427827 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/gaveta/drawer-parts.webp", "x2": "assets/gaveta/drawer-parts@2x.webp" },
+          "bytes": { "x1": 27656, "x2": 104712 }
+        }
+      ],
+      "delivered": {
+        "width": 384,
+        "height": 303,
+        "coverage": { "binary": 0.5035323844884488, "weighted": 0.2974565685735192 }
+      }
+    },
+    {
+      "id": "drawer-cycle",
+      "source": "drawer-cycle",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": 274, "top": 60, "width": 1024, "height": 916 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.41322977228682173, "weighted": 0.22807260198169532 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/gaveta/drawer-cycle.webp", "x2": "assets/gaveta/drawer-cycle@2x.webp" },
+          "bytes": { "x1": 29816, "x2": 90858 }
+        }
+      ],
+      "delivered": {
+        "width": 384,
+        "height": 344,
+        "coverage": { "binary": 0.41322977228682173, "weighted": 0.22787770510336508 }
+      }
+    },
+    {
+      "id": "drawer-watch",
+      "source": "drawer-watch",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": -3, "top": -17, "width": 1508, "height": 1029 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.2866869433842239, "weighted": 0.16233285935240072 },
+      "alphaQuality": null,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/gaveta/drawer-watch.webp", "x2": "assets/gaveta/drawer-watch@2x.webp" },
+          "bytes": { "x1": 36052, "x2": 112236 }
+        }
+      ],
+      "delivered": {
+        "width": 384,
+        "height": 262,
+        "coverage": { "binary": 0.2866869433842239, "weighted": 0.16233285935240072 }
+      }
+    },
+    {
+      "id": "drawer-air",
+      "source": "drawer-air",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": 54, "top": 12, "width": 1416, "height": 999 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.35012107933579334, "weighted": 0.2175156540168319 },
+      "alphaQuality": null,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/gaveta/drawer-air.webp", "x2": "assets/gaveta/drawer-air@2x.webp" },
+          "bytes": { "x1": 35234, "x2": 112542 }
+        }
+      ],
+      "delivered": {
+        "width": 384,
+        "height": 271,
+        "coverage": { "binary": 0.35012107933579334, "weighted": 0.2175156540168319 }
+      }
+    },
+    {
+      "id": "seal-step",
+      "source": "seal-step",
+      "sourceSize": [1024, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": 32, "top": 35, "width": 954, "height": 951 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.6290630453752182, "weighted": 0.31910706036341224 },
+      "alphaQuality": null,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/marcas/seal-step.webp", "x2": "assets/marcas/seal-step@2x.webp" },
+          "bytes": { "x1": 23872, "x2": 85838 }
+        }
+      ],
+      "delivered": {
+        "width": 192,
+        "height": 191,
+        "coverage": { "binary": 0.6290630453752182, "weighted": 0.31910706036341224 }
+      }
+    },
+    {
+      "id": "seal-finished",
+      "source": "seal-finished",
+      "sourceSize": [1024, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": 105, "top": -25, "width": 806, "height": 1071 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.5310457516339869, "weighted": 0.28797994361143364 },
+      "alphaQuality": 70,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/marcas/seal-finished.webp", "x2": "assets/marcas/seal-finished@2x.webp" },
+          "bytes": { "x1": 13220, "x2": 49478 }
+        }
+      ],
+      "delivered": {
+        "width": 192,
+        "height": 255,
+        "coverage": { "binary": 0.5310457516339869, "weighted": 0.2876418524926572 }
+      }
+    },
+    {
+      "id": "icon-app",
+      "source": "icon-app",
+      "sourceSize": [1024, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": 94, "top": -6, "width": 805, "height": 1044 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.4188835419804217, "weighted": 0.29799320212838826 },
+      "alphaQuality": 20,
+      "files": [
+        {
+          "token": "ink",
+          "src": { "x1": "assets/marcas/icon-app.webp", "x2": "assets/marcas/icon-app@2x.webp" },
+          "bytes": { "x1": 46030, "x2": 117856 }
+        }
+      ],
+      "delivered": {
+        "width": 512,
+        "height": 664,
+        "coverage": { "binary": 0.39576077748493976, "weighted": 0.29828635544012067 }
+      }
+    },
+    {
+      "id": "ornament-divider",
+      "source": "ornament-divider",
+      "sourceSize": [1536, 1024],
+      "factor": 1,
+      "axesDifference": null,
+      "crop": { "left": 44, "top": -48, "width": 1448, "height": 165 },
+      "anchor": [0.5, 0.5],
+      "mmPerPx": null,
+      "diameter1x": null,
+      "coverage": { "binary": 0.07903421336206896, "weighted": 0.04516684098208176 },
+      "alphaQuality": null,
+      "files": [
+        {
+          "token": "ink",
+          "src": {
+            "x1": "assets/marcas/ornament-divider.webp",
+            "x2": "assets/marcas/ornament-divider@2x.webp"
+          },
+          "bytes": { "x1": 958, "x2": 1700 }
+        }
+      ],
+      "delivered": {
+        "width": 512,
+        "height": 58,
+        "coverage": { "binary": 0.07903421336206896, "weighted": 0.04516684098208176 }
+      }
+    }
+  ]
+}

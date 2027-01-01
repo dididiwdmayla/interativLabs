@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { relativeDate } from "@/editor/time";
 import { useUiStore, type MainTab } from "@/editor/useUiStore";
 import { fullscreenAction } from "./actions";
+import { AssetImg } from "./AssetImg";
 import { Icon } from "./icons";
 import {
   duplicateProject,
@@ -147,20 +148,14 @@ function Projects() {
   return (
     <>
       <h3 className="card__k">Novo projeto</h3>
-      <div className="card__row">
-        <button
-          type="button"
-          className="btn btn--outline btn--small"
-          onClick={() => void newProject("default").then(close)}
-        >
-          Objeto padrão
+      <div className="newcards">
+        <button type="button" className="newcard" onClick={() => void newProject("default").then(close)}>
+          <AssetImg id="cover-bench-launcher" className="newcard__cover" />
+          <span className="newcard__name">Objeto padrão</span>
         </button>
-        <button
-          type="button"
-          className="btn btn--outline btn--small"
-          onClick={() => void newProject("blank").then(close)}
-        >
-          Em branco
+        <button type="button" className="newcard" onClick={() => void newProject("blank").then(close)}>
+          <AssetImg id="cover-blank" className="newcard__cover" />
+          <span className="newcard__name">Em branco</span>
         </button>
       </div>
       {!stored && (
@@ -187,7 +182,7 @@ function Examples() {
           <li key={e.id}>
             <button
               type="button"
-              className="menu__item"
+              className="menu__item menu__item--cover"
               onClick={() => {
                 setError(null);
                 openExampleAsProject(e.id)
@@ -195,6 +190,9 @@ function Examples() {
                   .catch((err: Error) => setError(err.message));
               }}
             >
+              <span className="menu__cover">
+                <AssetImg id={e.cover} />
+              </span>
               <span className="menu__fig">Fig. {e.figure}</span>
               <span className="menu__name">{e.title}</span>
               <span className="menu__desc">{e.description}</span>
@@ -333,7 +331,12 @@ export function MainSheet() {
   const tab = useUiStore((s) => s.mainTab);
   const setTab = useUiStore((s) => s.setMainTab);
   return (
-    <Sheet title="interativLabs" side="menu" className="sheet--main">
+    <Sheet
+      title="interativLabs"
+      side="menu"
+      className="sheet--main"
+      ornament={<AssetImg id="ornament-divider" className="sheet__ornament" />}
+    >
       <div className="tabs" role="tablist" aria-label="Menu">
         {TABS.map((t) => (
           <button

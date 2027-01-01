@@ -1,9 +1,11 @@
+import type { AssetId } from "@/assets/registry";
 import type { LinkKind } from "@/model/types";
 
 /**
  * Cartões "o que é" (Parte E2d): para cada ligação, no máximo três frases
  * curtas em português claro, com um exemplo de mecanismo real genérico. A
- * animação que acompanha cada cartão fica em src/ui/ExplainArt.tsx.
+ * animação que acompanha cada cartão fica em src/ui/ExplainArt.tsx e a
+ * gravura do objeto do dia a dia citado vem do registry (`object`).
  */
 export interface Explain {
   title: string;
@@ -11,6 +13,8 @@ export interface Explain {
   text: string[];
   /** o que a animação mostra (texto alternativo) */
   shows: string;
+  /** gravura do objeto do dia a dia citado no texto */
+  object: AssetId;
 }
 
 /** As ligações e as peças com "O que é?" próprio (a cápsula, Fase 2 · M2a). */
@@ -25,6 +29,7 @@ export const EXPLAIN: Record<ExplainKind, Explain> = {
       "É o parafuso que prende a lâmina ao cabo de uma plaina.",
     ],
     shows: "duas chapas aparafusadas andando juntas",
+    object: "real-screw",
   },
   axle: {
     title: "Eixo",
@@ -34,6 +39,7 @@ export const EXPLAIN: Record<ExplainKind, Explain> = {
       "É o eixo de uma tesoura.",
     ],
     shows: "uma alavanca girando em volta do eixo",
+    object: "real-axle",
   },
   pin: {
     title: "Pino",
@@ -43,6 +49,7 @@ export const EXPLAIN: Record<ExplainKind, Explain> = {
       "É o pino de uma dobradiça de porta.",
     ],
     shows: "o pino de uma chapa empurrando a chapa da camada de baixo",
+    object: "real-pin",
   },
   slot: {
     title: "Rasgo-guia",
@@ -52,6 +59,7 @@ export const EXPLAIN: Record<ExplainKind, Explain> = {
       "É o rasgo de um trinco de janela.",
     ],
     shows: "o pino correndo de ponta a ponta do rasgo",
+    object: "real-slot",
   },
   slider: {
     title: "Trilho",
@@ -61,6 +69,7 @@ export const EXPLAIN: Record<ExplainKind, Explain> = {
       "É a gaveta de uma mesa.",
     ],
     shows: "um bloco correndo no trilho e batendo nos batentes",
+    object: "real-slider",
   },
   rod: {
     title: "Haste",
@@ -70,6 +79,7 @@ export const EXPLAIN: Record<ExplainKind, Explain> = {
       "É a biela entre o pedal e a roda de uma máquina de costura antiga.",
     ],
     shows: "uma manivela girando e a haste levando o bloco",
+    object: "real-rod",
   },
   cable: {
     title: "Cabo",
@@ -79,6 +89,7 @@ export const EXPLAIN: Record<ExplainKind, Explain> = {
       "É o cabo do freio de uma bicicleta.",
     ],
     shows: "um peso subindo e descendo pendurado no cabo",
+    object: "real-cable",
   },
   mount: {
     title: "Suporte elástico",
@@ -88,6 +99,7 @@ export const EXPLAIN: Record<ExplainKind, Explain> = {
       "É o coxim que segura o motor de uma máquina de lavar.",
     ],
     shows: "um bloco balançando e voltando ao lugar",
+    object: "real-mount",
   },
   spring: {
     title: "Mola",
@@ -97,6 +109,7 @@ export const EXPLAIN: Record<ExplainKind, Explain> = {
       "É a mola de uma caneta.",
     ],
     shows: "a mola apoiada empurrando o bloco e soltando do assento",
+    object: "real-spring",
   },
   lock: {
     title: "Trava",
@@ -106,6 +119,7 @@ export const EXPLAIN: Record<ExplainKind, Explain> = {
       "É o trinco de uma porta.",
     ],
     shows: "a trava saltando e a peça caindo",
+    object: "real-lock",
   },
   chamber: {
     title: "Câmara",
@@ -115,6 +129,7 @@ export const EXPLAIN: Record<ExplainKind, Explain> = {
       "É o cilindro de uma seringa (o gás é didático).",
     ],
     shows: "o gás empurrando as duas paredes para longe uma da outra",
+    object: "real-chamber",
   },
   sensor: {
     title: "Sensor",
@@ -124,15 +139,17 @@ export const EXPLAIN: Record<ExplainKind, Explain> = {
       "É o interruptor de fim de curso de um portão.",
     ],
     shows: "uma esfera batendo na zona e o sensor acendendo",
+    object: "real-sensor",
   },
   capsule: {
     title: "Cápsula",
     text: [
       "Um estojo com carga e uma esfera presa na boca: um golpe forte na espoleta, no fundo, acende a carga.",
       "O gás empurra a esfera para a frente e o estojo para trás; num cano, empurra até a boca do cano.",
-      "Depois, vazio, o estojo é puxado pelo aro e jogado para fora (o gás é didático).",
+      "Depois, vazio, o estojo é puxado pelo aro e jogado para fora. É a rolha de um espumante: a pressão empurra a rolha para um lado e a garrafa para o outro.",
     ],
     shows: "o percussor batendo na espoleta, a esfera saindo e o estojo recuando",
+    object: "real-capsule",
   },
 };
 

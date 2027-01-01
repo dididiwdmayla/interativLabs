@@ -6,7 +6,7 @@ import { HATCHES } from "@/render/hatch";
 /** As seis hachuras como amostras (o material é a hachura, nunca a cor). */
 export function Swatches({ value, onPick }: { value: MaterialId; onPick: (m: MaterialId) => void }) {
   const uid = useId().replace(/:/g, "");
-  const wood = assets["hatch-wood"];
+  const wood = assets["hatch-wood-fine"];
   const woodSrc = wood.tints.find((t) => t.token === "ink-2")?.src ?? wood.src;
   return (
     <div className="swatches" role="radiogroup" aria-label="Material">

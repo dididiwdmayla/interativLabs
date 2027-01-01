@@ -70,9 +70,9 @@ export const HATCHES: Record<Exclude<HatchId, "wood">, HatchDef> = {
   body: { w: 12, h: 6, angled: false, coverage: 0.08, lines: [{ d: "M-1 3H13", w: 0.5 }] },
 };
 
-/** Cobertura do tom liso por material (madeira: medida aproximada do ladrilho). */
+/** Cobertura do tom liso por material (madeira: média do alfa do ladrilho `hatch-wood-fine`). */
 export function hatchCoverage(id: HatchId): number {
-  return id === "wood" ? 0.15 : HATCHES[id].coverage;
+  return id === "wood" ? 0.21 : HATCHES[id].coverage;
 }
 
 /** Ladrilho da madeira no degrau base, px de tela (manifesto, leva 2). */

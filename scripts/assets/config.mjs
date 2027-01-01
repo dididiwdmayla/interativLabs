@@ -10,11 +10,9 @@ export const colors = Object.fromEntries(
 );
 
 export const settings = {
-  batch: "lote-01",
   black: 12,
   white: 235,
   minArea: 6,
-  preserveDots: ["tex-ink-wear", "fx-gas", "hw-rivet"],
   alphaBounds: 8,
   contourThreshold: 128,
   padding: 0.04,
@@ -95,9 +93,9 @@ const spring = (id, anchor) => ({
   tints: ["ink", "gold"],
 });
 
-// Twenty-three logical outputs. Tint files belong to their output, not to
+// Lote 01: twenty-three logical outputs. Tint files belong to their output, not to
 // additional registry entries. Source IDs correspond exactly to manifest rows.
-export const outputs = [
+const lote01 = [
   paper("paper-stage", "stage", 1),
   paper("paper-chrome", "chrome", 0.5),
   paper("paper-surface", "surface", 0.6),
@@ -198,4 +196,198 @@ export const outputs = [
   },
 ];
 
-export const sourceIds = [...new Set(outputs.map((output) => output.source))].sort();
+// ---------------------------------------------------------------------------
+// Lote 02 (art/source/lote-02/asset-manifest.md). Every original is 1-bit
+// CHAVE-PRETA and keeps its dots. Coordinates are pixels of the original.
+// `kind` says how the piece is cut and anchored (scripts/assets/lote-02.mjs):
+//   circle  fitted outer circle, square box        hex / square  faces, side
+//   ring    circle fitted on `ring`, anchor there  point  configured anchor
+//   center  alpha box with margin                  base   bottom of a column
+//   tile    repeats in xy, optional `rect`, never crossfaded
+//   chips   one image, `rows` × `columns` outputs
+// `factor` is the vertical correction of the round ones; the build measures it
+// again and stops if the original no longer matches.
+const INK = ["ink"];
+const INK_GOLD = ["ink", "gold"];
+const piece = (id, group, width, kind, extra = {}) => ({
+  id,
+  source: id,
+  group,
+  format: "CHAVE-PRETA",
+  size: { axis: "width", x1: width, x2: width * 2 },
+  scale: null,
+  repeat: "none",
+  tints: INK,
+  kind,
+  factor: 1,
+  ...extra,
+});
+const head = (id, kind, measure, mm, factor, extra = {}) =>
+  piece(id, "ferragens", 256, kind, { scale: { mm, measure }, tints: INK_GOLD, factor, ...extra });
+const ball = (id, factor, extra = {}) => piece(id, "esferas", 256, "circle", { factor, ...extra });
+// 320 instead of the manifest's 384: at 768 px three of the four stay over the
+// ceiling even with six alpha levels. Same for the pendulum bob.
+const hub = (id, factor) => piece(id, "miolos", 320, "circle", { factor });
+const material = (id, rect = null) =>
+  piece(id, "materiais", 256, "tile", { repeat: "xy", tints: ["ink-2"], rect });
+const rect = (left, right, top, bottom) => ({
+  left,
+  top,
+  width: right - left + 1,
+  height: bottom - top + 1,
+});
+const effect = (id, width, kind, extra = {}) => piece(id, "efeitos", width, kind, extra);
+const many = (group, width, ids, kind = "center", extra = {}) =>
+  ids.map((id) => piece(id, group, width, kind, extra));
+const pointed = (group, width, id, point, extra = {}) =>
+  piece(id, group, width, "point", { point, ...extra });
+
+const lote02 = [
+  head("hw-screw-cross", "circle", "circle-diameter", 6, 0.983691),
+  head("hw-bolt-hex", "hex", "hex-faces", 6, 0.986),
+  head("hw-bolt-square", "square", "square-side", 6, 1.014599),
+  head("hw-screw-thumb", "circle", "circle-diameter", 6, 1.011558),
+  // the cotter pin sticks out of the hexagon: its band stays out of the measure
+  head("hw-nut-castle", "hex", "hex-faces", 6, 0.9734, { skipRows: [440, 590] }),
+
+  ball("ball-steel", 0.99217),
+  ball("ball-aluminum", 1, { mask: { x: 509.84, y: 312.36, radius: 289.41 } }),
+  ball("ball-brass", 0.989631),
+  ball("ball-polymer", 0.972546),
+  ball("ball-rubber", 0.998511),
+  ball("ball-wood", 0.981942),
+
+  hub("hub-spokes-curved", 0.989135),
+  hub("hub-spokes-straight", 0.983064),
+  hub("hub-dimples", 0.98067),
+  hub("hub-rosette", 0.993075),
+
+  piece("knob-grip", "pontas", 256, "circle", { factor: 0.981149 }),
+  piece("rod-eye", "pontas", 256, "ring", {
+    tints: INK_GOLD,
+    factor: 0.994665,
+    ring: { center: [345, 516], radius: [100, 200], edge: "inner", sectors: [[0, 360]] },
+    flush: ["right"],
+  }),
+  // the round end of the teardrop: only its left half is an arc, so no correction
+  piece("cable-eye", "pontas", 256, "ring", {
+    tints: INK_GOLD,
+    aspect: false,
+    ring: { center: [265, 517], radius: [90, 170], edge: "inner", sectors: [[90, 270]] },
+    flush: ["right"],
+  }),
+  // rod above, nut below: only the sides of the disc are measured
+  piece("bob-pendulum", "pontas", 320, "ring", {
+    ring: {
+      center: [506, 490],
+      radius: [300, 420],
+      edge: "outer",
+      sectors: [
+        [-50, 50],
+        [130, 230],
+      ],
+    },
+    flush: ["top"],
+  }),
+
+  material("hatch-cast-iron"),
+  material("hatch-leather"),
+  material("hatch-stone"),
+  material("hatch-felt"),
+  material("hatch-wood-fine"),
+  material("finish-hammered"),
+  material("finish-damascus"),
+  material("finish-perlage", rect(141, 994, 25, 984)),
+  material("finish-geneva", rect(127, 639, 26, 788)),
+  material("finish-guilloche", rect(156, 839, 101, 784)),
+  material("finish-knurl", rect(48, 901, 134, 988)),
+
+  effect("fx-smoke-medium", 192, "base"),
+  effect("fx-smoke-large", 192, "base"),
+  effect("fx-puff", 128, "point", { point: [697, 505] }),
+  effect("fx-impact-heavy", 128, "point", { point: [498, 533] }),
+  ...[1, 2, 3, 4, 5, 6].map((index) => ({
+    ...effect(`fx-chips-${index}`, 64, "chips", { chip: { index, rows: 2, columns: 3, minGap: 24 } }),
+    source: "fx-chips",
+  })),
+
+  piece("gauge-face", "instrumentos", 256, "ring", {
+    factor: 0.984019,
+    ring: { center: [502, 380], radius: [260, 340], edge: "inner", sectors: [[0, 360]] },
+  }),
+  pointed("instrumentos", 256, "gauge-needle", [376, 510], { tints: ["ink", "ember"] }),
+  pointed("instrumentos", 384, "counter-body", [721, 535]),
+  piece("caliper", "instrumentos", 384, "center"),
+  // same box rule for both, so the outer diameter comes out equal
+  piece("vent-open", "instrumentos", 256, "circle", { factor: 0.985963 }),
+  piece("vent-closed", "instrumentos", 256, "circle", { factor: 0.977393 }),
+
+  ...many("objetos", 480, [
+    "real-screw",
+    "real-axle",
+    "real-pin",
+    "real-slot",
+    "real-slider",
+    "real-rod",
+    "real-cable",
+    "real-mount",
+    "real-spring",
+    "real-lock",
+    "real-chamber",
+    "real-sensor",
+    "real-capsule",
+    "real-layers",
+  ]),
+  ...many("capas", 480, [
+    "cover-bench-launcher",
+    "cover-ratchet-wheel",
+    "cover-two-pistons",
+    "cover-gear-train",
+    "cover-crank-rod",
+    "cover-door-latch",
+    "cover-marble-shooter",
+    "cover-blank",
+    "cover-cup-feeder",
+    "cover-air-pump",
+    "cover-escapement",
+    "cover-balance-wheel",
+    "cover-pin-lock",
+    "cover-catch",
+  ]),
+
+  // anchor at the touching tip (or the middle between two)
+  pointed("maos", 192, "hand-tap", [92, 767]),
+  pointed("maos", 192, "hand-hold", [243, 180]),
+  pointed("maos", 192, "hand-drag", [132, 378]),
+  pointed("maos", 192, "hand-pinch", [143, 395]),
+  pointed("maos", 192, "hand-two-fingers", [192, 905]),
+  pointed("maos", 192, "hand-pen", [127, 761]),
+
+  ...many("gaveta", 384, ["drawer-parts", "drawer-cycle", "drawer-watch", "drawer-air"]),
+
+  ...many("marcas", 192, ["seal-step", "seal-finished"]),
+  piece("icon-app", "marcas", 512, "center"),
+  // only the band of the rule; the two machines around it stay out
+  piece("ornament-divider", "marcas", 512, "center", { band: [496, 562] }),
+];
+
+// Weight ceiling for each 2x file of lote 02. Lossless first; over the ceiling,
+// the alpha goes lossy one step at a time (scripts/assets/publish.mjs).
+const ceiling = (output) => (["objetos", "capas", "gaveta"].includes(output.group) ? 160 : 90) * 1024;
+export const alphaLadder = [70, 50, 30, 20];
+const budgeted = lote02.map((output) => ({ ...output, budget: ceiling(output) }));
+
+const sources = (outputs) => [...new Set(outputs.map((output) => output.source))].sort();
+
+/** Every batch under art/source/, in registry order (new batches go last). */
+export const batches = [
+  {
+    id: "lote-01",
+    outputs: lote01,
+    sourceIds: sources(lote01),
+    preserveDots: ["tex-ink-wear", "fx-gas", "hw-rivet"],
+  },
+  { id: "lote-02", outputs: budgeted, sourceIds: sources(lote02), preserveDots: sources(lote02) },
+];
+
+export const outputs = batches.flatMap((batch) => batch.outputs);

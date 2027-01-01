@@ -7,7 +7,8 @@ import sharp from "sharp";
 import { verify } from "./verify.mjs";
 import { image, keyBlack, levels, fitRayCenter, rgbToLab } from "./operations.mjs";
 import { readImage, encode, resize, png } from "./io.mjs";
-import { colors, outputs, settings } from "./config.mjs";
+import { batches, colors, outputs, settings } from "./config.mjs";
+import { createHash } from "node:crypto";
 
 test("three synthetic masters round-trip through Node IO, processing and WebP", async () => {
   const root = await mkdtemp(join(tmpdir(), "interativ-synthetic-"));
@@ -63,15 +64,36 @@ test("ray intersection locates the empty spark origin independently of its bound
   assert.ok(Math.hypot(fit.x - origin[0], fit.y - origin[1]) < 0.5);
 });
 
+// Hashes of public/assets taken before lote 02 came in: lote 01 never changes a byte.
+const lote01 = JSON.parse(await readFile(new URL("./lote-01.hashes.json", import.meta.url), "utf8"));
+async function assertLote01Untouched(root) {
+  for (const [path, hash] of Object.entries(lote01)) {
+    const bytes = await readFile(join(root, path));
+    assert.equal(createHash("sha256").update(bytes).digest("hex"), hash, path);
+  }
+}
+
+test("the committed lote 01 files are byte-identical to the ones before lote 02", async () => {
+  assert.equal(Object.keys(lote01).length, 70);
+  await assertLote01Untouched(new URL("../../", import.meta.url).pathname);
+});
+
 test(
   "two complete builds are byte-identical, including registry, metrics and all contact sheets",
-  { timeout: 240000 },
+  { timeout: 900000 },
   async () => {
     const destination = await mkdtemp(join(tmpdir(), "interativ-determinism-"));
     try {
       const result = await verify(destination);
       const variantFiles = outputs.reduce((sum, output) => sum + Math.max(1, output.tints.length) * 2, 0);
-      assert.equal(result.filesChecked, variantFiles + 14 + 3);
+      // contact sheets per batch, the registry, and medidas.json + medidas.md per batch
+      const sheets = Object.keys(result.files).filter(
+        (path) => path.startsWith("docs/capturas/") && path.endsWith(".webp"),
+      );
+      assert.equal(sheets.filter((path) => path.includes("/lote-01/")).length, 14);
+      assert.ok(sheets.some((path) => path.includes("/lote-02/")));
+      assert.equal(result.filesChecked, variantFiles + sheets.length + 1 + 2 * batches.length);
+      await assertLote01Untouched(destination);
       assert.equal(result.first, result.second);
       const metrics = JSON.parse(
         await readFile(join(destination, "docs/capturas/lote-01/medidas.json"), "utf8"),
@@ -100,6 +122,20 @@ test(
         assert.ok(a === 0 || a > 4);
         assert.ok(a === 255 || a < 248);
         if (a === 0) assert.deepEqual(Array.from(entry.data.subarray(p, p + 3)), [0, 0, 0]);
+      }
+
+      const second = JSON.parse(
+        await readFile(join(destination, "docs/capturas/lote-02/medidas.json"), "utf8"),
+      );
+      const specs = new Map(batches[1].outputs.map((output) => [output.id, output]));
+      assert.equal(new Set(batches[1].outputs.map((output) => output.source)).size, 83);
+      for (const item of second.outputs) {
+        const spec = specs.get(item.id);
+        // round pieces: the two axes differ by less than 1%
+        if (item.axesDifference !== null) assert.ok(item.axesDifference < 0.01, item.id);
+        // the app icon is the one file that stays over its ceiling (docs/capturas/lote-02/medidas.md)
+        if (item.id !== "icon-app")
+          for (const file of item.files) assert.ok(file.bytes.x2 <= spec.budget, item.id);
       }
     } finally {
       await rm(destination, { recursive: true, force: true });
