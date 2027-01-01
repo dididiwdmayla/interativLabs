@@ -1,99 +1,137 @@
-# Lote visual 02 — manifesto (rascunho)
+# asset-manifest — interativLabs, lote visual 02
 
-Escrito pelo coordenador geral em 31/12/2026, a pedido do Will. São 98 imagens em 7 levas de 14, todas CHAVE-PRETA (traço branco sobre preto puro; o preto vira transparência). O pedido ao gerador está no Project, em `lote-02/prompts.md`.
+Escrito pelo coordenador geral em 31/12/2026. Pedidas 98 imagens; o Will entregou as 98 no mesmo dia. Revisão do lote: **83 aprovadas** (em `art/entrada/lote-02/`) e **15 para refazer** (seção "Revisões").
 
-Este arquivo fica aqui até as imagens chegarem. Não crie `art/source/lote-02/` antes disso: `npm run assets` para com erro quando acha um lote sem configuração em `scripts/assets/config.mjs`. Na integração, ele vai para `art/source/lote-02/asset-manifest.md`, com as medidas conferidas.
+Na integração, os PNGs vão com `git mv` para `art/source/lote-02/`, e este arquivo vira `art/source/lote-02/asset-manifest.md`. Até lá, não crie `art/source/lote-02/`: `npm run assets` para com erro quando acha um lote sem configuração.
 
-## O que a integração precisa fazer além de processar
+Nada neste lote lembra arma de fogo.
 
-1. **Ligar o lote 01 que ficou parado.** Das 23 saídas, 14 nunca foram usadas em `src/`: `paper-chrome`, `paper-surface`, `hw-rivet`, `hw-bearing`, `tex-ink-wear`, `fx-gas-1/2/3`, `fx-exhaust`, `fx-spark-1/2/3`, `scene-entry` e `mask-develop`. A cápsula usa hoje uma grade de pontos no lugar do `fx-gas`.
-2. **Pipeline com mais de um lote.** `settings.batch` aceita um só; precisa virar lista, sem mudar as saídas do lote 01.
-3. **Carregar sob demanda.** Capas, objetos, mãos e texturas só quando a tela ou a cena usa. Ferragem só entra em `<defs>` quando a cena tem uma ligação com ela.
-4. **Aparência não é física.** Escolher outra cabeça de parafuso, outro miolo ou outro acabamento não muda massa, contato nem hash. Os miolos são relevo raso, sem furo.
+## Como as imagens vieram
 
-## Leva 1 — Ferragens (01–14)
+- PNG de **1 bit**: só preto puro e branco puro, sem cinza. O fundo é `#000000` de verdade em todas. A suavização aparece ao reduzir; por isso a saída 2x nunca é maior que o original.
+- Tudo é CHAVE-PRETA. Pontinho é desenho: use `preserveDots` no lote inteiro.
+- Os círculos vieram de 0 a 2,7% mais altos que largos. Corrija por fator, por asset, como no lote 01.
+- Nenhum texto, número ou marca em nenhuma peça.
 
-Saída 256/512 px. Âncora no centro do círculo ajustado. Tintas `ink` e `gold`. Escala pelo Ø externo de referência.
+## Peças
 
-| ID | Ø ref. (mm) | Onde entra |
+Colunas: saída em px (1x / 2x, na largura), tintas, âncora (o `~` é leitura minha na folha; meça e confira) e onde entra.
+
+### Ferragens — grupo `ferragens`
+
+| ID | Saída | Tintas | Âncora | Escala | Onde entra |
+| --- | --- | --- | --- | --- | --- |
+| `hw-screw-cross` | 256 / 512 | ink, gold | centro do círculo | Ø 6 mm | "Aparência" do parafuso |
+| `hw-bolt-hex` | 256 / 512 | ink, gold | centro do hexágono | 6 mm entre faces | idem |
+| `hw-bolt-square` | 256 / 512 | ink, gold | centro da caixa | 6 mm de lado | idem |
+| `hw-screw-thumb` | 256 / 512 | ink, gold | centro do círculo | Ø 6 mm | idem |
+| `hw-nut-castle` | 256 / 512 | ink, gold | centro do hexágono (a chaveta fica fora da medida) | 6 mm entre faces | idem |
+
+### Esferas — grupo `esferas`
+
+Saída 256 / 512, tinta ink, âncora no centro do círculo, sem escala física (o renderizador ajusta ao raio). A luz não gira com a peça.
+
+`ball-steel`, `ball-aluminum`, `ball-brass`, `ball-polymer`, `ball-rubber`, `ball-wood`: a face da esfera, pelo material.
+
+`ball-aluminum` veio montada num suporte. Recorte só a bola: círculo de centro (509,84; 312,36) e raio 289,41 no original. Fora dele, transparente.
+
+### Miolos — grupo `miolos`
+
+Saída 384 / 768, tinta ink, âncora no centro do círculo. `hub-spokes-curved`, `hub-spokes-straight`, `hub-dimples`, `hub-rosette`: "Miolo" de engrenagem, catraca e disco. São relevo: não furam a peça.
+
+### Pontas — grupo `pontas`
+
+| ID | Saída | Tintas | Âncora |
+| --- | --- | --- | --- |
+| `knob-grip` | 256 / 512 | ink | centro do círculo |
+| `rod-eye` | 256 / 512 | ink, gold | centro do olhal (~346, ~519) |
+| `cable-eye` | 256 / 512 | ink, gold | centro do olhal (~290, ~519) |
+| `bob-pendulum` | 384 / 768 | ink | centro do disco (~505, ~491); a haste encosta na borda de cima |
+
+`rod-eye` e `cable-eye` saem pela direita com 2 px de respiro: corte rente, para emendar no traço do código.
+
+### Materiais e acabamentos — grupo `materiais`
+
+Repetem em xy, tinta ink-2. **Não use o crossfade espelhado do lote 01**: nestes desenhos ele deixa uma faixa fantasma em cada emenda. Medi as alternativas em 3×3:
+
+| ID | Tratamento | Saída (largura) |
 | --- | --- | --- |
-| `hw-screw-cross`, `hw-screw-star`, `hw-bolt-hex`, `hw-bolt-square`, `hw-screw-thumb`, `hw-nut-wing`, `hw-nut-castle` | 6 | "Aparência" no cartão do parafuso, com fenda, sextavado e rebite do lote 01 |
-| `hw-axle-clip`, `hw-axle-jewel`, `hw-axle-flange` | 8 | "Aparência" no cartão do eixo, com a bucha e o rolamento do lote 01 |
-| `hw-lock`, `hw-lock-fuse`, `hw-lock-seat` | 6 | Trava, trava fusível e a sede vazia depois de soltar (substitui o pino com argola provisória) |
-| `hw-mount` | 8 | Suporte elástico (hoje um quadrado com zigue-zague) |
+| `hatch-cast-iron`, `hatch-leather`, `hatch-stone`, `hatch-felt`, `hatch-wood-fine`, `finish-hammered`, `finish-damascus` | nenhum: a emenda já fecha | 256 / 512 |
+| `finish-perlage` | recorte x 141–994, y 25–984 | 256 / 512 |
+| `finish-geneva` | recorte x 127–639, y 26–788 (foge de uma mancha em 822, 709) | 256 / 512 |
+| `finish-guilloche` | recorte x 156–839, y 101–784 | 256 / 512 |
+| `finish-knurl` | recorte x 48–901, y 134–988 | 256 / 512 |
 
-## Leva 2 — Esferas, miolos e pontas (15–28)
+O ladrilho recortado não é quadrado: a altura segue a proporção, e quem usa lê `width` e `height` do registry.
 
-Saída 256/512 px (miolos 384/768). Tinta `ink`; `rod-eye` e `cable-eye` também em `gold`.
+Seis materiais novos (cinco aprovados e a cortiça, para refazer) em `src/model/materials.ts`, com densidade, atrito e restituição. `hatch-wood-fine` substitui `hatch-wood`, cujo nó forma grade. Os `finish-*` são "Acabamento" no cartão da peça, no lugar da hachura do material.
+
+### Efeitos — grupo `efeitos`
+
+| ID | Saída | Tintas | Âncora | Onde entra |
+| --- | --- | --- | --- | --- |
+| `fx-smoke-medium`, `fx-smoke-large` | 192 / 384 | ink | base da coluna, no meio da borda de baixo | fumaça depois da queima |
+| `fx-puff` | 128 / 256 | ink | centro do anel | respiro abrindo |
+| `fx-impact-heavy` | 128 / 256 | ink | centro vazio dos raios (~498, ~533) | impacto forte |
+| `fx-chips` | seis saídas de 64 / 128, `fx-chips-1` a `-6` | ink | centro de cada uma | Lápis cortando |
+
+`fx-chips`: duas linhas de três, separadas por faixas vazias.
+
+### Instrumentos — grupo `instrumentos`
+
+| ID | Saída | Tintas | Âncora | Onde entra |
+| --- | --- | --- | --- | --- |
+| `gauge-face` | 256 / 512 | ink | centro do mostrador (~505, ~384) | manômetro da câmara |
+| `gauge-needle` | 256 / 512 | ink, ember | centro do cubo (~372, ~508) | ponteiro |
+| `counter-body` | 384 / 768 | ink | centro da janela do meio | contagem de ciclos |
+| `caliper` | 384 / 768 | ink | centro | "Folga com…" |
+| `vent-open`, `vent-closed` | 256 / 512 | ink | centro do círculo | respiro aberto e fechado; iguale o Ø externo dos dois |
+
+### Objetos do dia a dia — grupo `objetos`
+
+Saída 480 / 960, tinta ink, âncora no centro, no cartão "O que é?": `real-screw` plaina, `real-axle` tesoura, `real-pin` dobradiça, `real-slot` trinco de janela, `real-slider` gaveta, `real-rod` máquina de costura, `real-cable` freio de bicicleta, `real-mount` motor sobre coxins, `real-spring` caneta, `real-lock` trinco de porta, `real-chamber` seringa, `real-sensor` fim de curso, `real-capsule` rolha de espumante, `real-layers` cubo de bicicleta.
+
+### Capas — grupo `capas`
+
+Saída 480 / 960, tinta ink, âncora no centro.
 
 | ID | Onde entra |
 | --- | --- |
-| `ball-steel`, `ball-aluminum`, `ball-brass`, `ball-polymer`, `ball-rubber`, `ball-wood` | Face da esfera pelo material, recortada no círculo. O brilho não gira com a peça |
-| `hub-spokes-curved`, `hub-spokes-straight`, `hub-dimples`, `hub-rosette` | "Miolo" no cartão de engrenagem, catraca e disco, escalado ao raio interno |
-| `knob-grip` | Ponta da manivela e de alavancas |
-| `rod-eye`, `cable-eye` | Pontas da haste e do cabo; saem pela direita e se emendam ao traço procedural |
-| `bob-pendulum` | Peso do pêndulo (M4) e o peso por cabo da Roda e lingueta |
+| `cover-bench-launcher`, `cover-ratchet-wheel`, `cover-two-pistons`, `cover-gear-train`, `cover-crank-rod`, `cover-door-latch`, `cover-marble-shooter` | os sete exemplos: `lancador-bancada`, `roda-e-lingueta`, `cilindro-dois-pistoes`, `engrenagens`, `biela-manivela`, `trava`, `lancador` |
+| `cover-blank` | projeto em branco |
+| `cover-cup-feeder`, `cover-air-pump`, `cover-escapement`, `cover-balance-wheel`, `cover-pin-lock`, `cover-catch` | exemplos e receitas que ainda vêm; por ora só no registry |
 
-## Leva 3 — Materiais e acabamentos (29–42)
+### Mãos — grupo `maos`
 
-Saída 256/512 px, repetição xy, conferida em 3×3. Tinta `ink-2`; `tex-scratches` em `stage`.
+Saída 192 / 384, tinta ink, âncora na ponta do dedo (ou da caneta): `hand-tap`, `hand-hold`, `hand-drag`, `hand-pinch` (meio entre os dois dedos), `hand-two-fingers`, `hand-pen`. Folha de Dicas e oficina guiada. Em `hand-drag` os riscos ficam à esquerda do dedo, então a mão anda para a **direita**.
 
-| ID | Onde entra |
-| --- | --- |
-| `hatch-cast-iron`, `hatch-cork`, `hatch-leather`, `hatch-stone`, `hatch-felt`, `hatch-glass` | Seis materiais novos, com densidade, atrito e restituição próprios em `src/model/materials.ts` |
-| `hatch-wood-fine` | Substitui `hatch-wood`, cujo nó forma grade ao repetir |
-| `finish-perlage`, `finish-geneva`, `finish-guilloche`, `finish-hammered`, `finish-damascus`, `finish-knurl` | "Acabamento" no cartão da peça, no lugar da hachura do material |
-| `tex-scratches` | Uso: riscos leves por cima da hachura, com `tex-ink-wear` |
+### Gaveta — grupo `gaveta`
 
-## Leva 4 — Efeitos e instrumentos (43–56)
+Saída 384 / 768, tinta ink, âncora no centro: `drawer-parts`, `drawer-cycle`, `drawer-watch`, `drawer-air`.
 
-| ID | Saída 1x/2x | Onde entra |
+### Marcas — grupo `marcas`
+
+| ID | Saída | Onde entra |
 | --- | --- | --- |
-| `fx-smoke-small`, `-medium`, `-large` | 128/256 | Fumaça depois da câmara e da cápsula acenderem, só opacidade e `transform` |
-| `fx-puff` | 128/256 | Respiro abrindo e esfera saindo do cano |
-| `fx-impact-heavy` | 128/256 | Impacto acima do limiar de `sfx-impact-heavy` |
-| `fx-ring` | 128/256 | Trava soltando e estalo da lingueta |
-| `fx-chips` | seis recortes de 64/128 | Lápis cortando |
-| `fx-dust` | 192/384 | Peça pesada assentando |
-| `gauge-face`, `gauge-needle` | 256/512 | Manômetro na câmara, no lugar do texto em kPa. Escala e número são do código; o ponteiro gira |
-| `counter-body` | 384/768 | Contagem de ciclos no painel Instrumentos; os algarismos são do código |
-| `caliper` | 384/768 | Cabeçalho de "Folga com…" |
-| `vent-open`, `vent-closed` | 256/512 | Respiro da câmara, aberto e fechado |
+| `seal-step`, `seal-finished` | 192 / 384 | oficina guiada |
+| `icon-app` | 512 / 1024 | ícone do app, sobre o índigo |
+| `ornament-divider` | 512 / 1024 | divisor das folhas grandes. Veio com duas máquinas em volta: recorte só a faixa y 496–562, na largura toda, e depois a margem |
 
-## Leva 5 — Objetos do dia a dia (57–70)
+## Revisões — 15 para refazer
 
-Saída 512/1024 px de largura, tinta `ink`. Entram no cartão "O que é?", embaixo da animação, junto da frase que já cita o objeto (`src/editor/explain.ts`): `real-screw` plaina, `real-axle` tesoura, `real-pin` dobradiça, `real-slot` trinco de janela, `real-slider` gaveta, `real-rod` máquina de costura, `real-cable` freio de bicicleta, `real-mount` motor sobre coxins, `real-spring` caneta, `real-lock` trinco de porta, `real-chamber` seringa, `real-sensor` fim de curso.
+O pedido novo está no Project, em `lote-02/refazer.md`. Os nomes continuam os mesmos.
 
-Dois pedem frase nova: `real-capsule` (a rolha saltando da garrafa) e `real-layers` (cubo de bicicleta, para "Camadas desta peça").
-
-## Leva 6 — Capas (71–84)
-
-Saída 512/1024 px de largura, tinta `ink`.
-
-| ID | Onde entra |
+| ID | Motivo |
 | --- | --- |
-| `cover-bench-launcher`, `cover-ratchet-wheel`, `cover-two-pistons`, `cover-gear-train`, `cover-crank-rod`, `cover-door-latch`, `cover-marble-shooter` | Os sete exemplos de hoje, na ordem: `lancador-bancada`, `roda-e-lingueta`, `cilindro-dois-pistoes`, `engrenagens`, `biela-manivela`, `trava`, `lancador` |
-| `cover-cup-feeder` | Lançador de cápsulas (M2b) |
-| `cover-air-pump` | Bomba e reservatório (M3) |
-| `cover-escapement`, `cover-balance-wheel`, `cover-pin-lock` | Escape, balanço e fechadura de pinos (M4) |
-| `cover-catch` | Receita "gatilho com retém" da oficina guiada |
-| `cover-blank` | Projeto em branco |
+| `hw-screw-star`, `hw-nut-wing`, `hw-axle-clip`, `hw-axle-jewel`, `hw-axle-flange`, `hw-lock`, `hw-lock-fuse`, `hw-lock-seat`, `hw-mount` | vieram em perspectiva, com a lateral à mostra. Na bancada a vista é de cima: a peça gira e a lateral gira junto, errada |
+| `hatch-cork` | virou pedra solta; confunde com `hatch-stone` |
+| `hatch-glass`, `tex-scratches`, `fx-smoke-small`, `fx-ring`, `fx-dust` | o gerador acrescentou um objeto (telégrafo, prensa, máquina a vapor, campainha, balão) |
 
-## Leva 7 — Mãos, selos e cenas pequenas (85–98)
+Enquanto não chegam: a trava fica com o desenho de hoje, o suporte elástico com o símbolo, e a fumaça pequena usa `fx-smoke-medium` reduzida.
 
-| ID | Saída 1x/2x | Onde entra |
-| --- | --- | --- |
-| `hand-tap`, `hand-hold`, `hand-drag`, `hand-pinch`, `hand-two-fingers`, `hand-pen` | 192/384 | Folha de Dicas (hoje uma frase no topo) e passos da oficina guiada |
-| `seal-step`, `seal-finished` | 192/384 | Passo cumprido e receita concluída |
-| `icon-app` | 512/1024 | Ícone do app, sobre o índigo, com `npm run icons` |
-| `drawer-parts`, `drawer-cycle`, `drawer-watch`, `drawer-air` | 384/768 | Cabeçalho das categorias da gaveta |
-| `ornament-divider` | 512/1024 | Divisor das folhas grandes |
+## O que a integração faz além de processar
 
-## O que conferir quando chegar
-
-- Fundo preto de verdade, sem cinza nem textura; nenhum texto, número ou marca de escala, inclusive em mostradores.
-- Círculos redondos (o gerador do lote 01 esticou 2% na vertical; vira fator em `config.mjs`).
-- Texturas: emenda invisível e nenhum padrão evidente em 3×3.
-- Pares: 11/12/13 (a trava), 21–24 (os miolos), 55/56 (o respiro) e 85–90 (a mesma mão) com o mesmo tamanho e traço.
-- `rod-eye` e `cable-eye` cortados rente na borda direita, no meio da altura.
-- Legível no menor tamanho de uso: ferragens e efeitos em 24 px, ícone em 48 px.
+1. **Ligar o lote 01 que ficou parado.** Das 23 saídas, 14 nunca foram usadas em `src/`: `paper-chrome`, `paper-surface`, `hw-rivet`, `hw-bearing`, `tex-ink-wear`, `fx-gas-1/2/3`, `fx-exhaust`, `fx-spark-1/2/3`, `scene-entry` e `mask-develop`.
+2. **Pipeline com mais de um lote,** sem mudar nenhum byte das saídas do lote 01.
+3. **Carregar sob demanda.** Capas, objetos, mãos e texturas só quando a tela ou a cena usa.
+4. **Aparência não é física.** Cabeça de parafuso, miolo e acabamento não mudam massa, contato nem hash.
